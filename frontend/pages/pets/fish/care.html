@@ -515,6 +515,7 @@
     }
   </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../../css/fish-page-controls.css">
 </head>
 
 <body>
@@ -537,7 +538,7 @@
           <a class="button" href="#aquarium-setup">Explore Care Tips <i class="fa-solid fa-arrow-down"></i></a>
           <a class="button button-outline" href="fish.html">Fish Overview <i class="fa-solid fa-arrow-right"></i></a>
         </div>
-        <div class="hero-note">♥ &nbsp; Clear water, a stable habitat and attentive care help fish thrive.</div>
+        <div class="hero-note"><i class="fa-solid fa-heart" aria-hidden="true"></i> Clear water, a stable habitat and attentive care help fish thrive.</div>
       </div>
 
       <div class="hero-visual">
@@ -584,6 +585,33 @@
         </h3>
       </div>
 
+      <div class="fish-page-controls" role="search" aria-label="Search and filter fish care topics">
+        <div class="fish-control-search-row">
+          <div class="fish-control-search-wrap">
+            <i class="fa-solid fa-magnifying-glass fish-control-search-icon" aria-hidden="true"></i>
+            <input class="fish-control-search" type="search" aria-label="Search fish care topics"
+              placeholder="Search aquarium setup, water quality, or daily care...">
+            <button class="fish-control-clear" type="button" aria-label="Clear search">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <button class="fish-control-reset" type="button">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset
+          </button>
+        </div>
+        <div class="fish-filter-pills" role="group" aria-label="Filter fish care topics by section">
+          <button class="fish-filter-button active" type="button" data-fish-filter="all"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> All Topics</button>
+          <button class="fish-filter-button" type="button" data-fish-filter="aquarium-setup"><i class="fa-solid fa-fish-fins" aria-hidden="true"></i> Setup</button>
+          <button class="fish-filter-button" type="button" data-fish-filter="water-quality"><i class="fa-solid fa-droplet" aria-hidden="true"></i> Water Quality</button>
+          <button class="fish-filter-button" type="button" data-fish-filter="filtration-cleaning"><i class="fa-solid fa-filter" aria-hidden="true"></i> Filtration</button>
+          <button class="fish-filter-button" type="button" data-fish-filter="temperature-lighting"><i class="fa-solid fa-temperature-half" aria-hidden="true"></i> Temperature &amp; Lighting</button>
+          <button class="fish-filter-button" type="button" data-fish-filter="daily-fish-care"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Daily Care</button>
+          <button class="fish-filter-button" type="button" data-fish-filter="fish-acclimation"><i class="fa-solid fa-water" aria-hidden="true"></i> Acclimation</button>
+          <button class="fish-filter-button" type="button" data-fish-filter="fish-care-tips"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Care Tips</button>
+        </div>
+        <p class="fish-filter-status" role="status" aria-live="polite"></p>
+      </div>
+
       <div class="guides-nav-grid">
         <a class="guide-nav-item" href="#aquarium-setup">
           <span class="guide-nav-icon"><i class="fa-solid fa-fish-fins" aria-hidden="true"></i></span>
@@ -618,7 +646,7 @@
     </nav>
 
     <!-- A. Aquarium Setup -->
-    <section class="fish-care-section fish-bg-white" id="aquarium-setup">
+    <section class="fish-care-section fish-bg-white" id="aquarium-setup" data-fish-filter-section="aquarium-setup">
       <div class="section-wrap">
         <div class="fish-section-heading">
           <span class="heading-label"><i class="fa-solid fa-fish-fins"></i> Start with the Habitat</span>
@@ -644,7 +672,7 @@
     </section>
 
     <!-- B. Water Quality -->
-    <section class="fish-care-section fish-bg-cream" id="water-quality">
+    <section class="fish-care-section fish-bg-cream" id="water-quality" data-fish-filter-section="water-quality">
       <div class="section-wrap">
         <div class="fish-section-heading">
           <span class="heading-label"><i class="fa-solid fa-droplet"></i> The Foundation of Fish Health</span>
@@ -670,7 +698,7 @@
     </section>
 
     <!-- C. Filtration and Cleaning -->
-    <section class="fish-care-section fish-bg-green" id="filtration-cleaning">
+    <section class="fish-care-section fish-bg-green" id="filtration-cleaning" data-fish-filter-section="filtration-cleaning">
       <div class="section-wrap">
         <div class="fish-section-heading">
           <span class="heading-label"><i class="fa-solid fa-filter"></i> Keep the Aquarium Balanced</span>
@@ -696,7 +724,7 @@
     </section>
 
     <!-- D. Temperature and Lighting -->
-    <section class="fish-care-section fish-bg-white" id="temperature-lighting">
+    <section class="fish-care-section fish-bg-white" id="temperature-lighting" data-fish-filter-section="temperature-lighting">
       <div class="section-wrap">
         <div class="fish-section-heading">
           <span class="heading-label"><i class="fa-solid fa-temperature-half"></i> Keep Conditions Consistent</span>
@@ -722,7 +750,7 @@
     </section>
 
     <!-- E. Daily and Weekly Fish Care -->
-    <section class="fish-care-section fish-bg-cream" id="daily-fish-care">
+    <section class="fish-care-section fish-bg-cream" id="daily-fish-care" data-fish-filter-section="daily-fish-care">
       <div class="section-wrap">
         <div class="fish-section-heading">
           <span class="heading-label"><i class="fa-solid fa-calendar-check"></i> Consistent Attention</span>
@@ -748,7 +776,7 @@
     </section>
 
     <!-- F. Fish Acclimation -->
-    <section class="fish-care-section fish-bg-green" id="fish-acclimation">
+    <section class="fish-care-section fish-bg-green" id="fish-acclimation" data-fish-filter-section="fish-acclimation">
       <div class="section-wrap">
         <div class="fish-section-heading">
           <span class="heading-label"><i class="fa-solid fa-water"></i> A Gentle Introduction</span>
@@ -774,7 +802,7 @@
     </section>
 
     <!-- Fish care-tip cards -->
-    <section class="fish-care-section fish-bg-white" id="fish-care-tips">
+    <section class="fish-care-section fish-bg-white" id="fish-care-tips" data-fish-filter-section="fish-care-tips">
       <div class="section-wrap">
         <div class="fish-section-heading">
           <span class="heading-label"><i class="fa-solid fa-lightbulb"></i> Quick Reminders</span>
@@ -838,5 +866,6 @@
   <div id="footer"></div>
 
   <script src="../../../js/main.js"></script>
+  <script src="../../../js/fish-page-controls.js"></script>
 </body>
 </html>

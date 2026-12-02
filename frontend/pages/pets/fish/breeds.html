@@ -1015,6 +1015,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="../../../css/fish-page-controls.css">
 </head>
 
 <body>
@@ -1077,12 +1078,12 @@
     <div class="guides-nav-strip" id="quick-nav">
       <!-- Decorative Corner Accents -->
       <div class="quick-nav-decor decor-top-left" aria-hidden="true">
-        <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
-        <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+        <i class="fa-solid fa-fish decor-paw decor-paw-1"></i>
+        <i class="fa-solid fa-water decor-paw decor-paw-2"></i>
       </div>
       <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
-        <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
-        <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+        <i class="fa-solid fa-water decor-paw decor-paw-3"></i>
+        <i class="fa-solid fa-fish decor-paw decor-paw-4"></i>
       </div>
 
       <div class="quick-nav-header">
@@ -1095,6 +1096,31 @@
           <span class="quick-nav-line"></span>
         </div>
         <h2>Explore Dedicated <span>Fish Breed Chapters</span></h2>
+      </div>
+
+      <div class="fish-page-controls" role="search" aria-label="Search and filter fish breeds">
+        <div class="fish-control-search-row">
+          <div class="fish-control-search-wrap">
+            <i class="fa-solid fa-magnifying-glass fish-control-search-icon" aria-hidden="true"></i>
+            <input class="fish-control-search" type="search" aria-label="Search fish breeds"
+              placeholder="Search fish breeds, habitats, or care needs...">
+            <button class="fish-control-clear" type="button" aria-label="Clear search">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <button class="fish-control-reset" type="button">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset
+          </button>
+        </div>
+        <div class="fish-filter-pills" role="group" aria-label="Filter fish breeds by section">
+          <button class="fish-filter-button active" type="button" data-fish-filter="all"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> All Breeds</button>
+          <button class="fish-filter-button" type="button" data-fish-filter="popular-fish"><i class="fa-solid fa-star" aria-hidden="true"></i> Popular</button>
+          <button class="fish-filter-button" type="button" data-fish-filter="freshwater-fish"><i class="fa-solid fa-seedling" aria-hidden="true"></i> Freshwater</button>
+          <button class="fish-filter-button" type="button" data-fish-filter="saltwater-fish"><i class="fa-solid fa-water" aria-hidden="true"></i> Saltwater</button>
+          <button class="fish-filter-button" type="button" data-fish-filter="beginner-fish"><i class="fa-solid fa-heart" aria-hidden="true"></i> Beginner-Friendly</button>
+          <button class="fish-filter-button" type="button" data-fish-filter="choosing-fish"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Choosing Fish</button>
+        </div>
+        <p class="fish-filter-status" role="status" aria-live="polite"></p>
       </div>
 
       <!-- Five Navigation Buttons Required by Issue #250 -->
@@ -1131,7 +1157,7 @@
          ======================================================== -->
 
     <!-- SECTION A: POPULAR FISH BREEDS -->
-    <section id="popular-fish" class="fish-section bg-cream" aria-labelledby="heading-popular">
+    <section id="popular-fish" class="fish-section bg-cream" aria-labelledby="heading-popular" data-fish-filter-section="popular-fish">
       <div class="section-wrap">
         <div class="section-heading-wrap">
           <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1143,10 +1169,10 @@
             <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
           </svg>
 
-          <i class="fa-solid fa-paw paw paw-left-1" aria-hidden="true"></i>
-          <i class="fa-solid fa-paw paw paw-left-2" aria-hidden="true"></i>
-          <i class="fa-solid fa-paw paw paw-right-1" aria-hidden="true"></i>
-          <i class="fa-solid fa-paw paw paw-right-2" aria-hidden="true"></i>
+          <i class="fa-solid fa-fish paw paw-left-1" aria-hidden="true"></i>
+          <i class="fa-solid fa-water paw paw-left-2" aria-hidden="true"></i>
+          <i class="fa-solid fa-water paw paw-right-1" aria-hidden="true"></i>
+          <i class="fa-solid fa-fish paw paw-right-2" aria-hidden="true"></i>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -1277,7 +1303,7 @@
     </section>
 
     <!-- SECTION B: FRESHWATER FISH -->
-    <section id="freshwater-fish" class="fish-section bg-white" aria-labelledby="heading-freshwater">
+    <section id="freshwater-fish" class="fish-section bg-white" aria-labelledby="heading-freshwater" data-fish-filter-section="freshwater-fish">
       <div class="section-wrap">
         <div class="section-heading-wrap">
           <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1289,10 +1315,10 @@
             <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
           </svg>
 
-          <i class="fa-solid fa-paw paw paw-left-1" aria-hidden="true"></i>
-          <i class="fa-solid fa-paw paw paw-left-2" aria-hidden="true"></i>
-          <i class="fa-solid fa-paw paw paw-right-1" aria-hidden="true"></i>
-          <i class="fa-solid fa-paw paw paw-right-2" aria-hidden="true"></i>
+          <i class="fa-solid fa-fish paw paw-left-1" aria-hidden="true"></i>
+          <i class="fa-solid fa-water paw paw-left-2" aria-hidden="true"></i>
+          <i class="fa-solid fa-water paw paw-right-1" aria-hidden="true"></i>
+          <i class="fa-solid fa-fish paw paw-right-2" aria-hidden="true"></i>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -1369,7 +1395,7 @@
     </section>
 
     <!-- SECTION C: SALTWATER FISH -->
-    <section id="saltwater-fish" class="fish-section bg-soft-green" aria-labelledby="heading-saltwater">
+    <section id="saltwater-fish" class="fish-section bg-soft-green" aria-labelledby="heading-saltwater" data-fish-filter-section="saltwater-fish">
       <div class="section-wrap">
         <div class="section-heading-wrap">
           <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1381,10 +1407,10 @@
             <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
           </svg>
 
-          <i class="fa-solid fa-paw paw paw-left-1" aria-hidden="true"></i>
-          <i class="fa-solid fa-paw paw paw-left-2" aria-hidden="true"></i>
-          <i class="fa-solid fa-paw paw paw-right-1" aria-hidden="true"></i>
-          <i class="fa-solid fa-paw paw paw-right-2" aria-hidden="true"></i>
+          <i class="fa-solid fa-fish paw paw-left-1" aria-hidden="true"></i>
+          <i class="fa-solid fa-water paw paw-left-2" aria-hidden="true"></i>
+          <i class="fa-solid fa-water paw paw-right-1" aria-hidden="true"></i>
+          <i class="fa-solid fa-fish paw paw-right-2" aria-hidden="true"></i>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -1461,7 +1487,7 @@
     </section>
 
     <!-- SECTION D: BEGINNER-FRIENDLY FISH -->
-    <section id="beginner-fish" class="fish-section bg-cream" aria-labelledby="heading-beginner">
+    <section id="beginner-fish" class="fish-section bg-cream" aria-labelledby="heading-beginner" data-fish-filter-section="beginner-fish">
       <div class="section-wrap">
         <div class="section-heading-wrap">
           <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1473,10 +1499,10 @@
             <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
           </svg>
 
-          <i class="fa-solid fa-paw paw paw-left-1" aria-hidden="true"></i>
-          <i class="fa-solid fa-paw paw paw-left-2" aria-hidden="true"></i>
-          <i class="fa-solid fa-paw paw paw-right-1" aria-hidden="true"></i>
-          <i class="fa-solid fa-paw paw paw-right-2" aria-hidden="true"></i>
+          <i class="fa-solid fa-fish paw paw-left-1" aria-hidden="true"></i>
+          <i class="fa-solid fa-water paw paw-left-2" aria-hidden="true"></i>
+          <i class="fa-solid fa-water paw paw-right-1" aria-hidden="true"></i>
+          <i class="fa-solid fa-fish paw paw-right-2" aria-hidden="true"></i>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -1553,7 +1579,7 @@
     </section>
 
     <!-- SECTION E: CHOOSING THE RIGHT FISH -->
-    <section id="choosing-fish" class="fish-section bg-white" aria-labelledby="heading-choosing">
+    <section id="choosing-fish" class="fish-section bg-white" aria-labelledby="heading-choosing" data-fish-filter-section="choosing-fish">
       <div class="section-wrap">
         <div class="section-heading-wrap">
           <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1565,10 +1591,10 @@
             <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
           </svg>
 
-          <i class="fa-solid fa-paw paw paw-left-1" aria-hidden="true"></i>
-          <i class="fa-solid fa-paw paw paw-left-2" aria-hidden="true"></i>
-          <i class="fa-solid fa-paw paw paw-right-1" aria-hidden="true"></i>
-          <i class="fa-solid fa-paw paw paw-right-2" aria-hidden="true"></i>
+          <i class="fa-solid fa-fish paw paw-left-1" aria-hidden="true"></i>
+          <i class="fa-solid fa-water paw paw-left-2" aria-hidden="true"></i>
+          <i class="fa-solid fa-water paw paw-right-1" aria-hidden="true"></i>
+          <i class="fa-solid fa-fish paw paw-right-2" aria-hidden="true"></i>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -1674,7 +1700,7 @@
 
   <!-- Main JavaScript (Loads header & footer) -->
   <script src="../../../js/main.js"></script>
-
+  <script src="../../../js/fish-page-controls.js"></script>
 </body>
 
 </html>

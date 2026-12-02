@@ -1031,6 +1031,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="../../../css/fish-page-controls.css">
 </head>
 
 <body>
@@ -1057,7 +1058,7 @@
           <a class="button" href="breeds.html" id="hero-cta-breeds">Explore Fish Breeds &rarr;</a>
           <a class="button button-outline" href="#fish-guides" id="hero-cta-guides">Explore Fish Guides</a>
         </div>
-        <div class="hero-note">&hearts; &nbsp; Dedicated to vibrant aquariums and thriving aquatic life.</div>
+        <div class="hero-note"><i class="fa-solid fa-heart" aria-hidden="true"></i> Dedicated to vibrant aquariums and thriving aquatic life.</div>
       </div>
 
       <div class="hero-visual">
@@ -1105,6 +1106,31 @@
         </h3>
       </div>
 
+      <div class="fish-page-controls" role="search" aria-label="Search and filter fish topics">
+        <div class="fish-control-search-row">
+          <div class="fish-control-search-wrap">
+            <i class="fa-solid fa-magnifying-glass fish-control-search-icon" aria-hidden="true"></i>
+            <input class="fish-control-search" type="search" aria-label="Search fish topics"
+              placeholder="Search fish, habitats, aquarium care, or ownership...">
+            <button class="fish-control-clear" type="button" aria-label="Clear search">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <button class="fish-control-reset" type="button">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset
+          </button>
+        </div>
+        <div class="fish-filter-pills" role="group" aria-label="Filter fish topics by section">
+          <button class="fish-filter-button active" type="button" data-fish-filter="all"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> All Topics</button>
+          <button class="fish-filter-button" type="button" data-fish-filter="fish-guides"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Fish Guides</button>
+          <button class="fish-filter-button" type="button" data-fish-filter="popular-fish"><i class="fa-solid fa-star" aria-hidden="true"></i> Popular Fish</button>
+          <button class="fish-filter-button" type="button" data-fish-filter="freshwater-fish"><i class="fa-solid fa-water" aria-hidden="true"></i> Habitats</button>
+          <button class="fish-filter-button" type="button" data-fish-filter="aquarium-basics"><i class="fa-solid fa-cubes" aria-hidden="true"></i> Tank Basics</button>
+          <button class="fish-filter-button" type="button" data-fish-filter="responsible-ownership"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> Ownership</button>
+        </div>
+        <p class="fish-filter-status" role="status" aria-live="polite"></p>
+      </div>
+
       <!-- 6 Rounded Navigation Buttons Linking to Sections -->
       <div class="guides-nav-grid">
         <a href="#fish-guides" class="guide-nav-item">
@@ -1143,7 +1169,7 @@
          3. FISH GUIDES – SIX SEPARATE PAGE CARDS
          Matching dogs/index.html .dog-card design with link at bottom
          ======================================================== -->
-    <section class="fish-section bg-white" id="fish-guides">
+    <section class="fish-section bg-white" id="fish-guides" data-fish-filter-section="fish-guides">
       <div class="section-wrap">
         <div class="section-heading-wrap">
           <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -1300,7 +1326,7 @@
     <!-- ========================================================
          4. POPULAR FISH SECTION (3x3 Complete Grid)
          ======================================================== -->
-    <section class="fish-section bg-cream" id="popular-fish">
+    <section class="fish-section bg-cream" id="popular-fish" data-fish-filter-section="popular-fish">
       <div class="section-wrap">
         <div class="section-heading-wrap">
           <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -1493,7 +1519,7 @@
          5. FRESHWATER AND SALTWATER ENVIRONMENTS
          (Points only, continuous clean bulleted lists)
          ======================================================== -->
-    <section class="fish-section bg-white" id="freshwater-fish">
+    <section class="fish-section bg-white" id="freshwater-fish" data-fish-filter-section="freshwater-fish">
       <div class="section-wrap">
         <div class="section-heading-wrap">
           <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -1597,7 +1623,7 @@
     <!-- ========================================================
          6. AQUARIUM BASICS SECTION
          ======================================================== -->
-    <section class="fish-section bg-soft-green" id="aquarium-basics">
+    <section class="fish-section bg-soft-green" id="aquarium-basics" data-fish-filter-section="aquarium-basics">
       <div class="section-wrap">
         <div class="section-heading-wrap">
           <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -1693,7 +1719,7 @@
     <!-- ========================================================
          7. RESPONSIBLE FISH OWNERSHIP
          ======================================================== -->
-    <section class="fish-section bg-white" id="responsible-ownership">
+    <section class="fish-section bg-white" id="responsible-ownership" data-fish-filter-section="responsible-ownership">
       <div class="section-wrap">
         <div class="section-heading-wrap">
           <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -1810,6 +1836,7 @@
 
   <!-- Shared Scripts -->
   <script src="../../../js/main.js"></script>
+  <script src="../../../js/fish-page-controls.js"></script>
 </body>
 
 </html>
