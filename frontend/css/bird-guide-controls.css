@@ -1,0 +1,223 @@
+.bird-guide-controls {
+  position: relative;
+  z-index: 1;
+  margin: 24px auto 0;
+}
+
+.bird-guide-search-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(950px, 100%);
+  margin: 0 auto 22px;
+}
+
+.bird-guide-search-wrap {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 12px;
+  min-width: 0;
+  min-height: 60px;
+  padding: 0 20px;
+  border: 1px solid #cce4d2;
+  border-radius: 999px;
+  background: #fafcf9;
+  box-shadow: 0 4px 14px rgba(35, 80, 50, 0.05);
+  color: #1e6f43;
+}
+
+.bird-guide-search-wrap > i {
+  flex: none;
+  font-size: 1.15rem;
+}
+
+.bird-guide-search {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #263b30;
+  font: inherit;
+}
+
+.bird-guide-search::placeholder {
+  color: #718176;
+  opacity: 1;
+}
+
+.bird-guide-search-wrap:focus-within {
+  outline: 2px solid rgba(35, 120, 71, 0.25);
+  outline-offset: 2px;
+}
+
+.bird-guide-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 9px;
+  min-height: 60px;
+  padding: 0 22px;
+  border: 1px solid #cce4d2;
+  border-radius: 999px;
+  background: #edf7f0;
+  color: #1e6f43;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.bird-guide-reset:hover {
+  background: #e1f1e5;
+  transform: translateY(-1px);
+}
+
+.bird-guide-filter-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.bird-guide-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 8px 18px 8px 9px;
+  border: 1px solid #cce4d2;
+  border-radius: 999px;
+  background: #edf7f0;
+  color: #1c2b20;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.bird-guide-filter:hover {
+  border-color: #237847;
+  transform: translateY(-1px);
+}
+
+.bird-guide-filter.active {
+  border-color: #237847;
+  background: #237847;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(35, 100, 55, 0.15);
+}
+
+.bird-guide-filter-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #d1ecda;
+  color: #1e6f43;
+}
+
+.bird-guide-filter.active .bird-guide-filter-icon {
+  background: #ffffff;
+  color: #1e6f43;
+}
+
+.bird-guide-no-results {
+  margin: 16px 0 0;
+  color: #64736a;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.bird-guide-no-results[hidden] {
+  display: none;
+}
+
+[data-bird-filter-target][hidden] {
+  display: none !important;
+}
+
+.species-filter-strip.bird-guide-controls {
+  display: block;
+  width: min(1160px, 100%);
+  padding: 0 24px;
+}
+
+.species-filter-strip.bird-guide-controls .bird-guide-filter-row {
+  gap: 10px;
+}
+
+.bird-quick-nav {
+  position: relative;
+  width: calc(100% - 40px);
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 42px 36px 38px;
+  overflow: hidden;
+  border: 1px solid #dceade;
+  border-radius: 32px;
+  background: #ffffff;
+  box-shadow: 0 4px 24px rgba(35, 80, 50, 0.04);
+}
+
+.bird-quick-nav .quick-nav-decor,
+.bird-quick-nav .quick-nav-header,
+.bird-quick-nav .guides-nav-grid {
+  position: relative;
+  z-index: 1;
+}
+
+.bird-quick-nav .quick-nav-decor {
+  position: absolute;
+  z-index: 0;
+}
+
+.bird-quick-nav .guides-nav-grid {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.bird-quick-nav .guide-nav-item {
+  text-align: left;
+}
+
+@media (max-width: 700px) {
+  .bird-guide-search-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .bird-guide-search-wrap,
+  .bird-guide-reset {
+    width: 100%;
+  }
+
+  .bird-guide-filter-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bird-guide-filter {
+    min-width: 0;
+    padding-right: 12px;
+  }
+
+  .bird-quick-nav {
+    width: calc(100% - 32px);
+    padding: 28px 18px;
+  }
+
+  .bird-quick-nav .guides-nav-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .bird-guide-filter-row {
+    grid-template-columns: 1fr;
+  }
+}

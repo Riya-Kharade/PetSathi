@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="../../../css/global.css" />
     <link rel="stylesheet" href="../../../css/home.css" />
     <link rel="stylesheet" href="../../../css/inner.css" />
+    <link rel="stylesheet" href="../../../css/bird-guide-controls.css" />
     <style>
       /* Font Awesome 6 Free Webfont definition */
       @font-face {
@@ -1146,7 +1147,7 @@
                 class="fa-regular fa-compass quick-nav-badge-icon"
                 aria-hidden="true"
               ></i>
-              <span>QUICK NAVIGATION</span>
+              <span>QUICK NAVIGATION &amp; FILTER</span>
             </div>
             <span class="quick-nav-line"></span>
           </div>
@@ -1159,8 +1160,7 @@
         <div class="guides-nav-grid">
           <a
             href="species.html"
-            class="guide-nav-item filter-trigger"
-            data-filter="species"
+            class="guide-nav-item"
             id="hub-link-species"
           >
             <span class="guide-nav-icon">
@@ -1171,8 +1171,7 @@
 
           <a
             href="care.html"
-            class="guide-nav-item filter-trigger"
-            data-filter="care"
+            class="guide-nav-item"
             id="hub-link-care"
           >
             <span class="guide-nav-icon">
@@ -1183,8 +1182,7 @@
 
           <a
             href="nutrition.html"
-            class="guide-nav-item filter-trigger"
-            data-filter="nutrition"
+            class="guide-nav-item"
             id="hub-link-food"
           >
             <span class="guide-nav-icon">
@@ -1195,8 +1193,7 @@
 
           <a
             href="care.html#health"
-            class="guide-nav-item filter-trigger"
-            data-filter="health"
+            class="guide-nav-item"
             id="hub-link-health"
           >
             <span class="guide-nav-icon">
@@ -1207,8 +1204,7 @@
 
           <a
             href="behaviour.html"
-            class="guide-nav-item filter-trigger"
-            data-filter="behaviour"
+            class="guide-nav-item"
             id="hub-link-behaviour"
           >
             <span class="guide-nav-icon">
@@ -1219,8 +1215,7 @@
 
           <a
             href="safety.html"
-            class="guide-nav-item filter-trigger"
-            data-filter="safety"
+            class="guide-nav-item"
             id="hub-link-safety"
           >
             <span class="guide-nav-icon">
@@ -1229,22 +1224,46 @@
             <span class="guide-nav-label">Safety</span>
           </a>
         </div>
-      </div>
-
-      <!-- Bird Search & Filter Bar (Matching Cats Index Page) -->
-      <div class="bird-search-filter-wrap">
-        <div class="bird-search-bar">
-          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          <input
-            type="text"
-            id="birdSearchInput"
-            placeholder="Search bird topics, nutrition, care, health..."
-            aria-label="Search bird topics"
-          />
+        <div class="bird-guide-controls" role="search" aria-label="Filter bird topics">
+          <div class="bird-guide-search-row">
+            <label class="bird-guide-search-wrap">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input class="bird-guide-search" type="search" id="birdSearchInput"
+                placeholder="Search bird topics, nutrition, care, health..."
+                aria-label="Search bird topics">
+            </label>
+            <button class="bird-guide-reset" id="resetFilterBtn" type="button">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset Filters</span>
+            </button>
+          </div>
+          <div class="bird-guide-filter-row" role="group" aria-label="Filter bird topics">
+            <button class="bird-guide-filter active" type="button" data-filter="all" aria-pressed="true">
+              <span class="bird-guide-filter-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>All Topics
+            </button>
+            <button class="bird-guide-filter" type="button" data-filter="species" aria-pressed="false">
+              <span class="bird-guide-filter-icon"><i class="fa-solid fa-dove" aria-hidden="true"></i></span>Species
+            </button>
+            <button class="bird-guide-filter" type="button" data-filter="care" aria-pressed="false">
+              <span class="bird-guide-filter-icon"><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i></span>Care
+            </button>
+            <button class="bird-guide-filter" type="button" data-filter="nutrition" aria-pressed="false">
+              <span class="bird-guide-filter-icon"><i class="fa-solid fa-seedling" aria-hidden="true"></i></span>Nutrition
+            </button>
+            <button class="bird-guide-filter" type="button" data-filter="health" aria-pressed="false">
+              <span class="bird-guide-filter-icon"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>Health
+            </button>
+            <button class="bird-guide-filter" type="button" data-filter="behaviour" aria-pressed="false">
+              <span class="bird-guide-filter-icon"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>Behaviour
+            </button>
+            <button class="bird-guide-filter" type="button" data-filter="safety" aria-pressed="false">
+              <span class="bird-guide-filter-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>Safety
+            </button>
+          </div>
+          <p class="bird-guide-no-results" data-bird-no-results role="status" hidden>
+            No bird topics found. Try another search or category.
+          </p>
         </div>
-        <button class="bird-filter-btn" id="resetFilterBtn" type="button">
-          <i class="fa-solid fa-filter" aria-hidden="true"></i> Reset Filters
-        </button>
       </div>
 
       <!-- Six Essential Bird Topics Cards -->
@@ -1333,6 +1352,8 @@
             class="bird-card"
             id="card-species"
             data-category="species"
+            data-bird-category="species"
+            data-bird-filter-target
             data-keywords="bird species breeds parrot budgie lovebird cockatiel"
           >
             <div class="bird-card-media">
@@ -1368,6 +1389,8 @@
             class="bird-card"
             id="card-care"
             data-category="care"
+            data-bird-category="care"
+            data-bird-filter-target
             data-keywords="daily care grooming bathing nails beak feathers maintenance"
           >
             <div class="bird-card-media">
@@ -1400,6 +1423,8 @@
             class="bird-card"
             id="card-nutrition"
             data-category="nutrition"
+            data-bird-category="nutrition"
+            data-bird-filter-target
             data-keywords="food nutrition feeding seeds pellets fruits vegetables grains calcium"
           >
             <div class="bird-card-media">
@@ -1435,6 +1460,8 @@
             class="bird-card"
             id="card-health"
             data-category="health"
+            data-bird-category="health"
+            data-bird-filter-target
             data-keywords="health wellness illness veterinary vet examination symptoms"
           >
             <div class="bird-card-media">
@@ -1470,6 +1497,8 @@
             class="bird-card"
             id="card-behaviour"
             data-category="behaviour"
+            data-bird-category="behaviour"
+            data-bird-filter-target
             data-keywords="behaviour behavior training bonding chirping social interaction step up"
           >
             <div class="bird-card-media">
@@ -1505,6 +1534,8 @@
             class="bird-card"
             id="card-housing"
             data-category="safety"
+            data-bird-category="safety"
+            data-bird-filter-target
             data-keywords="housing safety cage habitat perches toys indoor environment toxic fumes"
           >
             <div class="bird-card-media">
@@ -1742,90 +1773,8 @@
         });
       }
 
-      // Bird Topics Search & Filter (Matching Cats Index Page)
-      const searchInput = document.getElementById("birdSearchInput");
-      const birdCards = document.querySelectorAll(".bird-card");
-      const filterTriggers = document.querySelectorAll(".filter-trigger");
-      const resetFilterBtn = document.getElementById("resetFilterBtn");
-      const noResults = document.getElementById("bird-no-results");
-
-      function filterCards(category) {
-        let visibleCount = 0;
-        birdCards.forEach((card) => {
-          const cardCat = card.getAttribute("data-category");
-          if (!category || cardCat === category) {
-            card.style.display = "flex";
-            visibleCount++;
-          } else {
-            card.style.display = "none";
-          }
-        });
-        if (noResults) {
-          noResults.hidden = visibleCount !== 0;
-        }
-      }
-
-      if (searchInput) {
-        searchInput.addEventListener("input", (e) => {
-          const query = e.target.value.toLowerCase().trim();
-          filterTriggers.forEach((t) => t.classList.remove("active-filter"));
-
-          let visibleCount = 0;
-          birdCards.forEach((card) => {
-            const title = card.querySelector("h3")
-              ? card.querySelector("h3").textContent.toLowerCase()
-              : "";
-            const description = card.querySelector("p")
-              ? card.querySelector("p").textContent.toLowerCase()
-              : "";
-            const keywords = card.dataset.keywords
-              ? card.dataset.keywords.toLowerCase()
-              : "";
-
-            if (
-              title.includes(query) ||
-              description.includes(query) ||
-              keywords.includes(query)
-            ) {
-              card.style.display = "flex";
-              visibleCount++;
-            } else {
-              card.style.display = "none";
-            }
-          });
-
-          if (noResults) {
-            noResults.hidden = visibleCount !== 0;
-          }
-        });
-      }
-
-      filterTriggers.forEach((trigger) => {
-        trigger.addEventListener("click", (e) => {
-          e.preventDefault();
-          const category = trigger.getAttribute("data-filter");
-
-          filterTriggers.forEach((t) => t.classList.remove("active-filter"));
-          trigger.classList.add("active-filter");
-
-          if (searchInput) searchInput.value = "";
-          filterCards(category);
-
-          const topicsSection = document.getElementById("bird-topics");
-          if (topicsSection) {
-            topicsSection.scrollIntoView({ behavior: "smooth" });
-          }
-        });
-      });
-
-      if (resetFilterBtn) {
-        resetFilterBtn.addEventListener("click", () => {
-          if (searchInput) searchInput.value = "";
-          filterTriggers.forEach((t) => t.classList.remove("active-filter"));
-          filterCards(null);
-        });
-      }
     </script>
+    <script src="../../../js/bird-guide-controls.js"></script>
     <script src="../../../js/main.js"></script>
 </body>
 </html>

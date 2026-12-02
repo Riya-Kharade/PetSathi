@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="../../../css/global.css">
   <link rel="stylesheet" href="../../../css/home.css">
   <link rel="stylesheet" href="../../../css/inner.css">
+  <link rel="stylesheet" href="../../../css/bird-guide-controls.css">
 
   <style>
     /* =========================================
@@ -1798,7 +1799,7 @@
           <span class="quick-nav-line"></span>
           <div class="quick-nav-badge">
             <i class="fa-regular fa-compass" aria-hidden="true"></i>
-            <span>Quick Navigation</span>
+            <span>QUICK NAVIGATION &amp; FILTER</span>
           </div>
           <span class="quick-nav-line"></span>
         </div>
@@ -1828,6 +1829,38 @@
           <span class="guide-nav-icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Vet Visits</span>
         </a>
+        <a class="guide-nav-item" href="#bird-faqs">
+          <span class="guide-nav-icon"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">FAQs</span>
+        </a>
+        <a class="guide-nav-item" href="#bird-resources">
+          <span class="guide-nav-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Resources</span>
+        </a>
+      </div>
+
+      <div class="bird-guide-controls" role="search" aria-label="Filter bird care sections">
+        <div class="bird-guide-search-row">
+          <label class="bird-guide-search-wrap">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input class="bird-guide-search" type="search" placeholder="Search daily care, housing, health, safety..."
+              aria-label="Search bird care sections">
+          </label>
+          <button class="bird-guide-reset" type="button">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span>Reset Filters</span>
+          </button>
+        </div>
+        <div class="bird-guide-filter-row" role="group" aria-label="Filter bird care sections">
+          <button class="bird-guide-filter active" type="button" data-filter="all" aria-pressed="true"><span class="bird-guide-filter-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>All Topics</button>
+          <button class="bird-guide-filter" type="button" data-filter="daily-care" aria-pressed="false"><span class="bird-guide-filter-icon"><i class="fa-solid fa-sun" aria-hidden="true"></i></span>Daily Care</button>
+          <button class="bird-guide-filter" type="button" data-filter="housing" aria-pressed="false"><span class="bird-guide-filter-icon"><i class="fa-solid fa-house-chimney" aria-hidden="true"></i></span>Housing</button>
+          <button class="bird-guide-filter" type="button" data-filter="health" aria-pressed="false"><span class="bird-guide-filter-icon"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>Health</button>
+          <button class="bird-guide-filter" type="button" data-filter="safety" aria-pressed="false"><span class="bird-guide-filter-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>Safety</button>
+          <button class="bird-guide-filter" type="button" data-filter="vet" aria-pressed="false"><span class="bird-guide-filter-icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>Vet Visits</button>
+          <button class="bird-guide-filter" type="button" data-filter="faqs" aria-pressed="false"><span class="bird-guide-filter-icon"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></span>FAQs</button>
+          <button class="bird-guide-filter" type="button" data-filter="resources" aria-pressed="false"><span class="bird-guide-filter-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>Resources</button>
+        </div>
+        <p class="bird-guide-no-results" data-bird-no-results role="status" hidden>No bird care sections match your search.</p>
       </div>
     </nav>
 
@@ -1835,7 +1868,7 @@
          1. DAILY BIRD CARE
     ========================================= -->
 
-    <section class="birdcare-section" id="daily-care">
+    <section class="birdcare-section" id="daily-care" data-bird-filter-target data-bird-category="daily-care">
       <div class="section-wrap">
         <div class="care-topics-heading">
           <svg class="corner-wave wave-tl" viewBox="0 0 220 130" aria-hidden="true">
@@ -2009,7 +2042,7 @@
          2. HOUSING AND ENVIRONMENT
     ========================================= -->
 
-    <section class="birdcare-section" id="housing">
+    <section class="birdcare-section" id="housing" data-bird-filter-target data-bird-category="housing">
       <div class="section-wrap">
         <div class="care-topics-heading">
           <svg class="corner-wave wave-tl" viewBox="0 0 220 130" aria-hidden="true">
@@ -2127,7 +2160,7 @@
          3. HEALTH AND WELLNESS
     ========================================= -->
 
-    <section class="birdcare-section" id="health">
+    <section class="birdcare-section" id="health" data-bird-filter-target data-bird-category="health">
       <div class="section-wrap">
         <div class="care-topics-heading">
           <svg class="corner-wave wave-tl" viewBox="0 0 220 130" aria-hidden="true">
@@ -2247,7 +2280,7 @@
          4. SAFETY TIPS
     ========================================= -->
 
-    <section class="birdcare-section" id="safety">
+    <section class="birdcare-section" id="safety" data-bird-filter-target data-bird-category="safety">
       <div class="section-wrap">
         <div class="care-topics-heading">
           <svg class="corner-wave wave-tl" viewBox="0 0 220 130" aria-hidden="true">
@@ -2397,7 +2430,7 @@
          5. WHEN TO VISIT A VET
     ========================================= -->
 
-    <section class="birdcare-section" id="vet">
+    <section class="birdcare-section" id="vet" data-bird-filter-target data-bird-category="vet">
       <div class="section-wrap">
         <div class="care-topics-heading">
           <svg class="corner-wave wave-tl" viewBox="0 0 220 130" aria-hidden="true">
@@ -2490,7 +2523,7 @@
          BIRD CARE FAQS
     ========================================= -->
 
-    <section class="birdcare-section" id="bird-faqs">
+    <section class="birdcare-section" id="bird-faqs" data-bird-filter-target data-bird-category="faqs">
       <div class="section-wrap">
         <div class="care-topics-heading">
           <svg class="corner-wave wave-tl" viewBox="0 0 220 130" aria-hidden="true">
@@ -2590,7 +2623,7 @@
          TRUSTED BIRD CARE RESOURCES
     ========================================= -->
 
-    <section class="birdcare-section" id="bird-resources">
+    <section class="birdcare-section" id="bird-resources" data-bird-filter-target data-bird-category="resources">
       <div class="section-wrap">
         <div class="care-topics-heading">
           <svg class="corner-wave wave-tl" viewBox="0 0 220 130" aria-hidden="true">
@@ -2721,6 +2754,7 @@
 
   <div id="footer"></div>
 
+  <script src="../../../js/bird-guide-controls.js"></script>
   <script src="../../../js/main.js"></script>
 
   <script>

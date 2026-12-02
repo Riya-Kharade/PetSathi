@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="../../../css/global.css">
   <link rel="stylesheet" href="../../../css/home.css">
   <link rel="stylesheet" href="../../../css/inner.css">
+  <link rel="stylesheet" href="../../../css/bird-guide-controls.css">
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -630,94 +631,6 @@
       display: inline-block;
     }
 
-    /* =============================================
-       SEARCH & FILTER BAR
-       ============================================= */
-    .search-filter-container {
-      max-width: 980px;
-      margin: 0 auto 36px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      align-items: center;
-    }
-
-    .search-input-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 480px;
-    }
-
-    .search-input-wrap i.search-icon {
-      position: absolute;
-      left: 16px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #7aaa88;
-      font-size: 0.95rem;
-      pointer-events: none;
-    }
-
-    .search-input-wrap input {
-      width: 100%;
-      padding: 12px 18px 12px 44px;
-      border: 1.5px solid #d0e4d5;
-      border-radius: 999px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.92rem;
-      color: var(--ink, #1c2b20);
-      background: #ffffff;
-      outline: none;
-      transition: border-color 0.25s, box-shadow 0.25s;
-      box-sizing: border-box;
-    }
-
-    .search-input-wrap input:focus {
-      border-color: #28764a;
-      box-shadow: 0 0 0 3px rgba(40, 118, 74, 0.12);
-    }
-
-    .filter-pills-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 18px;
-      border: 1.5px solid #d0e4d5;
-      border-radius: 999px;
-      background: #f4faf5;
-      color: #246b43;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.18s, box-shadow 0.18s;
-      white-space: nowrap;
-    }
-
-    .filter-btn:hover {
-      background: #e6f4ea;
-      border-color: #28764a;
-      transform: translateY(-2px);
-    }
-
-    .filter-btn.active {
-      background: #246b43;
-      border-color: #246b43;
-      color: #ffffff;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(36, 107, 67, 0.2);
-    }
-
-    .filter-btn i { font-size: 0.88rem; }
-
     /* CTA */
     .cta {
       margin-top: 0;
@@ -832,9 +745,6 @@
       .cta-actions { width: 100%; flex-direction: column; margin-top: 18px; }
       .cta-actions .button { width: 100%; }
 
-      .search-filter-container { align-items: stretch; }
-      .search-input-wrap { max-width: 100%; }
-      .filter-pills-row { justify-content: flex-start; overflow-x: auto; padding-bottom: 6px; }
     }
 
   </style>
@@ -850,7 +760,7 @@
     <!-- HERO -->
     <section class="hero section-wrap" id="bird-training-hero">
         <div class="hero-copy">
-          <div class="bird-badge-strip">🐾 PETSATHI • BIRD BEHAVIOUR GUIDE</div>
+          <div class="bird-badge-strip"><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> PETSATHI • BIRD BEHAVIOUR GUIDE</div>
           <h1>Every Chirp Has a <em>Meaning!</em></h1>
           <p>
             Discover how birds communicate, learn, play and bond.
@@ -871,9 +781,11 @@
             class="hero-photo"
             id="hero-bird-image">
          <div class="floating-card card-top">
+          <i class="fa-solid fa-brain" aria-hidden="true"></i>
           <span><b>Natural Instincts</b><small>Encourage healthy bird behaviour</small></span></div>
         <div class="floating-card card-bottom">
-          🕊️ <span><b>Trust & Bonding</b><small>Build trust through gentle care</small></span></div>
+          <i class="fa-solid fa-handshake" aria-hidden="true"></i>
+          <span><b>Trust &amp; Bonding</b><small>Build trust through gentle care</small></span></div>
         </div>
     </section>
 
@@ -893,7 +805,7 @@
       <span class="quick-nav-line"></span>
       <div class="quick-nav-badge">
         <i class="fa-regular fa-compass" aria-hidden="true"></i>
-        <span>QUICK NAVIGATION</span>
+        <span>QUICK NAVIGATION &amp; FILTER</span>
       </div>
       <span class="quick-nav-line"></span>
     </div>
@@ -966,6 +878,27 @@
       <span class="guide-nav-label">Training &amp; Enrichment</span>
     </a>
 
+  </div>
+
+  <div class="bird-guide-controls" role="search" aria-label="Filter bird behaviour">
+    <div class="bird-guide-search-row">
+      <label class="bird-guide-search-wrap">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input class="bird-guide-search" type="search" id="behaviour-search"
+          placeholder="Search habits, communication, body language..."
+          aria-label="Search bird behaviour">
+      </label>
+      <button class="bird-guide-reset" type="button" id="reset-filter-btn">
+        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span>Reset Filters</span>
+      </button>
+    </div>
+    <div class="bird-guide-filter-row" role="group" aria-label="Filter bird behaviour">
+      <button class="bird-guide-filter active" type="button" data-filter="all" aria-pressed="true"><span class="bird-guide-filter-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>All Habits</button>
+      <button class="bird-guide-filter" type="button" data-filter="emotion" aria-pressed="false"><span class="bird-guide-filter-icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>Comfort &amp; Care</button>
+      <button class="bird-guide-filter" type="button" data-filter="communication" aria-pressed="false"><span class="bird-guide-filter-icon"><i class="fa-solid fa-volume-high" aria-hidden="true"></i></span>Communication</button>
+      <button class="bird-guide-filter" type="button" data-filter="instinct" aria-pressed="false"><span class="bird-guide-filter-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></span>Natural Instinct</button>
+    </div>
+    <p class="bird-guide-no-results" data-bird-no-results role="status" hidden>No bird behaviour matches your search.</p>
   </div>
 </div>
 
@@ -1197,37 +1130,11 @@
   </div>
 
   <!-- Search & Filter Controls -->
-  <div class="search-filter-container" role="search" aria-label="Filter bird behaviours">
-    <div class="search-input-wrap">
-      <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
-      <input
-        type="search"
-        id="behaviour-search"
-        placeholder="Search a habit (e.g. preening, bathing, foraging)..."
-        aria-label="Search bird behaviours">
-    </div>
-
-    <div class="filter-pills-row" role="group" aria-label="Filter by category">
-      <button class="filter-btn active" data-filter="all" aria-pressed="true">
-        <i class="fa-solid fa-border-all" aria-hidden="true"></i> All Habits
-      </button>
-      <button class="filter-btn" data-filter="emotion" aria-pressed="false">
-        <i class="fa-solid fa-heart" aria-hidden="true"></i> Comfort &amp; Care
-      </button>
-      <button class="filter-btn" data-filter="communication" aria-pressed="false">
-        <i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Communication
-      </button>
-      <button class="filter-btn" data-filter="instinct" aria-pressed="false">
-        <i class="fa-solid fa-leaf" aria-hidden="true"></i> Natural Instinct
-      </button>
-    </div>
-  </div>
-
   <!-- Bird Behaviour Cards Grid (7 Items) -->
   <div class="behaviour-cards-grid" id="behaviour-cards-grid">
 
     <!-- 1. Preening -->
-    <article class="beh-card" data-category="emotion">
+    <article class="beh-card" data-category="emotion" data-bird-category="emotion" data-bird-filter-target>
       <div class="beh-card-media">
         <span class="beh-card-badge"><i class="fa-solid fa-heart" aria-hidden="true"></i> Grooming</span>
         <img src="../../../assets/images/birds/bird-preening.png" alt="Bird using its beak to clean and arrange its feathers" loading="lazy">
@@ -1239,7 +1146,7 @@
     </article>
 
     <!-- 2. Bathing -->
-    <article class="beh-card" data-category="emotion">
+    <article class="beh-card" data-category="emotion" data-bird-category="emotion" data-bird-filter-target>
       <div class="beh-card-media">
         <span class="beh-card-badge"><i class="fa-solid fa-droplet" aria-hidden="true"></i> Hygiene</span>
         <img src="../../../assets/images/birds/bird-bathing.png" alt="Bird bathing and splashing in shallow water" loading="lazy">
@@ -1251,7 +1158,7 @@
     </article>
 
     <!-- 3. Perching -->
-    <article class="beh-card" data-category="instinct">
+    <article class="beh-card" data-category="instinct" data-bird-category="instinct" data-bird-filter-target>
       <div class="beh-card-media">
         <span class="beh-card-badge"><i class="fa-solid fa-tree" aria-hidden="true"></i> Natural Instinct</span>
         <img src="../../../assets/images/birds/bird-perching.png" alt="Bird resting on a natural tree branch" loading="lazy">
@@ -1263,7 +1170,7 @@
     </article>
 
     <!-- 4. Foraging -->
-    <article class="beh-card" data-category="instinct">
+    <article class="beh-card" data-category="instinct" data-bird-category="instinct" data-bird-filter-target>
       <div class="beh-card-media">
         <span class="beh-card-badge"><i class="fa-solid fa-leaf" aria-hidden="true"></i> Instinct</span>
         <img src="../../../assets/images/birds/bird-foraging.png" alt="Bird searching for food among leaves and branches" loading="lazy">
@@ -1275,7 +1182,7 @@
     </article>
 
     <!-- 5. Beak Grinding -->
-    <article class="beh-card" data-category="emotion">
+    <article class="beh-card" data-category="emotion" data-bird-category="emotion" data-bird-filter-target>
       <div class="beh-card-media">
         <span class="beh-card-badge"><i class="fa-solid fa-heart" aria-hidden="true"></i> Relaxation</span>
         <img src="../../../assets/images/birds/bird-beak-grinding.png" alt="Parrot gently grinding its beak while resting" loading="lazy">
@@ -1287,7 +1194,7 @@
     </article>
 
     <!-- 6. Nest Building -->
-    <article class="beh-card" data-category="instinct">
+    <article class="beh-card" data-category="instinct" data-bird-category="instinct" data-bird-filter-target>
       <div class="beh-card-media">
         <span class="beh-card-badge"><i class="fa-solid fa-house" aria-hidden="true"></i> Nesting</span>
         <img src="../../../assets/images/birds/bird-nest-building.png" alt="Bird collecting nesting materials to build a nest" loading="lazy">
@@ -1299,7 +1206,7 @@
     </article>
 
     <!-- 7. Head Tilting -->
-    <article class="beh-card" data-category="communication">
+    <article class="beh-card" data-category="communication" data-bird-category="communication" data-bird-filter-target>
       <div class="beh-card-media">
         <span class="beh-card-badge"><i class="fa-solid fa-eye" aria-hidden="true"></i> Observation</span>
         <img src="../../../assets/images/birds/bird-head-tilting.png" alt="Bird tilting its head while observing something nearby" loading="lazy">
@@ -1309,14 +1216,6 @@
         <p>Birds often tilt their heads to view objects from different angles. This movement helps them use their vision to inspect food, surroundings, and unfamiliar objects.</p>
       </div>
     </article>
-
-    <!-- No Results Fallback -->
-    <div id="no-results-msg" class="no-results-card" style="display: none;">
-      <div class="no-results-icon">🐦</div>
-      <h3>No matching bird habits found</h3>
-      <p>Try searching for another keyword like "preening", "bathing", or "foraging", or reset the category filter.</p>
-      <button class="button button-small" id="reset-filter-btn" type="button">Reset Filters</button>
-    </div>
 
   </div>
 </section>
@@ -1526,68 +1425,6 @@
   <script src="../../../js/main.js"></script>
 
   <script>
-    // ── Search & Filter Logic ────────────────────────────────────────────────
-    const searchInput = document.getElementById('behaviour-search');
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('#behaviour-cards-grid .beh-card');
-    const noResultsMsg = document.getElementById('no-results-msg');
-    const resetFilterBtn = document.getElementById('reset-filter-btn');
-
-    let activeFilter = 'all';
-
-    function applyFilters() {
-      const query = (searchInput.value || '').trim().toLowerCase();
-      let visibleCount = 0;
-
-      cards.forEach(card => {
-        const category = card.dataset.category || '';
-        const text = card.textContent.toLowerCase();
-
-        const matchesFilter = activeFilter === 'all' || category === activeFilter;
-        const matchesQuery = !query || text.includes(query);
-
-        if (matchesFilter && matchesQuery) {
-          card.style.display = '';
-          visibleCount++;
-        } else {
-          card.style.display = 'none';
-        }
-      });
-
-      if (noResultsMsg) {
-        noResultsMsg.style.display = visibleCount === 0 ? 'block' : 'none';
-      }
-    }
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeFilter = btn.dataset.filter;
-        filterBtns.forEach(b => {
-          const isActive = b === btn;
-          b.classList.toggle('active', isActive);
-          b.setAttribute('aria-pressed', String(isActive));
-        });
-        applyFilters();
-      });
-    });
-
-    if (searchInput) {
-      searchInput.addEventListener('input', applyFilters);
-    }
-
-    if (resetFilterBtn) {
-      resetFilterBtn.addEventListener('click', () => {
-        if (searchInput) searchInput.value = '';
-        activeFilter = 'all';
-        filterBtns.forEach(b => {
-          const isAll = b.dataset.filter === 'all';
-          b.classList.toggle('active', isAll);
-          b.setAttribute('aria-pressed', String(isAll));
-        });
-        applyFilters();
-      });
-    }
-
       /* BACK TO TOP */
       const backToTop =
         document.getElementById("backToTop");
@@ -1625,5 +1462,6 @@
     }
   </script>
 
+  <script src="../../../js/bird-guide-controls.js"></script>
 </body>
 </html>
