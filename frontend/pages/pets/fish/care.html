@@ -102,7 +102,9 @@
         font-style: normal;
       }
 
-      /* Quick Navigation & Filter Strip */
+      /* =====================================================================
+       QUICK NAVIGATION & FILTER HUB (EXACT MATCH TO DOG FOOD REFERENCE)
+       ===================================================================== */
       .guides-nav-strip {
         position: relative;
         background: #ffffff;
@@ -111,7 +113,7 @@
         width: calc(100% - 40px);
         border: 1px solid #dceade;
         border-radius: 32px;
-        padding: 40px 36px 36px;
+        padding: 42px 36px 38px;
         box-shadow: 0 4px 24px rgba(35, 80, 50, 0.04);
         overflow: hidden;
       }
@@ -157,30 +159,30 @@
       }
 
       .decor-fish-1 {
-        top: 18px;
-        left: 27px;
-        font-size: 25px;
+        top: 14px;
+        left: 28px;
+        font-size: 28px;
         transform: rotate(-15deg);
       }
 
       .decor-fish-2 {
-        top: 48px;
-        left: 13px;
-        font-size: 17px;
-        transform: rotate(15deg);
+        top: 38px;
+        left: 12px;
+        font-size: 19px;
+        transform: rotate(20deg);
       }
 
       .decor-fish-3 {
-        bottom: 42px;
-        right: 13px;
-        font-size: 17px;
-        transform: rotate(-20deg);
+        bottom: 36px;
+        right: 14px;
+        font-size: 19px;
+        transform: rotate(-25deg);
       }
 
       .decor-fish-4 {
-        bottom: 16px;
-        right: 27px;
-        font-size: 25px;
+        bottom: 14px;
+        right: 28px;
+        font-size: 28px;
         transform: rotate(15deg);
       }
 
@@ -188,7 +190,7 @@
         position: relative;
         z-index: 1;
         text-align: center;
-        margin-bottom: 22px;
+        margin-bottom: 24px;
       }
 
       .quick-nav-eyebrow-wrap {
@@ -230,9 +232,9 @@
       }
 
       .quick-nav-title {
-        font-family: "Manrope", sans-serif !important;
+        font-family: Georgia, "Times New Roman", serif !important;
         font-size: clamp(1.45rem, 2.4vw, 1.95rem);
-        font-weight: 800;
+        font-weight: 700;
         color: #1a251e;
         margin: 0;
         letter-spacing: -0.02em;
@@ -242,36 +244,45 @@
 
       .quick-nav-title span {
         color: #1e6f43;
-        font-weight: 800;
+        font-weight: 700;
       }
 
+      /* Inline Search Bar + Reset Filters Button */
       .guides-nav-search-wrap {
         position: relative;
         z-index: 1;
-        max-width: 660px;
-        margin: 0 auto 24px;
+        max-width: 760px;
+        margin: 0 auto 28px;
+      }
+
+      .guides-nav-controls-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
       }
 
       .guides-nav-search-bar {
+        flex: 1;
         display: flex;
         align-items: center;
-        background: #fafbfa;
-        border: 1px solid #d5ded3;
+        background: #fafcf7;
+        border: 1.5px solid #cce4d2;
         border-radius: 9999px;
         padding: 6px 18px;
-        box-shadow: 0 2px 10px rgba(35, 80, 50, 0.04);
-        transition: all 0.22s ease;
+        box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
+        transition: all 0.25s ease;
       }
 
       .guides-nav-search-bar:focus-within {
         background: #ffffff;
-        border-color: var(--green, #246b43);
-        box-shadow: 0 0 0 3px rgba(40, 104, 73, 0.12);
+        border-color: #237847;
+        box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
       }
 
       .guides-nav-search-icon {
-        color: var(--muted, #64736a);
-        font-size: 0.95rem;
+        color: #237847;
+        font-size: 1rem;
         margin-right: 12px;
         flex-shrink: 0;
       }
@@ -282,16 +293,20 @@
         background: transparent;
         outline: none;
         font-family: "DM Sans", "Manrope", sans-serif;
-        font-size: 0.92rem;
+        font-size: 0.94rem;
         color: #1a251e;
         padding: 8px 0;
+      }
+
+      .guides-nav-search-input::placeholder {
+        color: #7a8c80;
       }
 
       .guides-nav-clear-btn {
         background: none;
         border: none;
         color: #8fa094;
-        font-size: 0.95rem;
+        font-size: 1rem;
         cursor: pointer;
         padding: 4px 8px;
         margin-left: 6px;
@@ -301,23 +316,51 @@
       }
 
       .guides-nav-clear-btn:hover {
-        color: #1a251e;
+        color: #237847;
+      }
+
+      .reset-filter-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 22px;
+        background: #edf7f0;
+        border: 1.5px solid #cce4d2;
+        border-radius: 9999px;
+        color: #1e6f43;
+        font-family: "DM Sans", "Manrope", sans-serif;
+        font-size: 0.9rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: all 0.2s ease;
+      }
+
+      .reset-filter-btn:hover {
+        background: #237847;
+        border-color: #237847;
+        color: #ffffff;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(35, 100, 55, 0.15);
       }
 
       .search-feedback-text {
         text-align: center;
-        font-size: 0.86rem;
+        font-size: 0.88rem;
         color: #246b43;
         font-weight: 600;
-        margin-top: 10px;
+        margin-top: 12px;
         display: none;
       }
 
+      /* Navigation Pills Grid */
       .guides-nav-grid {
         position: relative;
         z-index: 1;
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
         gap: 12px;
         margin: 0;
       }
@@ -326,7 +369,7 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 9px 16px 9px 9px;
+        padding: 8px 16px 8px 8px;
         background: #edf7f0;
         border: 1px solid #cce4d2;
         border-radius: 9999px;
@@ -353,25 +396,30 @@
       }
 
       .guide-nav-item.active {
-        background: #246b43;
-        border-color: #246b43;
-        box-shadow: 0 4px 12px rgba(40, 104, 73, 0.25);
+        background: #237847;
+        border-color: #237847;
+        box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
       }
 
       .guide-nav-icon {
-        width: 36px;
-        height: 36px;
+        width: 38px;
+        height: 38px;
         border-radius: 50%;
         background: #d1ecda;
         color: #1e6f43;
         display: grid;
         place-items: center;
         flex-shrink: 0;
-        font-size: 0.95rem;
+        font-size: 1rem;
         line-height: 1;
         transition:
           background 0.2s ease,
           color 0.2s ease;
+      }
+
+      .guide-nav-icon i {
+        display: inline-block;
+        line-height: 1;
       }
 
       .guide-nav-item:hover .guide-nav-icon,
@@ -381,8 +429,8 @@
       }
 
       .guide-nav-item.active .guide-nav-icon {
-        background: rgba(255, 255, 255, 0.22);
-        color: #ffffff;
+        background: #ffffff;
+        color: #237847;
       }
 
       .guide-nav-label {
@@ -399,53 +447,15 @@
         color: #ffffff;
       }
 
-      .guides-nav-actions {
-        position: relative;
-        z-index: 1;
-        display: flex;
-        justify-content: center;
-        margin-top: 18px;
-      }
-
-      .reset-filter-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 18px;
-        background: #ffffff;
-        border: 1px solid #cbd9ce;
-        border-radius: 9999px;
-        color: #246b43;
-        font-family: "DM Sans", "Manrope", sans-serif;
-        font-size: 0.84rem;
-        font-weight: 700;
-        cursor: pointer;
-        transition: all 0.2s ease;
-      }
-
-      .reset-filter-btn:hover {
-        background: #246b43;
-        border-color: #246b43;
-        color: #ffffff;
-      }
-
-      @media (max-width: 1024px) {
-        .guides-nav-grid {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-      }
-
-      @media (max-width: 900px) {
-        .guides-nav-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
-
       @media (max-width: 560px) {
         .guides-nav-strip {
           width: calc(100% - 28px);
           padding: 32px 18px 26px;
           border-radius: 24px;
+        }
+        .guides-nav-controls-row {
+          flex-direction: column;
+          align-items: stretch;
         }
         .quick-nav-line {
           width: 42px;
@@ -756,7 +766,6 @@
   </head>
 
   <body>
-    <!-- Header and Navigation -->
     <div id="header"></div>
 
     <main>
@@ -812,16 +821,16 @@
         </div>
       </section>
 
-      <!-- Fish Care Quick Navigation & Filter Hub -->
+      <!-- Fish Care Quick Navigation & Filter Hub (Dog Food Reference Design) -->
       <div class="guides-nav-strip" id="quick-nav-filter">
         <div class="quick-nav-decor decor-top-left" aria-hidden="true">
-          <i class="fa-solid fa-fish decor-fish decor-fish-1"></i>
-          <i class="fa-solid fa-fish-fins decor-fish decor-fish-2"></i>
+          <i class="fa-solid fa-paw decor-fish decor-fish-1"></i>
+          <i class="fa-solid fa-paw decor-fish decor-fish-2"></i>
         </div>
 
         <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
-          <i class="fa-solid fa-fish-fins decor-fish decor-fish-3"></i>
-          <i class="fa-solid fa-fish decor-fish decor-fish-4"></i>
+          <i class="fa-solid fa-paw decor-fish decor-fish-3"></i>
+          <i class="fa-solid fa-paw decor-fish decor-fish-4"></i>
         </div>
 
         <div class="quick-nav-header">
@@ -841,26 +850,37 @@
           </h3>
         </div>
 
+        <!-- Inline Search Bar + Reset Filters Button -->
         <div class="guides-nav-search-wrap">
-          <div class="guides-nav-search-bar">
-            <i
-              class="fa-solid fa-magnifying-glass guides-nav-search-icon"
-              aria-hidden="true"
-            ></i>
-            <input
-              type="text"
-              id="care-search-box"
-              class="guides-nav-search-input"
-              placeholder="Search setup, water quality, filtration, temperature, care tips..."
-              aria-label="Search Fish Care Guide"
-            />
+          <div class="guides-nav-controls-row">
+            <div class="guides-nav-search-bar">
+              <i
+                class="fa-solid fa-magnifying-glass guides-nav-search-icon"
+                aria-hidden="true"
+              ></i>
+              <input
+                type="text"
+                id="care-search-box"
+                class="guides-nav-search-input"
+                placeholder="Search setup, water quality, filtration, temperature, care tips..."
+                aria-label="Search Fish Care Guide"
+              />
+              <button
+                id="clear-search-btn"
+                class="guides-nav-clear-btn"
+                aria-label="Clear search input"
+                type="button"
+              >
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
             <button
-              id="clear-search-btn"
-              class="guides-nav-clear-btn"
-              aria-label="Clear search input"
+              id="reset-filters-btn"
+              class="reset-filter-btn"
               type="button"
             >
-              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset
+              Filters
             </button>
           </div>
           <div
@@ -871,6 +891,7 @@
           ></div>
         </div>
 
+        <!-- Single-Row Filter & Section Navigation Pills -->
         <div
           class="guides-nav-grid"
           role="tablist"
@@ -932,7 +953,7 @@
             <span class="guide-nav-icon"
               ><i class="fa-solid fa-temperature-half" aria-hidden="true"></i
             ></span>
-            <span class="guide-nav-label">Temperature &amp; Lighting</span>
+            <span class="guide-nav-label">Temperature</span>
           </button>
 
           <button
@@ -944,7 +965,7 @@
             <span class="guide-nav-icon"
               ><i class="fa-solid fa-calendar-check" aria-hidden="true"></i
             ></span>
-            <span class="guide-nav-label">Daily Fish Care</span>
+            <span class="guide-nav-label">Daily Care</span>
           </button>
 
           <button
@@ -956,7 +977,7 @@
             <span class="guide-nav-icon"
               ><i class="fa-solid fa-water" aria-hidden="true"></i
             ></span>
-            <span class="guide-nav-label">Fish Acclimation</span>
+            <span class="guide-nav-label">Acclimation</span>
           </button>
 
           <button
@@ -969,13 +990,6 @@
               ><i class="fa-solid fa-lightbulb" aria-hidden="true"></i
             ></span>
             <span class="guide-nav-label">Care Tips</span>
-          </button>
-        </div>
-
-        <div class="guides-nav-actions">
-          <button id="reset-filters-btn" class="reset-filter-btn" type="button">
-            <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Reset
-            Filters
           </button>
         </div>
       </div>
@@ -1176,7 +1190,7 @@
               </ul>
             </div>
             <img
-              src="https://images.unsplash.com/photo-1784766029024-fe0adb02c313?auto=format&fit=crop&w=900&q=85"
+              src="https://images.unsplash.com/photo-1784766029024-fe0adb02c313?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
               alt="Aquarium filter equipment and a clean planted fish tank"
               loading="lazy"
             />
@@ -1244,7 +1258,7 @@
               </ul>
             </div>
             <img
-              src="https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&fit=crop&w=900&q=85"
+              src="https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
               alt="Aquarium illuminated to show fish and aquatic plants"
               loading="lazy"
             />
@@ -1381,7 +1395,7 @@
               </ul>
             </div>
             <img
-              src="https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=900&q=85"
+              src="https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
               alt="Small tropical fish swimming in a calm aquarium"
               loading="lazy"
             />
@@ -1515,7 +1529,6 @@
       </section>
     </main>
 
-    <!-- Footer -->
     <div id="footer"></div>
 
     <script src="../../../js/main.js"></script>
