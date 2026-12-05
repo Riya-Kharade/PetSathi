@@ -14,6 +14,7 @@
 
   <!-- Core PetSathi Stylesheets -->
   <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/home.css">
   <link rel="stylesheet" href="../css/faq.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
@@ -28,74 +29,70 @@
     <!-- ========================================================
          2. FAQ HERO SECTION
          ======================================================== -->
-    <section class="faq-hero">
-      <div class="faq-hero-inner section-wrap">
-        <div class="faq-hero-main">
-          <div class="faq-hero-copy">
-            <div class="faq-badge-strip">
-              <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
-              <span>PetSathi &bull; Help Center &amp; FAQ</span>
-            </div>
+    <section class="hero section-wrap" id="faq-hero">
+      <div class="hero-copy">
+        <div class="faq-badge-strip">
+          <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
+          <span>PetSathi &bull; Help Center &amp; FAQ</span>
+        </div>
 
-            <h1>Frequently Asked <em>Questions</em></h1>
+        <h1>Frequently Asked <em>Questions</em></h1>
 
-            <p class="hero-subtitle">
-              Everything pet parents need to know about daily pet care, trusted walking companions,
-              PetSathi services, and managing your account. Search by keyword or browse by category below.
-            </p>
+        <p>
+          Everything pet parents need to know about daily pet care, trusted walking companions,
+          PetSathi services, and managing your account. Search by keyword or browse by category below.
+        </p>
 
-            <!-- Live Search Bar -->
-            <div class="faq-search-wrapper">
-              <form class="faq-search-bar" id="faq-search-form" role="search" aria-label="Search FAQs">
-                <span class="faq-search-icon" aria-hidden="true">
-                  <i class="fa-solid fa-magnifying-glass"></i>
-                </span>
-                <input
-                  type="search"
-                  class="faq-search-input"
-                  id="faq-search"
-                  placeholder="Search questions (e.g. walking, nutrition, safety, account)..."
-                  autocomplete="off"
-                >
-                <button type="button" class="faq-search-clear" id="faq-search-clear" aria-label="Clear search input">
-                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-                </button>
-                <button type="submit" class="faq-search-btn">
-                  <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                  <span>Search</span>
-                </button>
-              </form>
-            </div>
-
-            <!-- Support row link -->
-            <div class="faq-hero-support-row">
-              <span>Need personalized assistance?</span>
-              <a href="contact.html">Contact Us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            </div>
-          </div>
-
-          <div class="faq-hero-visual">
-            <div class="faq-hero-blob"></div>
-            <img
-              src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=85"
-              alt="Two happy dogs playing together on a sunny grass field"
-              class="faq-hero-photo"
+        <!-- Live Search Bar -->
+        <div class="faq-search-wrapper">
+          <form class="faq-search-bar" id="faq-search-form" role="search" aria-label="Search FAQs">
+            <span class="faq-search-icon" aria-hidden="true">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </span>
+            <input
+              type="search"
+              class="faq-search-input"
+              id="faq-search"
+              placeholder="Search questions (e.g. walking, nutrition, safety, account)..."
+              autocomplete="off"
             >
-            <div class="faq-floating-card faq-card-top">
-              <i class="fa-solid fa-headset" aria-hidden="true"></i>
-              <span>
-                <b>Helpful Guidance</b>
-                <small>Clear answers for pet parents</small>
-              </span>
-            </div>
-            <div class="faq-floating-card faq-card-bottom">
-              <i class="fa-solid fa-shield-heart" aria-hidden="true"></i>
-              <span>
-                <b>6 Organized Topics</b>
-                <small id="heroFaqCountLabel">26 curated answers</small>
-              </span>
-            </div>
-          </div>
+            <button type="button" class="faq-search-clear" id="faq-search-clear" aria-label="Clear search input">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+            <button type="submit" class="faq-search-btn">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <span>Search</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Support row link -->
+        <div class="faq-hero-support-row">
+          <span>Need personalized assistance?</span>
+          <a href="contact.html">Contact Us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-blob"></div>
+        <img
+          src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=85"
+          alt="Two happy dogs playing together on a sunny grass field"
+          class="hero-photo"
+        >
+        <div class="floating-card card-top">
+          <i class="fa-solid fa-headset" aria-hidden="true"></i>
+          <span>
+            <b>Helpful Guidance</b>
+            <small>Clear answers for pet parents</small>
+          </span>
+        </div>
+        <div class="floating-card card-bottom">
+          <i class="fa-solid fa-shield-heart" aria-hidden="true"></i>
+          <span>
+            <b>6 Organized Topics</b>
+            <small id="heroFaqCountLabel">26 curated answers</small>
+          </span>
         </div>
       </div>
     </section>
@@ -767,29 +764,18 @@
     <!-- ========================================================
          6. STILL NEED HELP / CONTACT CTA SECTION
          ======================================================== -->
-    <section class="faq-final-cta section-wrap" aria-labelledby="still-help-title">
-      <div class="faq-cta-card">
-        <div class="faq-cta-copy">
-          <div class="faq-cta-eyebrow">
-            <i class="fa-solid fa-life-ring" aria-hidden="true"></i>
-            <span>STILL NEED HELP?</span>
-          </div>
-          <h2 id="still-help-title">Didn't Find Your <em>Answer?</em></h2>
-          <p>
-            Our community team is happy to assist with questions about pet care guides,
-            walker services, or using PetSathi. Reach out to us directly and we will be glad to help.
-          </p>
-        </div>
-        <div class="faq-cta-actions">
-          <a class="button" href="contact.html">
-            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-            <span>Contact Us</span>
-          </a>
-          <a class="button button-outline" href="services/index.html">
-            <i class="fa-solid fa-paw" aria-hidden="true"></i>
-            <span>Explore Services</span>
-          </a>
-        </div>
+    <section class="cta section-wrap faq-final-cta" aria-labelledby="still-help-title">
+      <div>
+        <div class="eyebrow">STILL NEED HELP?</div>
+        <h2 id="still-help-title">Didn't Find Your <em>Answer?</em></h2>
+        <p>
+          Our community team is happy to assist with questions about pet care guides,
+          walker services, or using PetSathi. Reach out to us directly and we will be glad to help.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a class="button button-light" href="contact.html">Contact Us ↗</a>
+        <a class="button button-outline" href="services/index.html">Explore Services</a>
       </div>
     </section>
   </main>
