@@ -11,69 +11,86 @@
   <link rel="stylesheet" href="../css/global.css">
   <style>
     .not-found {
+      --err: #b3261e;
+      --err-dark: #8f1d17;
+      --err-soft: #fde4e4;
+      position: relative;
       min-height: calc(100vh - 84px);
       display: grid;
       place-items: center;
       padding: 48px 20px;
       overflow: hidden;
-      background: radial-gradient(ellipse at 50% 40%, #f0f3eb 0, var(--cream) 68%);
       text-align: center;
     }
 
+    /* global.css forces a white background (!important) on main and its children */
+    main.not-found {
+      background-color: #fde8e8 !important;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(224, 108, 108, .16) 0, transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(224, 108, 108, .14) 0, transparent 40%),
+        linear-gradient(160deg, #fff3f3 0%, #fde8e8 55%, #fbdede 100%) !important;
+    }
+
+    main.not-found > .not-found-content {
+      background: transparent !important;
+    }
+
+    .bg-paws {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      fill: #c0392b;
+      opacity: .09;
+    }
+
     .not-found-content {
-      width: min(100%, 620px);
+      position: relative;
+      width: min(100%, 640px);
     }
 
     .pet-illustration {
-      position: relative;
-      display: inline-grid;
-      place-items: center;
-      width: 150px;
-      height: 150px;
-      margin-bottom: 12px;
-      border-radius: 50%;
-      background: var(--peach);
-      font-size: 5rem;
+      width: 190px;
+      height: auto;
+      margin: 0 auto 8px;
+      display: block;
     }
 
-    .pet-illustration::before,
-    .pet-illustration::after {
-      position: absolute;
-      font-size: 2rem;
-      content: "🐾";
-    }
-
-    .pet-illustration::before {
-      top: 4px;
-      right: -24px;
-      transform: rotate(20deg);
-    }
-
-    .pet-illustration::after {
-      bottom: 4px;
-      left: -24px;
-      transform: rotate(-20deg);
+    .not-found .eyebrow {
+      color: var(--err-dark);
     }
 
     .error-code {
       margin: 0;
-      color: var(--green);
+      color: var(--err);
       font-size: clamp(6rem, 22vw, 10rem);
       font-weight: 800;
       line-height: .95;
       letter-spacing: -.08em;
+      text-shadow: 0 8px 24px rgba(179, 38, 30, .18);
     }
 
     .not-found h1 {
       margin: 16px 0 12px;
-      font-size: clamp(2rem, 6vw, 3.25rem);
-      letter-spacing: -2px;
+      color: #4a1512;
+      font-size: clamp(1.9rem, 5.5vw, 3rem);
+      letter-spacing: -1.5px;
     }
 
     .not-found p {
       max-width: 470px;
       margin: 0 auto 28px;
+      color: #5a2b28;
       font-size: 1.05rem;
+    }
+
+    .not-found .error-code {
+      max-width: none;
+      margin: 0;
+      color: var(--err);
+      font-size: clamp(6rem, 22vw, 10rem);
     }
 
     .not-found-actions {
@@ -83,9 +100,53 @@
       gap: 12px;
     }
 
-    .back-button {
+    .not-found .button {
+      border-color: var(--err);
+      background: var(--err);
+      box-shadow: 0 8px 20px rgba(179, 38, 30, .22);
       cursor: pointer;
       font: inherit;
+      font-weight: 700;
+    }
+
+    .not-found .button:hover {
+      border-color: var(--err-dark);
+      background: var(--err-dark);
+    }
+
+    .not-found .button-outline {
+      border-color: #d98c88;
+      background: rgba(255, 255, 255, .7);
+      box-shadow: none;
+      color: var(--err-dark);
+    }
+
+    .not-found .button-outline:hover {
+      border-color: var(--err-dark);
+      background: var(--err-dark);
+      color: #fff;
+    }
+
+    .not-found .button:focus-visible {
+      outline: 3px solid #4a1512;
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .pet-illustration .tail {
+        transform-origin: 150px 140px;
+        animation: wag 1.6s ease-in-out infinite;
+      }
+    }
+
+    @keyframes wag {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .not-found .button { transition: none; }
+      .not-found .button:hover { transform: none; }
     }
 
     @media (max-width: 600px) {
@@ -95,9 +156,7 @@
       }
 
       .pet-illustration {
-        width: 122px;
-        height: 122px;
-        font-size: 4rem;
+        width: 150px;
       }
 
       .not-found p {
@@ -117,15 +176,36 @@
 <body>
   <div id="header"></div>
   <main class="not-found">
+    <svg class="bg-paws" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g transform="translate(70 90) rotate(-20)"><ellipse cx="0" cy="8" rx="13" ry="11"/><ellipse cx="-14" cy="-8" rx="5" ry="7"/><ellipse cx="-5" cy="-17" rx="5" ry="7"/><ellipse cx="6" cy="-17" rx="5" ry="7"/><ellipse cx="15" cy="-8" rx="5" ry="7"/></g><g transform="translate(150 200) rotate(15)"><ellipse cx="0" cy="8" rx="13" ry="11"/><ellipse cx="-14" cy="-8" rx="5" ry="7"/><ellipse cx="-5" cy="-17" rx="5" ry="7"/><ellipse cx="6" cy="-17" rx="5" ry="7"/><ellipse cx="15" cy="-8" rx="5" ry="7"/></g><g transform="translate(40 320) rotate(-10)"><ellipse cx="0" cy="8" rx="13" ry="11"/><ellipse cx="-14" cy="-8" rx="5" ry="7"/><ellipse cx="-5" cy="-17" rx="5" ry="7"/><ellipse cx="6" cy="-17" rx="5" ry="7"/><ellipse cx="15" cy="-8" rx="5" ry="7"/></g><g transform="translate(1130 70) rotate(20)"><ellipse cx="0" cy="8" rx="13" ry="11"/><ellipse cx="-14" cy="-8" rx="5" ry="7"/><ellipse cx="-5" cy="-17" rx="5" ry="7"/><ellipse cx="6" cy="-17" rx="5" ry="7"/><ellipse cx="15" cy="-8" rx="5" ry="7"/></g><g transform="translate(1050 230) rotate(-15)"><ellipse cx="0" cy="8" rx="13" ry="11"/><ellipse cx="-14" cy="-8" rx="5" ry="7"/><ellipse cx="-5" cy="-17" rx="5" ry="7"/><ellipse cx="6" cy="-17" rx="5" ry="7"/><ellipse cx="15" cy="-8" rx="5" ry="7"/></g><g transform="translate(1150 360) rotate(10)"><ellipse cx="0" cy="8" rx="13" ry="11"/><ellipse cx="-14" cy="-8" rx="5" ry="7"/><ellipse cx="-5" cy="-17" rx="5" ry="7"/><ellipse cx="6" cy="-17" rx="5" ry="7"/><ellipse cx="15" cy="-8" rx="5" ry="7"/></g><g transform="translate(220 480) rotate(25)"><ellipse cx="0" cy="8" rx="13" ry="11"/><ellipse cx="-14" cy="-8" rx="5" ry="7"/><ellipse cx="-5" cy="-17" rx="5" ry="7"/><ellipse cx="6" cy="-17" rx="5" ry="7"/><ellipse cx="15" cy="-8" rx="5" ry="7"/></g><g transform="translate(960 500) rotate(-25)"><ellipse cx="0" cy="8" rx="13" ry="11"/><ellipse cx="-14" cy="-8" rx="5" ry="7"/><ellipse cx="-5" cy="-17" rx="5" ry="7"/><ellipse cx="6" cy="-17" rx="5" ry="7"/><ellipse cx="15" cy="-8" rx="5" ry="7"/></g><g transform="translate(600 40) rotate(5)"><ellipse cx="0" cy="8" rx="13" ry="11"/><ellipse cx="-14" cy="-8" rx="5" ry="7"/><ellipse cx="-5" cy="-17" rx="5" ry="7"/><ellipse cx="6" cy="-17" rx="5" ry="7"/><ellipse cx="15" cy="-8" rx="5" ry="7"/></g><g transform="translate(620 560) rotate(-5)"><ellipse cx="0" cy="8" rx="13" ry="11"/><ellipse cx="-14" cy="-8" rx="5" ry="7"/><ellipse cx="-5" cy="-17" rx="5" ry="7"/><ellipse cx="6" cy="-17" rx="5" ry="7"/><ellipse cx="15" cy="-8" rx="5" ry="7"/></g></svg>
     <div class="not-found-content">
-      <div class="pet-illustration" aria-hidden="true">🐶</div>
+      <svg class="pet-illustration" viewBox="0 0 200 190" role="img" aria-label="Illustration of a confused puppy with a question mark">
+        <ellipse cx="100" cy="176" rx="62" ry="9" fill="#e8b4b4" opacity=".55"/>
+        <path class="tail" d="M146 140 C168 128 176 108 168 94" fill="none" stroke="#c98a5b" stroke-width="12" stroke-linecap="round"/>
+        <ellipse cx="100" cy="138" rx="46" ry="38" fill="#e0a673"/>
+        <ellipse cx="100" cy="150" rx="24" ry="24" fill="#f6dcc0"/>
+        <ellipse cx="72" cy="170" rx="13" ry="7" fill="#f6dcc0"/>
+        <ellipse cx="128" cy="170" rx="13" ry="7" fill="#f6dcc0"/>
+        <path d="M54 62 C36 60 28 92 40 108 C50 114 60 100 62 84 Z" fill="#a8683a"/>
+        <path d="M146 62 C164 60 172 92 160 108 C150 114 140 100 138 84 Z" fill="#a8683a"/>
+        <circle cx="100" cy="82" r="48" fill="#e0a673"/>
+        <ellipse cx="100" cy="102" rx="26" ry="20" fill="#f6dcc0"/>
+        <circle cx="82" cy="78" r="8" fill="#fff"/><circle cx="118" cy="78" r="8" fill="#fff"/>
+        <circle cx="84" cy="80" r="4" fill="#26372e"/><circle cx="120" cy="80" r="4" fill="#26372e"/>
+        <path d="M72 70 L92 62" stroke="#6b3d1f" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M128 70 L108 62" stroke="#6b3d1f" stroke-width="3.5" stroke-linecap="round"/>
+        <ellipse cx="100" cy="94" rx="9" ry="6.5" fill="#26372e"/>
+        <path d="M92 108 Q100 103 108 108" fill="none" stroke="#26372e" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="160" cy="34" r="20" fill="#fff" stroke="#b3261e" stroke-width="3"/>
+        <text x="160" y="43" text-anchor="middle" font-size="26" font-weight="800" fill="#b3261e" font-family="Manrope, Arial, sans-serif">?</text>
+      </svg>
       <div class="eyebrow">Looks like a little detour</div>
       <p class="error-code" aria-label="Error 404">404</p>
-      <h1>Oops! Page Not Found</h1>
-      <p>Our curious pup sniffed around, but this page seems to have wandered off. Let's get you back to somewhere familiar.</p>
+      <h1>Oops! This Paw-some Page Is Missing!</h1>
+      <p>Our curious pup sniffed around, but the page you asked for could not be found. It may have moved or never existed. Let's get you back to somewhere familiar.</p>
       <div class="not-found-actions">
-        <a class="button" href="../../index.html">Back to Home <span aria-hidden="true">↗</span></a>
+        <a class="button" href="../../index.html">Go to Homepage <span aria-hidden="true">↗</span></a>
         <button class="button button-outline back-button" type="button" onclick="if (history.length > 1) history.back(); else location.href='../../index.html'">Go Back</button>
+        <a class="button button-outline" href="pets/index.html">Explore Pets</a>
       </div>
     </div>
   </main>
