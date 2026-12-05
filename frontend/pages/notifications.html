@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Stay updated with your PetSathi alerts, pet care reminders, walking logs, booking confirmations, and general announcements.">
-  <title>Notifications | PetSathi</title>
+  <meta name="description" content="Stay updated with your PetSathi alerts, pet care reminders, walking logs, booking confirmations, and platform announcements.">
+  <title>Your Notifications | PetSathi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -22,48 +22,111 @@
        Main Content: Notifications Center
        ====================================================================== -->
   <main>
-    <!-- Page Hero / Heading -->
+    <!-- Hero / Page Header -->
     <section class="notif-hero">
-      <div class="eyebrow">🐾 PetSathi • Notification Center</div>
-      <div class="notif-hero-icon" aria-hidden="true">🔔</div>
-      <h1>Notifications</h1>
-      <p>Stay updated on your pet's care milestones, daily walking logs, booking confirmations, and community announcements.</p>
+      <div class="notif-hero-inner">
+        <div class="notif-hero-copy">
+          <span class="notif-kicker">
+            <i class="fa-solid fa-bell" aria-hidden="true"></i>
+            <span>PETSATHI &bull; NOTIFICATION CENTER</span>
+          </span>
 
-      <div class="notif-hero-stats">
-        <div class="stat-pill stat-unread">
-          <span class="stat-bubble" id="statUnreadCount">0</span>
-          <span>Unread Updates</span>
+          <h1>Your <em>Notifications</em></h1>
+
+          <p>
+            Stay updated with important PetSathi activities, pet care milestones,
+            daily walking logs, booking confirmations, and community announcements.
+          </p>
+
+          <div class="notif-hero-stats">
+            <div class="stat-pill stat-unread">
+              <span class="stat-bubble" id="statUnreadCount">0</span>
+              <span>Unread Updates</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-bubble" id="statTotalCount">0</span>
+              <span>Total Notifications</span>
+            </div>
+          </div>
         </div>
-        <div class="stat-pill">
-          <span class="stat-bubble" id="statTotalCount">0</span>
-          <span>Total Notifications</span>
+
+        <div class="notif-hero-art" aria-hidden="true">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+          <div class="hero-bell-badge">
+            <i class="fa-solid fa-bell"></i>
+          </div>
+
+          <div class="floating-card floating-card-top">
+            <span class="floating-icon">
+              <i class="fa-solid fa-paw"></i>
+            </span>
+            <span>
+              <strong>Care &amp; Walk Alerts</strong>
+              <small>Real-time activity logs</small>
+            </span>
+          </div>
+
+          <div class="floating-card floating-card-bottom">
+            <span class="floating-icon floating-icon-warm">
+              <i class="fa-solid fa-calendar-check"></i>
+            </span>
+            <span>
+              <strong>Bookings &amp; Updates</strong>
+              <small>Never miss a milestone</small>
+            </span>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Notifications Section -->
-    <section class="notif-wrapper">
-      <!-- Toolbar: Filters & Actions -->
+    <section class="notif-wrapper section-wrap">
+      <!-- Quick Navigation / Filter Section -->
       <div class="notif-toolbar">
-        <!-- Filter Tabs -->
+        <div class="notif-filter-header">
+          <div class="notif-filter-title">
+            <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+            <span>Filter Notifications</span>
+          </div>
+          <span class="notif-filter-hint">Select a view or category</span>
+        </div>
+
         <div class="notif-filters" role="tablist" aria-label="Filter notifications">
           <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">
-            All <span class="tab-count" id="countAll">0</span>
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <span>All Notifications</span>
+            <span class="tab-count" id="countAll">0</span>
           </button>
           <button class="filter-tab" data-filter="unread" role="tab" aria-selected="false">
-            Unread <span class="tab-count" id="countUnread">0</span>
+            <i class="fa-solid fa-circle-dot" aria-hidden="true"></i>
+            <span>Unread</span>
+            <span class="tab-count" id="countUnread">0</span>
+          </button>
+          <button class="filter-tab" data-filter="read" role="tab" aria-selected="false">
+            <i class="fa-solid fa-check-double" aria-hidden="true"></i>
+            <span>Read</span>
+            <span class="tab-count" id="countRead">0</span>
           </button>
           <button class="filter-tab" data-filter="care" role="tab" aria-selected="false">
-            🩺 Pet Care <span class="tab-count" id="countCare">0</span>
+            <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
+            <span>Pet Care</span>
+            <span class="tab-count" id="countCare">0</span>
           </button>
           <button class="filter-tab" data-filter="walking" role="tab" aria-selected="false">
-            🐕 Pet Walking <span class="tab-count" id="countWalking">0</span>
+            <i class="fa-solid fa-person-walking" aria-hidden="true"></i>
+            <span>Pet Walking</span>
+            <span class="tab-count" id="countWalking">0</span>
           </button>
           <button class="filter-tab" data-filter="booking" role="tab" aria-selected="false">
-            📅 Bookings <span class="tab-count" id="countBooking">0</span>
+            <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+            <span>Bookings</span>
+            <span class="tab-count" id="countBooking">0</span>
           </button>
           <button class="filter-tab" data-filter="announcement" role="tab" aria-selected="false">
-            📢 Announcements <span class="tab-count" id="countAnnouncement">0</span>
+            <i class="fa-solid fa-bullhorn" aria-hidden="true"></i>
+            <span>Announcements</span>
+            <span class="tab-count" id="countAnnouncement">0</span>
           </button>
         </div>
 
@@ -74,13 +137,16 @@
           </div>
           <div class="notif-actions-btns">
             <button id="markAllReadBtn" class="btn-action btn-action-primary" title="Mark all notifications as read">
-              <span>✓✓</span> Mark All as Read
+              <i class="fa-solid fa-check-double" aria-hidden="true"></i>
+              <span>Mark All as Read</span>
             </button>
-            <button id="clearAllBtn" class="btn-action btn-action-ghost" title="Clear all notifications to view empty state">
-              <span>🗑</span> Clear All
+            <button id="clearAllBtn" class="btn-action btn-action-danger-ghost" title="Clear all notifications">
+              <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+              <span>Clear All</span>
             </button>
             <button id="resetDemoBtn" class="btn-action btn-action-secondary" style="display: none;" title="Restore sample notifications">
-              <span>↻</span> Restore Demo
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Restore Sample Alerts</span>
             </button>
           </div>
         </div>
@@ -93,21 +159,49 @@
 
       <!-- Empty State -->
       <div id="emptyState" class="notif-empty-state" style="display: none;">
-        <div class="empty-state-emoji" aria-hidden="true">🐾</div>
-        <h3 id="emptyStateTitle">No notifications yet</h3>
-        <p id="emptyStateDesc">You're all caught up! When updates about your pets, walks, or bookings arrive, they will appear right here.</p>
+        <div class="empty-state-icon" aria-hidden="true">
+          <i class="fa-solid fa-bell-slash"></i>
+        </div>
+        <h3 id="emptyStateTitle">You're All Caught Up!</h3>
+        <p id="emptyStateDesc">There are currently no notifications to display. Check back later for updates on your pets, walks, and bookings.</p>
         <div class="empty-state-actions">
-          <button id="emptyStateActionBtn" class="button button-small">↻ Restore Sample Notifications</button>
-          <a href="pets/index.html" class="button button-small button-outline">Explore Pets ↗</a>
-          <a href="walker/index.html" class="button button-small button-outline">Find a Walker ↗</a>
+          <button id="emptyStateActionBtn" class="button button-small">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Restore Sample Notifications</span>
+          </button>
+          <a href="../../index.html" class="button button-small button-outline">
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
+            <span>Return Home</span>
+          </a>
+          <a href="pets/index.html" class="button button-small button-outline">
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+            <span>Explore Pets</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="notif-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle" aria-describedby="confirmModalDesc" hidden>
+    <div class="notif-modal">
+      <div class="notif-modal-icon" aria-hidden="true">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 id="confirmModalTitle">Confirm Action</h3>
+      <p id="confirmModalDesc">Are you sure you want to proceed?</p>
+      <div class="notif-modal-actions">
+        <button id="confirmCancelBtn" type="button" class="btn-action btn-action-secondary">Cancel</button>
+        <button id="confirmProceedBtn" type="button" class="btn-action btn-action-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification Feedback -->
   <div id="notifToast" class="notif-toast" role="status" aria-live="polite">
-    <span class="toast-icon">✓</span>
+    <span class="toast-icon" aria-hidden="true">
+      <i class="fa-solid fa-circle-check"></i>
+    </span>
     <span id="toastMessage">Action completed</span>
   </div>
 
