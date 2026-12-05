@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore PetSathi Pet Walker Profiles, filter sample walkers by location, experience, and pet size, view detailed walker profiles, or register as a pet walker with photo preview.">
+  <title>Walker Profiles | PetSathi - Every Paw Deserves a Happy Walk</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Core & Page Stylesheets -->
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/walker-profile.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+  <!-- Shared PetSathi Header -->
+  <div id="header"></div>
+
+  <main class="walker-profile-page">
+    <!-- ====================================================================
+         1. MAIN HERO SECTION
+         ==================================================================== -->
+    <section class="wp-hero" aria-labelledby="wpHeroHeading">
+      <div class="section-wrap wp-hero-grid">
+        <div class="wp-hero-copy">
+          <div class="wp-eyebrow">
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+            <span>PetSathi &bull; Walker Profiles</span>
+          </div>
+
+          <h1 id="wpHeroHeading">Meet Your Pet's Next <em>Favourite Walking Buddy!</em></h1>
+
+          <p class="wp-hero-lead">
+            Explore sample pet walker profiles, compare experience, services, preferred pet sizes, and availability, or register your own walker profile with a live photo preview.
+          </p>
+
+          <div class="wp-hero-actions">
+            <a href="#available-walkers" class="button">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <span>Explore Walkers</span>
+            </a>
+            <a href="#walker-registration" class="button button-outline">
+              <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+              <span>Become a Walker</span>
+            </a>
+          </div>
+
+          <div class="wp-hero-pills">
+            <span class="wp-pill">
+              <i class="fa-solid fa-dog" aria-hidden="true"></i> All Dog Sizes &amp; Breeds
+            </span>
+            <span class="wp-pill">
+              <i class="fa-solid fa-camera" aria-hidden="true"></i> Live Photo Preview
+            </span>
+            <span class="wp-pill">
+              <i class="fa-solid fa-shield-heart" aria-hidden="true"></i> Pet-First Safety Guide
+            </span>
+          </div>
+        </div>
+
+        <div class="wp-hero-visual">
+          <div class="wp-hero-card">
+            <img
+              src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1000&q=85"
+              alt="Two happy dogs enjoying an outdoor walk together on leashes"
+              class="wp-hero-photo"
+              onerror="this.onerror=null;this.src='../../assets/images/cats/cat-purring.jpg';"
+            >
+            <div class="wp-hero-caption">
+              <i class="fa-solid fa-paw" aria-hidden="true"></i>
+              <span>Discover caring local companions for daily walks &amp; play</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. QUICK NAVIGATION SECTION
+         ==================================================================== -->
+    <nav class="wp-quick-nav" aria-label="Walker profile sections">
+      <div class="wp-quick-nav-inner">
+        <a href="#available-walkers" class="wp-quick-tab active">
+          <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+          <span>Available Walkers</span>
+        </a>
+        <a href="#walker-profiles" class="wp-quick-tab">
+          <i class="fa-solid fa-id-card" aria-hidden="true"></i>
+          <span>Walker Profiles</span>
+        </a>
+        <a href="#walker-registration" class="wp-quick-tab">
+          <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+          <span>Walker Registration</span>
+        </a>
+        <a href="#how-it-works" class="wp-quick-tab">
+          <i class="fa-solid fa-shoe-prints" aria-hidden="true"></i>
+          <span>How It Works</span>
+        </a>
+        <a href="#safety-trust" class="wp-quick-tab">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          <span>Safety &amp; Trust</span>
+        </a>
+        <a href="#walker-faqs" class="wp-quick-tab">
+          <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
+          <span>FAQs</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- ====================================================================
+         3 & 7. SEARCH, FILTERS & SAMPLE WALKER PROFILES
+         ==================================================================== -->
+    <section class="section-wrap wp-directory-section" id="available-walkers" aria-labelledby="directoryHeading">
+      <!-- Reference-Style Discovery & Filter Box -->
+      <div class="wp-styled-box wp-discovery-box">
+        <div class="wp-corner-paws wp-paws-tl" aria-hidden="true">
+          <i class="fa-solid fa-paw paw-lg"></i>
+          <i class="fa-solid fa-paw paw-sm"></i>
+        </div>
+        <div class="wp-corner-paws wp-paws-br" aria-hidden="true">
+          <i class="fa-solid fa-paw paw-lg"></i>
+          <i class="fa-solid fa-paw paw-sm"></i>
+        </div>
+
+        <div class="wp-eyebrow-line-wrap">
+          <span class="wp-line" aria-hidden="true"></span>
+          <span class="wp-box-eyebrow">
+            <i class="fa-solid fa-compass" aria-hidden="true"></i>
+            <span>Quick Navigation &amp; Filter</span>
+          </span>
+          <span class="wp-line" aria-hidden="true"></span>
+        </div>
+
+        <h2 id="directoryHeading">Explore Sample <em>Walker Profiles</em></h2>
+        <p class="wp-box-subtitle">
+          Search and filter demonstration walker profiles by pet size, service, location, experience, or availability.
+        </p>
+
+        <!-- Centered Pill Search Bar + Circular-Icon Quick Pills + Dropdowns -->
+        <form class="wp-filter-panel" id="walkerFilterForm" role="search" aria-label="Search and filter sample walkers">
+          <div class="wp-search-row">
+            <div class="wp-search-box">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <label for="walkerSearchInput" class="sr-only">Search walkers by name or location</label>
+              <input
+                type="search"
+                id="walkerSearchInput"
+                placeholder="Search walker name, city, neighbourhood, or breed..."
+                autocomplete="off"
+              >
+            </div>
+          </div>
+
+          <!-- Circular-Icon Category Pills -->
+          <div class="wp-category-pills" role="group" aria-label="Quick category filters">
+            <button type="button" class="wp-cat-pill is-active" data-quick-size="all" data-quick-service="all">
+              <span class="wp-cat-circle" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+              <span>All Walkers</span>
+            </button>
+            <button type="button" class="wp-cat-pill" data-quick-size="Small" data-quick-service="all">
+              <span class="wp-cat-circle" aria-hidden="true"><i class="fa-solid fa-dog"></i></span>
+              <span>Small Breeds</span>
+            </button>
+            <button type="button" class="wp-cat-pill" data-quick-size="Medium" data-quick-service="all">
+              <span class="wp-cat-circle" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+              <span>Medium Breeds</span>
+            </button>
+            <button type="button" class="wp-cat-pill" data-quick-size="Large" data-quick-service="all">
+              <span class="wp-cat-circle" aria-hidden="true"><i class="fa-solid fa-shield-dog"></i></span>
+              <span>Large Breeds</span>
+            </button>
+            <button type="button" class="wp-cat-pill" data-quick-size="all" data-quick-service="Puppy Care">
+              <span class="wp-cat-circle" aria-hidden="true"><i class="fa-solid fa-heart"></i></span>
+              <span>Puppy Care</span>
+            </button>
+            <button type="button" class="wp-cat-pill" data-quick-size="all" data-quick-service="Senior Dog Strolls">
+              <span class="wp-cat-circle" aria-hidden="true"><i class="fa-solid fa-hand-holding-heart"></i></span>
+              <span>Senior Strolls</span>
+            </button>
+          </div>
+
+          <!-- Detailed Dropdown Filters -->
+          <div class="wp-filter-selects">
+            <div class="wp-filter-field">
+              <label for="filterLocation">Location</label>
+              <select id="filterLocation">
+                <option value="all">All Locations</option>
+                <option value="Pune">Pune</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Delhi NCR">Delhi NCR</option>
+                <option value="Hyderabad">Hyderabad</option>
+              </select>
+            </div>
+
+            <div class="wp-filter-field">
+              <label for="filterExperience">Experience</label>
+              <select id="filterExperience">
+                <option value="all">Any Experience</option>
+                <option value="1">1+ Years</option>
+                <option value="3">3+ Years</option>
+                <option value="5">5+ Years</option>
+              </select>
+            </div>
+
+            <div class="wp-filter-field">
+              <label for="filterService">Services Offered</label>
+              <select id="filterService">
+                <option value="all">All Services</option>
+                <option value="Daily Leash Walks">Daily Leash Walks</option>
+                <option value="Solo Walks">Solo Walks</option>
+                <option value="Puppy Care">Puppy Care</option>
+                <option value="Senior Dog Strolls">Senior Dog Strolls</option>
+                <option value="Pet Sitting">Pet Sitting</option>
+              </select>
+            </div>
+
+            <div class="wp-filter-field">
+              <label for="filterPetSize">Preferred Pet Size</label>
+              <select id="filterPetSize">
+                <option value="all">All Pet Sizes</option>
+                <option value="Small">Small Breeds</option>
+                <option value="Medium">Medium Breeds</option>
+                <option value="Large">Large Breeds</option>
+              </select>
+            </div>
+
+            <div class="wp-filter-field">
+              <label for="filterAvailability">Availability</label>
+              <select id="filterAvailability">
+                <option value="all">Any Availability</option>
+                <option value="Weekdays">Weekdays</option>
+                <option value="Weekends">Weekends</option>
+                <option value="Morning">Mornings</option>
+                <option value="Evening">Evenings</option>
+              </select>
+            </div>
+
+            <div class="wp-filter-field wp-filter-reset-col">
+              <span class="wp-filter-spacer" aria-hidden="true">&nbsp;</span>
+              <button type="button" class="button button-outline button-small wp-reset-btn" id="resetFiltersBtn">
+                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                <span>Reset</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Honest Demonstration Notice -->
+      <div class="wp-demo-notice" role="note">
+        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+        <span>
+          <strong>Demonstration Content Notice:</strong> The profiles, ratings, review counts, and schedules below are fictional sample entries created to showcase the PetSathi Walker Profile interface—not live verified bookings.
+        </span>
+      </div>
+
+      <div class="wp-results-toolbar" id="walker-profiles">
+        <p id="walkerResultCount" role="status" aria-live="polite">Showing 6 sample walker profiles</p>
+        <span class="wp-sample-legend">All profiles labeled as Sample / Demo</span>
+      </div>
+
+      <!-- Sample Walker Profiles Grid -->
+      <div class="wp-profiles-grid" id="walkerProfilesGrid"></div>
+
+      <!-- Empty Filter State -->
+      <div class="wp-empty-state" id="walkerEmptyState" hidden>
+        <i class="fa-solid fa-paw" aria-hidden="true"></i>
+        <h3>No matching sample walker profiles</h3>
+        <p>Try adjusting your search keywords or resetting the active filters.</p>
+        <button type="button" class="button button-small" id="emptyResetBtn">Show All Sample Walkers</button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5 & 6. BECOME A WALKER – REGISTRATION FORM & PHOTO UPLOAD
+         ==================================================================== -->
+    <section class="section-wrap wp-register-section" id="walker-registration" aria-labelledby="registerHeading">
+      <div class="wp-styled-box wp-header-box">
+        <div class="wp-corner-paws wp-paws-tl" aria-hidden="true">
+          <i class="fa-solid fa-paw paw-lg"></i>
+          <i class="fa-solid fa-paw paw-sm"></i>
+        </div>
+        <div class="wp-corner-paws wp-paws-br" aria-hidden="true">
+          <i class="fa-solid fa-paw paw-lg"></i>
+          <i class="fa-solid fa-paw paw-sm"></i>
+        </div>
+
+        <div class="wp-eyebrow-line-wrap">
+          <span class="wp-line" aria-hidden="true"></span>
+          <span class="wp-box-eyebrow">
+            <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+            <span>Join the Community</span>
+          </span>
+          <span class="wp-line" aria-hidden="true"></span>
+        </div>
+
+        <h2 id="registerHeading">Become a PetSathi <em>Walker</em></h2>
+        <p class="wp-box-subtitle">
+          Create your walker profile with a live photo preview. Mandatory fields are marked with <span class="req">*</span>.
+        </p>
+      </div>
+
+      <div class="wp-register-layout">
+        <!-- Registration Form Card -->
+        <article class="wp-form-card">
+          <div class="wp-demo-banner" id="registrationSuccessBanner" role="status" aria-live="polite" hidden>
+            <div class="wp-demo-banner-icon" aria-hidden="true">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <span class="wp-demo-pill">Frontend Session Preview Only</span>
+            <h3>Walker Profile Preview Created!</h3>
+            <p id="registrationSuccessText">
+              Your profile passed validation and has been added to the directory above for this browser session. Permanent storage requires backend integration.
+            </p>
+            <div class="wp-demo-banner-actions">
+              <a href="#walker-profiles" class="button button-small">
+                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                <span>View in Directory</span>
+              </a>
+              <button type="button" class="button button-outline button-small" id="resetRegistrationBtn">
+                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                <span>Create Another Preview</span>
+              </button>
+            </div>
+          </div>
+
+          <form id="walkerRegistrationForm" class="wp-reg-form" novalidate>
+            <!-- Profile Photo Upload Widget -->
+            <div class="wp-photo-upload-box" id="groupProfilePhoto">
+              <div class="wp-photo-preview-wrap">
+                <img
+                  id="photoPreviewImg"
+                  src=""
+                  alt="Selected walker profile preview"
+                  class="wp-photo-preview-img"
+                  hidden
+                >
+                <div id="photoPlaceholder" class="wp-photo-placeholder" aria-hidden="true">
+                  <i class="fa-solid fa-user"></i>
+                  <span>No Photo</span>
+                </div>
+              </div>
+
+              <div class="wp-photo-upload-controls">
+                <label for="walkerPhotoInput" class="wp-upload-title">
+                  Profile Photo <span class="wp-optional-tag">(Recommended)</span>
+                </label>
+                <p class="wp-upload-hint">
+                  Upload a clear headshot or pet-friendly photo. Supports <strong>JPG, JPEG, PNG, or WEBP</strong> up to <strong>2 MB</strong>.
+                </p>
+
+                <input
+                  type="file"
+                  id="walkerPhotoInput"
+                  name="profilePhoto"
+                  accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                  class="sr-only"
+                  aria-describedby="photoError"
+                >
+
+                <div class="wp-upload-buttons">
+                  <button type="button" class="button button-small" id="triggerPhotoUploadBtn">
+                    <i class="fa-solid fa-camera" aria-hidden="true"></i>
+                    <span id="uploadBtnLabel">Upload Profile Photo</span>
+                  </button>
+                  <button type="button" class="button button-outline button-small" id="removePhotoBtn" hidden>
+                    <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                    <span>Remove Photo</span>
+                  </button>
+                </div>
+
+                <span class="wp-file-name" id="selectedFileName">Default placeholder active</span>
+                <span class="wp-field-error" id="photoError" role="alert"></span>
+              </div>
+            </div>
+
+            <!-- Row 1: Full Name & Email -->
+            <div class="wp-form-row">
+              <div class="wp-form-group" id="groupRegName">
+                <label for="regFullName"><span>Full Name <span class="req">*</span></span></label>
+                <input type="text" id="regFullName" name="fullName" class="wp-input" placeholder="e.g. Kavya Kulkarni" required aria-describedby="regNameError">
+                <span class="wp-field-error" id="regNameError" role="alert"></span>
+              </div>
+
+              <div class="wp-form-group" id="groupRegEmail">
+                <label for="regEmail"><span>Email Address <span class="req">*</span></span></label>
+                <input type="email" id="regEmail" name="email" class="wp-input" placeholder="e.g. kavya@example.com" required aria-describedby="regEmailError">
+                <span class="wp-field-error" id="regEmailError" role="alert"></span>
+              </div>
+            </div>
+
+            <!-- Row 2: Mobile & Location -->
+            <div class="wp-form-row">
+              <div class="wp-form-group" id="groupRegPhone">
+                <label for="regPhone"><span>Mobile Number <span class="req">*</span></span></label>
+                <input type="tel" id="regPhone" name="phone" class="wp-input" placeholder="e.g. +91 98230 12345" required aria-describedby="regPhoneError">
+                <span class="wp-field-error" id="regPhoneError" role="alert"></span>
+              </div>
+
+              <div class="wp-form-group" id="groupRegLocation">
+                <label for="regLocation"><span>Location / Service Area <span class="req">*</span></span></label>
+                <input type="text" id="regLocation" name="location" class="wp-input" placeholder="e.g. Kothrud, Pune" required aria-describedby="regLocationError">
+                <span class="wp-field-error" id="regLocationError" role="alert"></span>
+              </div>
+            </div>
+
+            <!-- Row 3: Walking Experience & Preferred Timings -->
+            <div class="wp-form-row">
+              <div class="wp-form-group" id="groupRegExperience">
+                <label for="regExperience"><span>Walking Experience <span class="req">*</span></span></label>
+                <select id="regExperience" name="experience" class="wp-input" required aria-describedby="regExperienceError">
+                  <option value="" disabled selected>Select experience level...</option>
+                  <option value="1">1 Year</option>
+                  <option value="2">2 Years</option>
+                  <option value="3">3 Years</option>
+                  <option value="4">4 Years</option>
+                  <option value="5">5+ Years</option>
+                </select>
+                <span class="wp-field-error" id="regExperienceError" role="alert"></span>
+              </div>
+
+              <div class="wp-form-group" id="groupRegTimings">
+                <label for="regTimings"><span>Preferred Timings <span class="req">*</span></span></label>
+                <select id="regTimings" name="timings" class="wp-input" required aria-describedby="regTimingsError">
+                  <option value="" disabled selected>Select preferred slot...</option>
+                  <option value="Morning (6:00 AM – 10:00 AM)">Morning (6:00 AM – 10:00 AM)</option>
+                  <option value="Evening (4:30 PM – 8:30 PM)">Evening (4:30 PM – 8:30 PM)</option>
+                  <option value="Morning & Evening">Morning &amp; Evening</option>
+                  <option value="Flexible Daytime">Flexible Daytime</option>
+                </select>
+                <span class="wp-field-error" id="regTimingsError" role="alert"></span>
+              </div>
+            </div>
+
+            <!-- Services Offered (Checkboxes) -->
+            <div class="wp-form-group" id="groupRegServices">
+              <span class="wp-group-label"><span>Services Offered <span class="req">*</span></span></span>
+              <div class="wp-checkbox-grid" role="group" aria-label="Services Offered">
+                <label class="wp-check-pill"><input type="checkbox" name="services" value="Daily Leash Walks"><span>Daily Leash Walks</span></label>
+                <label class="wp-check-pill"><input type="checkbox" name="services" value="Solo Walks"><span>Solo Walks</span></label>
+                <label class="wp-check-pill"><input type="checkbox" name="services" value="Puppy Care"><span>Puppy Care</span></label>
+                <label class="wp-check-pill"><input type="checkbox" name="services" value="Senior Dog Strolls"><span>Senior Dog Strolls</span></label>
+                <label class="wp-check-pill"><input type="checkbox" name="services" value="Pet Sitting"><span>Pet Sitting</span></label>
+              </div>
+              <span class="wp-field-error" id="regServicesError" role="alert"></span>
+            </div>
+
+            <!-- Preferred Pet Sizes (Checkboxes) -->
+            <div class="wp-form-group" id="groupRegSizes">
+              <span class="wp-group-label"><span>Preferred Pet Sizes <span class="req">*</span></span></span>
+              <div class="wp-checkbox-grid" role="group" aria-label="Preferred Pet Sizes">
+                <label class="wp-check-pill"><input type="checkbox" name="petSizes" value="Small"><span>Small Breeds (Up to 10 kg)</span></label>
+                <label class="wp-check-pill"><input type="checkbox" name="petSizes" value="Medium"><span>Medium Breeds (10–25 kg)</span></label>
+                <label class="wp-check-pill"><input type="checkbox" name="petSizes" value="Large"><span>Large Breeds (25+ kg)</span></label>
+              </div>
+              <span class="wp-field-error" id="regSizesError" role="alert"></span>
+            </div>
+
+            <!-- Available Days (Checkboxes) -->
+            <div class="wp-form-group" id="groupRegDays">
+              <span class="wp-group-label"><span>Available Days <span class="req">*</span></span></span>
+              <div class="wp-checkbox-grid wp-days-grid" role="group" aria-label="Available Days">
+                <label class="wp-check-pill"><input type="checkbox" name="days" value="Mon"><span>Mon</span></label>
+                <label class="wp-check-pill"><input type="checkbox" name="days" value="Tue"><span>Tue</span></label>
+                <label class="wp-check-pill"><input type="checkbox" name="days" value="Wed"><span>Wed</span></label>
+                <label class="wp-check-pill"><input type="checkbox" name="days" value="Thu"><span>Thu</span></label>
+                <label class="wp-check-pill"><input type="checkbox" name="days" value="Fri"><span>Fri</span></label>
+                <label class="wp-check-pill"><input type="checkbox" name="days" value="Sat"><span>Sat</span></label>
+                <label class="wp-check-pill"><input type="checkbox" name="days" value="Sun"><span>Sun</span></label>
+              </div>
+              <span class="wp-field-error" id="regDaysError" role="alert"></span>
+            </div>
+
+            <!-- Languages Known -->
+            <div class="wp-form-group" id="groupRegLanguages">
+              <label for="regLanguages"><span>Languages Known <span class="req">*</span></span></label>
+              <input type="text" id="regLanguages" name="languages" class="wp-input" placeholder="e.g. English, Hindi, Marathi" required aria-describedby="regLanguagesError">
+              <span class="wp-field-error" id="regLanguagesError" role="alert"></span>
+            </div>
+
+            <!-- Short Introduction -->
+            <div class="wp-form-group" id="groupRegIntro">
+              <label for="regIntro">
+                <span>Short Introduction <span class="req">*</span></span>
+                <span class="wp-label-hint"><span id="regIntroCount">0</span> / 400</span>
+              </label>
+              <textarea id="regIntro" name="intro" class="wp-input" rows="4" maxlength="400" placeholder="Tell pet owners about your experience with pets, walking style, and temperament..." required aria-describedby="regIntroError"></textarea>
+              <span class="wp-field-error" id="regIntroError" role="alert"></span>
+            </div>
+
+            <!-- Relevant Skills or Certifications (Optional) -->
+            <div class="wp-form-group">
+              <label for="regSkills">
+                <span>Relevant Skills or Certifications <span class="wp-optional-tag">(Optional)</span></span>
+              </label>
+              <input type="text" id="regSkills" name="skills" class="wp-input" placeholder="e.g. Pet First Aid, Leash Reactivity Handling, Shelter Volunteer">
+            </div>
+
+            <button type="submit" class="button wp-submit-btn">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+              <span>Submit Profile</span>
+            </button>
+
+            <p class="wp-storage-note">
+              <i class="fa-solid fa-database" aria-hidden="true"></i>
+              <span>Frontend Preview Notice: Uploaded photos and submitted details are rendered locally in your browser session. Permanent profile storage requires backend integration.</span>
+            </p>
+          </form>
+        </article>
+
+        <!-- Live Card Preview Sidebar -->
+        <aside class="wp-live-preview-aside" aria-label="Live walker card preview">
+          <div class="wp-preview-sticky">
+            <span class="wp-preview-kicker">
+              <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Live Card Preview
+            </span>
+            <h3>How Your Card Appears</h3>
+            <p>As you upload a photo and fill out the registration form, your card updates automatically.</p>
+
+            <div class="wp-walker-card wp-preview-card">
+              <div class="wp-card-top">
+                <img
+                  id="liveCardAvatar"
+                  src=""
+                  alt="Live walker preview avatar"
+                  class="wp-card-avatar"
+                  hidden
+                >
+                <div id="liveCardPlaceholder" class="wp-card-avatar-fallback" aria-hidden="true">
+                  <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="wp-card-identity">
+                  <span class="wp-card-demo-tag">Preview Card</span>
+                  <h4 id="liveCardName">Your Name</h4>
+                  <p class="wp-card-loc">
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    <span id="liveCardLocation">Your City / Area</span>
+                  </p>
+                </div>
+              </div>
+
+              <p class="wp-card-bio" id="liveCardBio">
+                Your short introduction will appear here so pet owners can learn how you care for pets during walks.
+              </p>
+
+              <div class="wp-card-meta">
+                <span><i class="fa-solid fa-briefcase" aria-hidden="true"></i> <strong id="liveCardExp">1+ yrs</strong> experience</span>
+                <span><i class="fa-solid fa-language" aria-hidden="true"></i> <span id="liveCardLang">English, Hindi</span></span>
+                <span><i class="fa-solid fa-clock" aria-hidden="true"></i> <span id="liveCardAvail">Flexible schedule</span></span>
+              </div>
+
+              <div class="wp-card-tags" id="liveCardTags">
+                <span class="wp-tag">Daily Leash Walks</span>
+                <span class="wp-tag">Medium Breeds</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. HOW IT WORKS (5 STEPS)
+         ==================================================================== -->
+    <section class="section-wrap wp-steps-section" id="how-it-works" aria-labelledby="howItWorksHeading">
+      <div class="wp-styled-box wp-header-box">
+        <div class="wp-corner-paws wp-paws-tl" aria-hidden="true">
+          <i class="fa-solid fa-paw paw-lg"></i>
+          <i class="fa-solid fa-paw paw-sm"></i>
+        </div>
+        <div class="wp-corner-paws wp-paws-br" aria-hidden="true">
+          <i class="fa-solid fa-paw paw-lg"></i>
+          <i class="fa-solid fa-paw paw-sm"></i>
+        </div>
+
+        <div class="wp-eyebrow-line-wrap">
+          <span class="wp-line" aria-hidden="true"></span>
+          <span class="wp-box-eyebrow">
+            <i class="fa-solid fa-shoe-prints" aria-hidden="true"></i>
+            <span>Simple 5-Step Process</span>
+          </span>
+          <span class="wp-line" aria-hidden="true"></span>
+        </div>
+
+        <h2 id="howItWorksHeading">How <em>PetSathi</em> Walker Discovery Works</h2>
+        <p class="wp-box-subtitle">
+          Follow these five steps to evaluate sample profiles and connect responsibly with a walker.
+        </p>
+      </div>
+
+      <div class="wp-steps-grid">
+        <article class="wp-step-card">
+          <span class="wp-step-num">Step 1</span>
+          <div class="wp-step-icon" aria-hidden="true"><i class="fa-solid fa-compass"></i></div>
+          <h3>Explore Walkers</h3>
+          <p>Browse available sample walker profiles using location, experience, and pet size filters.</p>
+        </article>
+
+        <article class="wp-step-card">
+          <span class="wp-step-num">Step 2</span>
+          <div class="wp-step-icon" aria-hidden="true"><i class="fa-solid fa-id-badge"></i></div>
+          <h3>Check Profiles</h3>
+          <p>Review experience, services offered, preferred walking durations, languages, and sample feedback.</p>
+        </article>
+
+        <article class="wp-step-card">
+          <span class="wp-step-num">Step 3</span>
+          <div class="wp-step-icon" aria-hidden="true"><i class="fa-solid fa-scale-balanced"></i></div>
+          <h3>Choose a Suitable Walker</h3>
+          <p>Compare profiles against your pet's size, energy level, temperament, and daily routine.</p>
+        </article>
+
+        <article class="wp-step-card">
+          <span class="wp-step-num">Step 4</span>
+          <div class="wp-step-icon" aria-hidden="true"><i class="fa-solid fa-envelope-open-text"></i></div>
+          <h3>Send an Enquiry</h3>
+          <p>Open a detailed profile and submit an enquiry outlining your pet's needs and preferred timings.</p>
+        </article>
+
+        <article class="wp-step-card">
+          <span class="wp-step-num">Step 5</span>
+          <div class="wp-step-icon" aria-hidden="true"><i class="fa-solid fa-handshake"></i></div>
+          <h3>Confirm Details</h3>
+          <p>Meet in a safe public spot and confirm walking routes, leash rules, and emergency contacts before starting.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         9. SAFETY & TRUST SECTION
+         ==================================================================== -->
+    <section class="section-wrap wp-safety-section" id="safety-trust" aria-labelledby="safetyHeading">
+      <div class="wp-styled-box wp-header-box">
+        <div class="wp-corner-paws wp-paws-tl" aria-hidden="true">
+          <i class="fa-solid fa-paw paw-lg"></i>
+          <i class="fa-solid fa-paw paw-sm"></i>
+        </div>
+        <div class="wp-corner-paws wp-paws-br" aria-hidden="true">
+          <i class="fa-solid fa-paw paw-lg"></i>
+          <i class="fa-solid fa-paw paw-sm"></i>
+        </div>
+
+        <div class="wp-eyebrow-line-wrap">
+          <span class="wp-line" aria-hidden="true"></span>
+          <span class="wp-box-eyebrow">
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span>Responsible Pet Care</span>
+          </span>
+          <span class="wp-line" aria-hidden="true"></span>
+        </div>
+
+        <h2 id="safetyHeading">Safety &amp; <em>Trust Checklist</em></h2>
+        <p class="wp-box-subtitle">
+          Before entrusting your pet to any walker, review these essential precautions.
+        </p>
+      </div>
+
+      <div class="wp-safety-disclaimer" role="note">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <span>
+          <strong>Important Transparency Note:</strong> PetSathi does not currently run automated background checks or identity verification. Always conduct an in-person meet-and-greet and verify credentials independently.
+        </span>
+      </div>
+
+      <div class="wp-safety-grid">
+        <article class="wp-safety-card">
+          <div class="wp-safety-icon" aria-hidden="true"><i class="fa-solid fa-id-card-clip"></i></div>
+          <div>
+            <h3>Verify Identity &amp; Experience</h3>
+            <p>Request government ID during an in-person meet-and-greet and ask about past experience with breeds similar to yours.</p>
+          </div>
+        </article>
+
+        <article class="wp-safety-card">
+          <div class="wp-safety-icon" aria-hidden="true"><i class="fa-solid fa-notes-medical"></i></div>
+          <div>
+            <h3>Discuss Behaviour &amp; Health Needs</h3>
+            <p>Share allergies, medical conditions, trigger anxieties, and energy levels clearly before the first walk.</p>
+          </div>
+        </article>
+
+        <article class="wp-safety-card">
+          <div class="wp-safety-icon" aria-hidden="true"><i class="fa-solid fa-link"></i></div>
+          <div>
+            <h3>Explain Leash &amp; Handling Preferences</h3>
+            <p>Demonstrate how your pet's harness or collar fastens and specify whether off-leash areas are strictly off-limits.</p>
+          </div>
+        </article>
+
+        <article class="wp-safety-card">
+          <div class="wp-safety-icon" aria-hidden="true"><i class="fa-solid fa-phone-volume"></i></div>
+          <div>
+            <h3>Share Emergency Contact Information</h3>
+            <p>Provide your primary phone number, a backup family contact, and your regular veterinarian's clinic address and phone.</p>
+          </div>
+        </article>
+
+        <article class="wp-safety-card">
+          <div class="wp-safety-icon" aria-hidden="true"><i class="fa-solid fa-route"></i></div>
+          <div>
+            <h3>Discuss Walking Routes &amp; Schedules</h3>
+            <p>Agree on shaded, low-traffic walking paths, hydration breaks, walk duration, and handover timings.</p>
+          </div>
+        </article>
+
+        <article class="wp-safety-card">
+          <div class="wp-safety-icon" aria-hidden="true"><i class="fa-solid fa-award"></i></div>
+          <div>
+            <h3>Review Training or Certifications</h3>
+            <p>Ask if the walker has pet first-aid knowledge, positive-reinforcement handling skills, or shelter volunteer experience.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         10. FREQUENTLY ASKED QUESTIONS (ACCORDION)
+         ==================================================================== -->
+    <section class="section-wrap wp-faq-section" id="walker-faqs" aria-labelledby="wpFaqHeading">
+      <div class="wp-styled-box wp-header-box">
+        <div class="wp-corner-paws wp-paws-tl" aria-hidden="true">
+          <i class="fa-solid fa-paw paw-lg"></i>
+          <i class="fa-solid fa-paw paw-sm"></i>
+        </div>
+        <div class="wp-corner-paws wp-paws-br" aria-hidden="true">
+          <i class="fa-solid fa-paw paw-lg"></i>
+          <i class="fa-solid fa-paw paw-sm"></i>
+        </div>
+
+        <div class="wp-eyebrow-line-wrap">
+          <span class="wp-line" aria-hidden="true"></span>
+          <span class="wp-box-eyebrow">
+            <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
+            <span>Questions &amp; Answers</span>
+          </span>
+          <span class="wp-line" aria-hidden="true"></span>
+        </div>
+
+        <h2 id="wpFaqHeading">Frequently Asked <em>Questions</em></h2>
+        <p class="wp-box-subtitle">
+          Everything you need to know about browsing walker profiles and registering on PetSathi.
+        </p>
+      </div>
+
+      <div class="wp-accordion" id="walkerFaqAccordion">
+        <div class="wp-accordion-item is-open">
+          <button type="button" class="wp-accordion-trigger" aria-expanded="true">
+            <span>How can I find a suitable pet walker?</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="wp-accordion-panel">
+            <p>Use the search bar, category pills, and filters in the Available Walkers section to narrow profiles by your city, required experience level, service type (such as solo walks or senior dog strolls), preferred pet size, and availability.</p>
+          </div>
+        </div>
+
+        <div class="wp-accordion-item">
+          <button type="button" class="wp-accordion-trigger" aria-expanded="false">
+            <span>Can I view a walker's experience before contacting them?</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="wp-accordion-panel" hidden>
+            <p>Yes. Click <strong>View Profile</strong> on any walker card to inspect their full description, years of experience, specializations, preferred walk durations, languages spoken, and sample demonstration testimonials.</p>
+          </div>
+        </div>
+
+        <div class="wp-accordion-item">
+          <button type="button" class="wp-accordion-trigger" aria-expanded="false">
+            <span>How can I register as a pet walker?</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="wp-accordion-panel" hidden>
+            <p>Scroll to the <strong>Become a PetSathi Walker</strong> section, upload a profile photo, complete all mandatory fields (name, contact details, location, experience, services, pet sizes, availability, languages, and introduction), and click <strong>Submit Profile</strong> to generate your session preview.</p>
+          </div>
+        </div>
+
+        <div class="wp-accordion-item">
+          <button type="button" class="wp-accordion-trigger" aria-expanded="false">
+            <span>What image formats are supported for profile photos?</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="wp-accordion-panel" hidden>
+            <p>The profile photo uploader supports <strong>JPG, JPEG, PNG, and WEBP</strong> images up to <strong>2 MB</strong> in size. You can preview, replace, or remove your photo at any time before submitting.</p>
+          </div>
+        </div>
+
+        <div class="wp-accordion-item">
+          <button type="button" class="wp-accordion-trigger" aria-expanded="false">
+            <span>Can I update my walker profile?</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="wp-accordion-panel" hidden>
+            <p>During your active browser session, you can change your uploaded photo or resubmit the registration form to preview updates. Because PetSathi currently runs without a persistent database backend, permanent profile editing will be enabled once backend storage is integrated.</p>
+          </div>
+        </div>
+
+        <div class="wp-accordion-item">
+          <button type="button" class="wp-accordion-trigger" aria-expanded="false">
+            <span>How can pet owners contact walkers?</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="wp-accordion-panel" hidden>
+            <p>Click <strong>View Profile</strong> on a walker card and use the built-in <strong>Send Enquiry</strong> section inside the profile modal to compose and preview your message.</p>
+          </div>
+        </div>
+
+        <div class="wp-accordion-item">
+          <button type="button" class="wp-accordion-trigger" aria-expanded="false">
+            <span>Are the displayed walker profiles real or sample profiles?</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="wp-accordion-panel" hidden>
+            <p>All pre-loaded walker profiles, ratings, review counts, and testimonials are <strong>fictional demonstration samples</strong> designed to show how the platform works. They do not represent real-world verified walkers or live booking services.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         11. CALL-TO-ACTION SECTION
+         ==================================================================== -->
+    <section class="section-wrap wp-cta-section" aria-labelledby="wpCtaHeading">
+      <div class="wp-cta-banner">
+        <div class="wp-cta-copy">
+          <div class="eyebrow">Ready to Get Started?</div>
+          <h2 id="wpCtaHeading">Find a Caring Companion or <em>Share Your Love for Pets.</em></h2>
+          <p>
+            Browse sample walker profiles tailored to your pet's routine, or create your own walker profile preview in minutes.
+          </p>
+        </div>
+
+        <div class="wp-cta-actions">
+          <a href="#available-walkers" class="button">
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+            <span>Explore Walker Profiles</span>
+          </a>
+          <a href="#walker-registration" class="button button-light">
+            <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+            <span>Register as a Walker</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       4. INDIVIDUAL WALKER PROFILE MODAL
+       ==================================================================== -->
+  <div class="wp-modal-backdrop" id="walkerDetailModal" role="dialog" aria-modal="true" aria-labelledby="modalWalkerName" hidden>
+    <div class="wp-modal-dialog">
+      <button type="button" class="wp-modal-close" id="closeWalkerModalBtn" aria-label="Close walker profile details">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+
+      <div class="wp-modal-body" id="walkerModalContent">
+        <!-- Populated dynamically via walker-profile.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared PetSathi Footer -->
+  <div id="footer"></div>
+
+  <!-- Scripts -->
+  <script src="../../js/main.js"></script>
+  <script src="../../js/walker-profile.js"></script>
+</body>
+
+</html>
