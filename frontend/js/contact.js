@@ -5,6 +5,12 @@
  * counting, and animated success feedback without external dependencies.
  * ============================================================================
  */
+const previewBanner = document.getElementById("contactPreviewBanner");
+const previewDetails = document.getElementById("previewDetails");
+const previewSummaryBox = document.getElementById("previewSummaryBox");
+const openMailClientBtn = document.getElementById("openMailClientBtn");
+const sendAnotherBtn = document.getElementById("sendAnotherBtn");
+const charCount = document.getElementById("charCount");
 
 document.addEventListener("DOMContentLoaded", () => {
   const contactForm = document.getElementById("contactForm");
@@ -176,13 +182,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // --------------------------------------------------------------------------
-  // 3. Form Submission Handling
+  // 3. Form Validation & Honest Demo Preview Handling
   // --------------------------------------------------------------------------
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-  contactForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-
-    // Validate all fields
     const nameErr = validateName(fullNameInput?.value);
     const emailErr = validateEmail(emailInput?.value);
     const subjectErr = validateSubject(subjectSelect?.value);
@@ -193,7 +197,6 @@ document.addEventListener("DOMContentLoaded", () => {
     setFieldError(subjectSelect, subjectError, subjectErr);
     setFieldError(messageTextarea, messageError, messageErr);
 
-    // If any field has an error, focus the first one
     if (nameErr) {
       fullNameInput?.focus();
       return;
@@ -211,72 +214,51 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Capture submitted values for personalized confirmation
     const submittedName = fullNameInput.value.trim();
     const submittedEmail = emailInput.value.trim();
-    const subjectText = subjectSelect.options[subjectSelect.selectedIndex]?.text || "Inquiry";
+    const subjectText = subjectSelect.options[subjectSelect.selectedIndex]?.text || "General Inquiry";
+    const submittedMessage = messageTextarea.value.trim();
 
-    // Show loading state on button
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      const originalText = submitBtn.innerHTML;
-      submitBtn.innerHTML = `<span><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Sending message...</span>`;
+    const mailSubject = encodeURIComponent(`[PetSathi Contact] ${subjectText} - ${submittedName}`);
+    const mailBody = encodeURIComponent(
+      `Name: ${submittedName}\nReply Email: ${submittedEmail}\nTopic: ${subjectText}\n\nMessage:\n${submittedMessage}`
+    );
 
-      // Simulate network response
-      setTimeout(() => {
-        // Hide form and show success banner
-        contactForm.classList.add("hidden");
-        if (successBanner) {
-          successBanner.classList.add("visible");
+    if (openMailClientBtn) {
+      openMailClientBtn.href = `mailto:support@petsathi.org?subject=${mailSubject}&body=${mailBody}`;
+    }
 
-          // Update personalized message in banner if placeholder element exists
-          const successDetails = document.getElementById("successDetails");
-          if (successDetails) {
-            successDetails.innerHTML = `Thank you, <strong>${escapeHtml(submittedName)}</strong>! We have received your message regarding "<em>${escapeHtml(subjectText)}</em>". Our team will reply to <strong>${escapeHtml(submittedEmail)}</strong> within 24 hours.`;
-          }
+    if (previewDetails) {
+      previewDetails.innerHTML = `Thank you, <strong>${escapeHtml(submittedName)}</strong>. Your inquiry passed validation. Since PetSathi does not currently use a live backend mail service on this static page, no email was sent automatically—click <strong>Open in Email App</strong> below to send it directly to <strong>support@petsathi.org</strong>.`;
+    }
 
-          successBanner.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
+    if (previewSummaryBox) {
+      previewSummaryBox.innerHTML = `
+        <div><strong>From:</strong> ${escapeHtml(submittedName)} (${escapeHtml(submittedEmail)})</div>
+        <div><strong>Subject:</strong> ${escapeHtml(subjectText)}</div>
+        <div><strong>Message:</strong> ${escapeHtml(submittedMessage)}</div>
+      `;
+    }
 
-        // Reset submit button state
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalText;
-      }, 600);
+    contactForm.classList.add("hidden");
+    if (previewBanner) {
+      previewBanner.classList.add("visible");
+      previewBanner.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   });
 
   // --------------------------------------------------------------------------
-  // 4. Send Another Message Reset Handler
+  // 4. Edit / Reset Handler
   // --------------------------------------------------------------------------
-
   if (sendAnotherBtn) {
     sendAnotherBtn.addEventListener("click", () => {
-      // Clear form inputs
-      contactForm.reset();
-
-      // Reset character count
-      if (charCount) {
-        charCount.textContent = "0";
-        charCount.style.color = "inherit";
-      }
-
-      // Clear any remaining errors
-      setFieldError(fullNameInput, nameError, "");
-      setFieldError(emailInput, emailError, "");
-      setFieldError(subjectSelect, subjectError, "");
-      setFieldError(messageTextarea, messageError, "");
-
-      // Swap visibility back to form
-      if (successBanner) {
-        successBanner.classList.remove("visible");
+      if (previewBanner) {
+        previewBanner.classList.remove("visible");
       }
       contactForm.classList.remove("hidden");
-
-      // Focus first input for accessibility
       fullNameInput?.focus();
     });
   }
-
   // --------------------------------------------------------------------------
   // 5. Utility: Simple HTML Escaper
   // --------------------------------------------------------------------------
