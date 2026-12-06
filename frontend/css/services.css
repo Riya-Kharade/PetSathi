@@ -7,6 +7,10 @@
 /* --------------------------------------------------------------------------
    1. Hero Section
    -------------------------------------------------------------------------- */
+main {
+  overflow-x: clip;
+}
+
 .services-hero {
   min-height: 520px;
   padding-block: 50px 75px;
@@ -28,6 +32,11 @@
   font-size: clamp(2.8rem, 5vw, 4.4rem);
   line-height: 1.12;
   letter-spacing: -2.5px;
+}
+
+.services-hero-copy h1 em {
+  color: var(--green);
+  font-style: italic;
 }
 
 .services-hero-copy p {
@@ -177,11 +186,11 @@
    3. Interactive Controls (Filter Tabs & Search)
    -------------------------------------------------------------------------- */
 .services-controls-card {
-  background: white;
+  background: #ffffff;
   padding: 20px 24px;
   border-radius: 20px;
   border: 1px solid var(--line);
-  box-shadow: var(--shadow);
+  box-shadow: 0 8px 24px rgba(35, 57, 43, 0.04);
   margin-bottom: 36px;
   display: flex;
   flex-direction: column;
@@ -200,11 +209,16 @@
   border: 1px solid transparent;
   padding: 8px 18px;
   border-radius: 999px;
-  font-family: inherit;
+  font-family: "DM Sans", sans-serif;
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
+}
+
+.filter-tab:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
 }
 
 .filter-tab:hover {
@@ -330,7 +344,7 @@
 .service-card:hover {
   transform: translateY(-6px);
   box-shadow: var(--shadow);
-  border-color: #cbded0;
+  border-color: #c2d6c7;
 }
 
 .service-card.hidden {
@@ -390,7 +404,8 @@
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  background: #eaf2e8;
+  background: var(--soft);
+  border: 1px solid var(--line);
   font-size: 1.6rem;
   flex-shrink: 0;
 }
@@ -407,8 +422,10 @@
 
 .service-card-title {
   margin: 0;
+  font-family: "Times New Roman", Times, serif;
   font-size: 1.25rem;
   line-height: 1.25;
+  letter-spacing: -0.4px;
   color: var(--ink);
 }
 
@@ -446,6 +463,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
   margin-top: auto;
   padding-top: 14px;
   border-top: 1px solid #f0f3ed;
@@ -486,11 +505,13 @@
   border: 1px solid var(--line);
   box-shadow: 0 6px 20px rgba(35, 57, 43, 0.04);
   position: relative;
-  transition: transform 0.2s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .step-card:hover {
   transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: #c2d6c7;
 }
 
 .step-num {
@@ -853,6 +874,24 @@
   .services-floating-card {
     padding: 8px 12px;
     font-size: 0.95rem;
+  }
+
+  .services-card-top {
+    right: 8px;
+  }
+
+  .services-card-bottom {
+    left: 8px;
+  }
+
+  .services-controls-card {
+    padding: 16px;
+  }
+
+  .services-cta-banner {
+    padding: 32px 20px;
+    border-radius: 20px;
+    margin-bottom: 48px;
   }
 
   .services-floating-card b {
