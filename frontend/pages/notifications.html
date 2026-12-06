@@ -79,77 +79,94 @@
       </div>
     </section>
 
-    <!-- Notifications Section -->
-    <section class="notif-wrapper section-wrap" id="notif-center">
-      <!-- Quick Navigation / Filter Section -->
-      <div class="notif-toolbar">
-        <div class="notif-filter-header">
-          <div class="notif-filter-title">
-            <i class="fa-solid fa-sliders" aria-hidden="true"></i>
-            <span>Filter Notifications</span>
-          </div>
-          <span class="notif-filter-hint">Select a view or category</span>
-        </div>
+    <!-- Quick Navigation / Filter Section -->
+    <section class="guides-nav-strip" id="notif-center" aria-label="Quick Navigation and Notification Filters">
+      <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+        <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+      </div>
 
-        <div class="notif-filters" role="tablist" aria-label="Filter notifications">
-          <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">
-            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
-            <span>All Notifications</span>
-            <span class="tab-count" id="countAll">0</span>
-          </button>
-          <button class="filter-tab" data-filter="unread" role="tab" aria-selected="false">
-            <i class="fa-solid fa-circle-dot" aria-hidden="true"></i>
-            <span>Unread</span>
-            <span class="tab-count" id="countUnread">0</span>
-          </button>
-          <button class="filter-tab" data-filter="read" role="tab" aria-selected="false">
+      <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+        <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+      </div>
+
+      <div class="quick-nav-header">
+        <div class="quick-nav-eyebrow-wrap">
+          <span class="quick-nav-line"></span>
+          <div class="quick-nav-badge">
+            <i class="fa-solid fa-compass" aria-hidden="true"></i>
+            <span>QUICK NAVIGATION</span>
+          </div>
+          <span class="quick-nav-line"></span>
+        </div>
+        <h3 class="quick-nav-title">
+          Filter Your <span>Notifications &amp; Updates</span>
+        </h3>
+      </div>
+
+      <div class="guides-nav-grid notif-filters" role="tablist" aria-label="Filter notifications">
+        <button type="button" class="guide-nav-item filter-tab active" data-filter="all" role="tab" aria-selected="true">
+          <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">All</span>
+          <span class="tab-count" id="countAll">0</span>
+        </button>
+        <button type="button" class="guide-nav-item filter-tab" data-filter="unread" role="tab" aria-selected="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-circle-dot" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Unread</span>
+          <span class="tab-count" id="countUnread">0</span>
+        </button>
+        <button type="button" class="guide-nav-item filter-tab" data-filter="read" role="tab" aria-selected="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-check-double" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Read</span>
+          <span class="tab-count" id="countRead">0</span>
+        </button>
+        <button type="button" class="guide-nav-item filter-tab" data-filter="care" role="tab" aria-selected="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Pet Care</span>
+          <span class="tab-count" id="countCare">0</span>
+        </button>
+        <button type="button" class="guide-nav-item filter-tab" data-filter="walking" role="tab" aria-selected="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-person-walking" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Pet Walking</span>
+          <span class="tab-count" id="countWalking">0</span>
+        </button>
+        <button type="button" class="guide-nav-item filter-tab" data-filter="booking" role="tab" aria-selected="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Bookings</span>
+          <span class="tab-count" id="countBooking">0</span>
+        </button>
+        <button type="button" class="guide-nav-item filter-tab" data-filter="announcement" role="tab" aria-selected="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Announcements</span>
+          <span class="tab-count" id="countAnnouncement">0</span>
+        </button>
+      </div>
+
+      <!-- Secondary Actions Bar -->
+      <div class="notif-actions-bar">
+        <div class="notif-actions-info" id="statusSummary">
+          Showing <span class="active-filter-label">All Notifications</span>
+        </div>
+        <div class="notif-actions-btns">
+          <button id="markAllReadBtn" type="button" class="btn-action btn-action-primary" title="Mark all notifications as read">
             <i class="fa-solid fa-check-double" aria-hidden="true"></i>
-            <span>Read</span>
-            <span class="tab-count" id="countRead">0</span>
+            <span>Mark All as Read</span>
           </button>
-          <button class="filter-tab" data-filter="care" role="tab" aria-selected="false">
-            <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
-            <span>Pet Care</span>
-            <span class="tab-count" id="countCare">0</span>
+          <button id="clearAllBtn" type="button" class="btn-action btn-action-danger-ghost" title="Clear all notifications">
+            <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+            <span>Clear All</span>
           </button>
-          <button class="filter-tab" data-filter="walking" role="tab" aria-selected="false">
-            <i class="fa-solid fa-person-walking" aria-hidden="true"></i>
-            <span>Pet Walking</span>
-            <span class="tab-count" id="countWalking">0</span>
+          <button id="resetDemoBtn" type="button" class="btn-action btn-action-secondary" style="display: none;" title="Restore sample notifications">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Restore Sample Alerts</span>
           </button>
-          <button class="filter-tab" data-filter="booking" role="tab" aria-selected="false">
-            <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
-            <span>Bookings</span>
-            <span class="tab-count" id="countBooking">0</span>
-          </button>
-          <button class="filter-tab" data-filter="announcement" role="tab" aria-selected="false">
-            <i class="fa-solid fa-bullhorn" aria-hidden="true"></i>
-            <span>Announcements</span>
-            <span class="tab-count" id="countAnnouncement">0</span>
-          </button>
-        </div>
-
-        <!-- Secondary Actions Bar -->
-        <div class="notif-actions-bar">
-          <div class="notif-actions-info" id="statusSummary">
-            Showing <span class="active-filter-label">All Notifications</span>
-          </div>
-          <div class="notif-actions-btns">
-            <button id="markAllReadBtn" class="btn-action btn-action-primary" title="Mark all notifications as read">
-              <i class="fa-solid fa-check-double" aria-hidden="true"></i>
-              <span>Mark All as Read</span>
-            </button>
-            <button id="clearAllBtn" class="btn-action btn-action-danger-ghost" title="Clear all notifications">
-              <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
-              <span>Clear All</span>
-            </button>
-            <button id="resetDemoBtn" class="btn-action btn-action-secondary" style="display: none;" title="Restore sample notifications">
-              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
-              <span>Restore Sample Alerts</span>
-            </button>
-          </div>
         </div>
       </div>
+    </section>
+
+    <!-- Notifications Section -->
+    <section class="notif-wrapper section-wrap">
 
       <!-- Notifications List -->
       <div id="notificationsList" class="notif-list" role="region" aria-label="Notifications list">
