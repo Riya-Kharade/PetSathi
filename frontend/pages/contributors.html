@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Celebrating the talented developers, designers, and advocates contributing to PetSathi during Nexus Spring of Code (NSoC) 2026 Winter Edition." />
+  <title>Contributors | NSoC Winter 2026 | PetSathi</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/home.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    /* Universal Font Awesome 6 Guard */
+    body [class*="fa-"],
+    body [class*="fa-"]::before,
+    body i.fa-solid,
+    body i.fa-solid::before,
+    .fa-solid,
+    .fa-solid::before,
+    i[class*="fa-"] {
+      font-family: "Font Awesome 6 Free" !important;
+      font-weight: 900 !important;
+      font-style: normal !important;
+      line-height: 1 !important;
+    }
+
+    body .fa-brands,
+    body .fa-brands::before {
+      font-family: "Font Awesome 6 Brands" !important;
+      font-weight: 400 !important;
+    }
+
+    .fa-regular,
+    .fa-regular::before {
+      font-weight: 400 !important;
+    }
+
+    body {
+      background: #fbfbf8;
+      color: #1a2e22;
+      font-family: "DM Sans", "Manrope", sans-serif;
+    }
+
+    /* Home and Dog Nutrition hero pattern */
+    .hero {
+      min-height: 560px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 52px;
+      position: relative;
+    }
+
+    .hero.section-wrap {
+      width: min(1200px, calc(100% - 48px));
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 0 20px;
+    }
+
+    .hero-badge-strip {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      padding: 7px 18px !important;
+      background: #eaf5ed !important;
+      border: 1px solid #cce5d4 !important;
+      color: #1e6843 !important;
+      border-radius: 9999px !important;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.78rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 1.1px !important;
+      text-transform: uppercase !important;
+      margin-bottom: 20px !important;
+      box-shadow: 0 2px 8px rgba(35, 100, 55, 0.05) !important;
+      line-height: 1.4 !important;
+    }
+
+    .hero-badge-strip i {
+      font-size: 0.88rem;
+      color: #1e6843;
+    }
+
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-size: clamp(2.5rem, 4.4vw, 3.8rem) !important;
+      font-weight: 700 !important;
+      line-height: 1.14 !important;
+      color: #1a2e22 !important;
+      margin: 0 0 20px !important;
+      letter-spacing: -0.6px !important;
+    }
+
+    .hero h1 em {
+      color: #286849 !important;
+      font-style: normal !important;
+    }
+
+    .hero-copy>p {
+      max-width: 540px;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 1.06rem;
+      line-height: 1.8;
+      color: #506256;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 28px;
+    }
+
+    .hero-actions .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border-radius: 9999px;
+      background: #286849;
+      color: #ffffff !important;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 2px solid #286849;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 18px rgba(40, 104, 73, 0.22);
+    }
+
+    .hero-actions .button:hover {
+      background: #1f533a;
+      border-color: #1f533a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(40, 104, 73, 0.3);
+    }
+
+    .hero-actions .button.button-outline {
+      background: #ffffff;
+      color: #286849 !important;
+      border: 1.5px solid #cde4d3;
+      box-shadow: 0 2px 8px rgba(35, 75, 45, 0.05);
+    }
+
+    .hero-actions .button.button-outline:hover {
+      background: #edf7f0;
+      border-color: #286849;
+      color: #1a4530 !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(40, 104, 73, 0.12);
+    }
+
+    .hero-note {
+      margin-top: 24px;
+      color: #64736a;
+      font-family: "DM Sans", "Manrope", sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .hero-visual {
+      min-height: 450px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-blob {
+      position: absolute;
+      width: 90%;
+      height: 92%;
+      background: radial-gradient(circle at 45% 45%, #e6f3e8 0%, #d8ebd9 100%);
+      border-radius: 46% 54% 40% 60%;
+      z-index: 1;
+      filter: blur(1px);
+    }
+
+    .hero-photo {
+      position: relative;
+      z-index: 2;
+      width: 82%;
+      height: clamp(360px, 46vh, 430px);
+      object-fit: cover;
+      border-radius: 48% 48% 28px 28px;
+      border: 4px solid #ffffff;
+      box-shadow: 0 20px 48px rgba(30, 60, 42, 0.14);
+      transition: transform 0.35s ease;
+    }
+
+    .contrib-hero-band {
+      background:
+        radial-gradient(circle at 84% 18%, rgba(215, 237, 219, 0.5), transparent 48%),
+        radial-gradient(circle at 12% 82%, rgba(237, 246, 223, 0.55), transparent 44%),
+        linear-gradient(180deg, #fafcf7, #fcfaf5);
+    }
+
+    .hero-photo:hover {
+      transform: scale(1.02);
+    }
+
+    .floating-card {
+      position: absolute;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      padding: 13px 18px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(30, 60, 42, 0.12);
+      border: 1px solid rgba(220, 235, 222, 0.85);
+      font-size: 1.25rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .floating-card .floating-card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: #eaf4ec;
+      color: #286849;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .floating-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(30, 60, 42, 0.16);
+    }
+
+    .floating-card span {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .floating-card b {
+      font-family: "Manrope", sans-serif;
+      font-size: 0.86rem;
+      color: #1e3325;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .floating-card small {
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.74rem;
+      color: #64736a;
+      font-weight: 500;
+    }
+
+    .card-top {
+      top: 40px;
+      right: 5px;
+    }
+
+    .card-bottom {
+      bottom: 30px;
+      left: 5px;
+    }
+
+    /* Contributor Grid */
+    .contrib-grid-section {
+      max-width: 1160px;
+      margin: 0 auto 70px;
+      padding: 0 24px;
+    }
+
+    .contributors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .contrib-card {
+      background: #ffffff;
+      border: 1px solid #dceade;
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(35, 80, 50, 0.04);
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .contrib-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(35, 100, 55, 0.12);
+      border-color: #286849;
+    }
+
+    .contrib-avatar-wrap {
+      position: relative;
+      width: 90px;
+      height: 90px;
+      margin-bottom: 16px;
+    }
+
+    .contrib-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #eaf5ed;
+      background: #edf7f0;
+    }
+
+    .contrib-badge-rank {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      min-width: 30px;
+      height: 30px;
+      padding-inline: 4px;
+      border-radius: 50%;
+      background: #286849;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      border: 2px solid #ffffff;
+    }
+
+    .contrib-badge-rank[data-rank="1"] { background: #f6d47c; color: #543900; }
+    .contrib-badge-rank[data-rank="2"] { background: #dce3ec; color: #303b4c; }
+    .contrib-badge-rank[data-rank="3"] { background: #eab992; color: #5a321c; }
+
+    .contrib-name {
+      font-family: Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #1a2e22;
+      margin: 0 0 4px;
+    }
+
+    .contrib-username {
+      font-size: 0.86rem;
+      color: #6a7c70;
+      margin-bottom: 12px;
+    }
+
+    .contrib-role-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 14px;
+    }
+
+    .role-contributor {
+      background: #eaf5ed;
+      color: #1e6843;
+      border: 1px solid #cce5d4;
+    }
+
+    .contrib-meta {
+      font-size: 0.88rem;
+      color: #4b6152;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .contrib-actions {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .btn-github {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 9999px;
+      background: #1a251e;
+      color: #ffffff !important;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .btn-github:hover {
+      background: #286849;
+    }
+
+    .btn-cert-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #edf7f0;
+      color: #1e6843 !important;
+      border: 1px solid #cce4d2;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-cert-link:hover {
+      background: #286849;
+      color: #ffffff !important;
+      border-color: #286849;
+    }
+
+    .admin-profile-card {
+      background: #fff;
+      border: 1.5px solid #c3dfc9;
+      border-radius: 28px;
+      padding: 40px 48px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .admin-profile-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(35, 80, 50, 0.12);
+      border-color: var(--green);
+    }
+
+    .admin-ribbon {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #eaf5ee;
+      color: var(--green);
+      border: 1px solid #c2e2cc;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .admin-card-inner {
+      display: flex;
+      align-items: center;
+      gap: 38px;
+    }
+
+    .admin-avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .admin-avatar {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #e2f0e5;
+      box-shadow: 0 8px 22px rgba(35, 57, 43, 0.12);
+      background: #f4faf5;
+    }
+
+    .admin-badge-indicator {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      width: 30px;
+      height: 30px;
+      background: var(--green);
+      color: #fff;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      border: 2px solid #fff;
+    }
+
+    .admin-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .admin-info .admin-name {
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+      color: var(--dark);
+      margin: 0 0 4px;
+    }
+
+    .admin-info .admin-username {
+      display: inline-block;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+
+    .admin-bio {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: #43544a;
+      max-width: 760px;
+      margin: 0 0 18px;
+    }
+
+    .admin-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: #264836;
+      margin-bottom: 22px;
+    }
+
+    .admin-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #f4faf5;
+      border: 1px solid #d5e9d9;
+      font-weight: 600;
+    }
+
+    .admin-meta-item i {
+      color: var(--green);
+    }
+
+    .admin-profile-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 24px;
+      background: var(--green);
+      color: #fff;
+      border: 1px solid var(--green);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .admin-profile-btn:hover {
+      background: var(--dark);
+      transform: translateY(-2px);
+      color: #fff;
+    }
+
+    .admin-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .admin-profile-card { text-align: center; }
+      .admin-card-inner { flex-direction: column; gap: 18px; }
+      .admin-ribbon { position: static; margin-bottom: 16px; }
+      .admin-meta, .admin-actions { justify-content: center; }
+    }
+
+    @media (max-width: 640px) {
+      .admin-profile-card { padding: 28px 20px; }
+    }
+    .contrib-name, .contrib-username { max-width: 100%; overflow-wrap: anywhere; }
+    .contrib-card { min-width: 0; }
+    .hero a:focus-visible, .contrib-card a:focus-visible, .admin-profile-card a:focus-visible, .cta a:focus-visible { outline: 3px solid #1e6843; outline-offset: 3px; }
+
+    /* Signature headings and CTA from the home page */
+    .dog-topics-heading {
+      position: relative;
+      max-width: 1400px;
+      margin: 45px auto 35px;
+      padding: 44px 35px 38px;
+      overflow: hidden;
+      text-align: center;
+      border-radius: 35px;
+      border: 1px solid #dcebc9;
+      background: #fafcf7;
+      box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
+    }
+
+    .corner-wave {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wave-tl {
+      top: 0;
+      left: 0;
+      width: 220px;
+      height: 130px;
+    }
+
+    .wave-br {
+      bottom: 0;
+      right: 0;
+      width: 220px;
+      height: 130px;
+    }
+
+    .heading-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .heading-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 20px;
+      margin-bottom: 16px;
+      border-radius: 50px;
+      background: #edf6df;
+      border: 1px solid #dcebc9;
+      color: #246b43;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .contrib-grid-section .dog-topics-heading h2 {
+      color: #263b30;
+      font-family: Georgia, serif;
+      font-size: clamp(24px, 3.2vw, 36px) !important;
+      font-weight: 700;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dog-topics-heading h2 span {
+      color: #28764a;
+    }
+
+    .heading-burst {
+      display: inline-block;
+      position: relative;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .heading-burst span {
+      position: absolute;
+      background: #60a872;
+      border-radius: 9999px;
+    }
+
+    .heading-burst.left span {
+      right: 0;
+      transform-origin: right center;
+    }
+
+    .heading-burst.left span:nth-child(1) {
+      top: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(35deg);
+    }
+
+    .heading-burst.left span:nth-child(2) {
+      top: 11px;
+      width: 18px;
+      height: 2.8px;
+    }
+
+    .heading-burst.left span:nth-child(3) {
+      bottom: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(-35deg);
+    }
+
+    .heading-burst.right span {
+      left: 0;
+      transform-origin: left center;
+    }
+
+    .heading-burst.right span:nth-child(1) {
+      top: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(-35deg);
+    }
+
+    .heading-burst.right span:nth-child(2) {
+      top: 11px;
+      width: 18px;
+      height: 2.8px;
+    }
+
+    .heading-burst.right span:nth-child(3) {
+      bottom: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(35deg);
+    }
+
+    .dog-topics-heading p {
+      max-width: 720px;
+      margin: 0 auto;
+      color: #64736a;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    /* Decorative paws shared by the home and dog guides. */
+    .paw {
+      position: absolute;
+      color: rgba(115, 173, 91, 0.28);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .paw-left-1 {
+      top: 66px;
+      left: 108px;
+      font-size: 58px;
+      transform: rotate(20deg);
+    }
+
+    .paw-left-2 {
+      bottom: 24px;
+      left: 82px;
+      font-size: 38px;
+      transform: rotate(-15deg);
+    }
+
+    .paw-right-1 {
+      top: 60px;
+      right: 75px;
+      font-size: 56px;
+      transform: rotate(18deg);
+    }
+
+    .paw-right-2 {
+      bottom: 35px;
+      right: 140px;
+      font-size: 38px;
+      transform: rotate(-15deg);
+    }
+
+    .cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+      background: #f2e8d9 !important;
+      border: 1px solid #e6d7c3 !important;
+      border-radius: 30px !important;
+      padding: 48px 56px !important;
+      margin: 30px auto 85px !important;
+      box-shadow: 0 10px 30px rgba(70, 50, 20, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta .eyebrow {
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.76rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 1.6px !important;
+      color: #286849 !important;
+      text-transform: uppercase !important;
+      margin-bottom: 12px !important;
+      display: block !important;
+    }
+
+    .cta h2 {
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-size: clamp(1.8rem, 3vw, 2.5rem) !important;
+      font-weight: 700 !important;
+      color: #1a2e22 !important;
+      line-height: 1.2 !important;
+      margin: 0 0 14px 0 !important;
+      text-align: left !important;
+    }
+
+    .cta h2 em {
+      color: #286849 !important;
+      font-style: normal !important;
+    }
+
+    .cta p {
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.98rem !important;
+      line-height: 1.7 !important;
+      color: #4a5c51 !important;
+      max-width: 620px !important;
+      margin: 0 !important;
+      text-align: left !important;
+    }
+
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .cta .button.button-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 9999px;
+      background: #ffffff !important;
+      color: #1a2e22 !important;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid rgba(0, 0, 0, 0.08) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      text-decoration: none;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .cta .button.button-light:hover {
+      background: #fdfdfd !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    .cta .button.button-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 9999px;
+      background: transparent !important;
+      color: #286849 !important;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1.5px solid #286849 !important;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .cta .button.button-outline:hover {
+      background: #286849 !important;
+      color: #ffffff !important;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(40, 104, 73, 0.2);
+    }
+
+    @media (max-width: 992px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+        text-align: center;
+        padding-top: 25px;
+      }
+
+      .hero-badge-strip {
+        margin-inline: auto;
+      }
+
+      .hero h1,
+      .hero-copy>p {
+        margin-inline: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-note {
+        text-align: center;
+      }
+
+      .hero-visual {
+        min-height: 380px;
+      }
+
+      .hero-photo {
+        height: 330px;
+        width: 85%;
+      }
+
+      .cta {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 40px 32px !important;
+      }
+
+      .cta-actions {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .dog-topics-heading {
+        padding: 35px 16px 30px;
+        border-radius: 24px;
+        margin-bottom: 30px;
+      }
+
+      .corner-wave {
+        width: 170px;
+        height: 110px;
+      }
+
+      .contrib-grid-section .dog-topics-heading h2 {
+        font-size: clamp(20px, 5vw, 26px) !important;
+      }
+
+      .heading-burst {
+        width: 16px;
+        height: 18px;
+      }
+
+      .dog-topics-heading p {
+        font-size: 14px;
+      }
+
+      .heading-label {
+        font-size: 11px;
+        padding: 6px 14px;
+        margin-bottom: 12px;
+      }
+
+      .paw-left-1 {
+        left: 35px;
+        top: 25px;
+        font-size: 34px;
+      }
+
+      .paw-left-2 {
+        left: 18px;
+        bottom: 14px;
+        font-size: 24px;
+      }
+
+      .paw-right-1 {
+        right: 25px;
+        top: 25px;
+        font-size: 34px;
+      }
+
+      .paw-right-2 {
+        right: 35px;
+        bottom: 14px;
+        font-size: 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-photo { height: 290px; width: 90%; }
+      .floating-card { padding: 9px 13px; font-size: 1.05rem; }
+      .card-top { top: 20px; right: 0; }
+      .card-bottom { bottom: 20px; left: 0; }
+      .cta { padding: 32px 20px !important; }
+      .cta-actions { flex-direction: column; align-items: stretch; }
+      .cta-actions .button { margin-top: 0; white-space: normal; }
+    }
+
+    @media (max-width: 860px) {
+      .contributors-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 540px) {
+      .contributors-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-photo, .floating-card, .hero-actions .button, .contrib-card, .contrib-card a, .admin-profile-card, .admin-profile-card a, .cta .button {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Global Shared Header -->
+  <div id="header"></div>
+
+  <main>
+    <div class="contrib-hero-band">
+      <section class="hero section-wrap" aria-labelledby="contrib-title">
+        <div class="hero-copy">
+          <div class="hero-badge-strip">
+            <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
+            Nexus Spring of Code 2026 &bull; Winter Edition
+          </div>
+          <h1 id="contrib-title">Celebrating Our Amazing <em>Contributors</em></h1>
+          <p>
+            PetSathi thrives thanks to the passion, code, and care of our open-source community.
+            Meet the builders shaping every guide, feature, and companion experience.
+          </p>
+          <div class="hero-actions">
+            <a href="#contributors-section" class="button">
+              Explore Contributors <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="https://github.com/Riya-Kharade/PetSathi" target="_blank" rel="noopener noreferrer" class="button button-outline">
+              <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub Repository
+            </a>
+          </div>
+          <div class="hero-note"><i class="fa-solid fa-heart" style="color: #e25c80;" aria-hidden="true"></i>
+            Built by volunteers who care about pets.
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-blob" aria-hidden="true"></div>
+          <img src="../assets/images/cats/cat-safety-indoor.png"
+            alt="Ginger cat resting in a wooden indoor hideaway" class="hero-photo" />
+          <div class="floating-card card-top">
+            <span class="floating-card-icon"><i class="fa-solid fa-code-pull-request" aria-hidden="true"></i></span>
+            <span><b>Open Collaboration</b><small>Code, design &amp; care guides</small></span>
+          </div>
+          <div class="floating-card card-bottom">
+            <span class="floating-card-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span>
+            <span><b>PetSathi Community</b><small>Building better pet care together</small></span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="contrib-grid-section" id="admin-section" aria-labelledby="admin-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+            opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+            opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+        </div>
+        <div class="paw paw-left-2">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+        </div>
+        <div class="paw paw-right-1">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+        </div>
+        <div class="paw paw-right-2">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+        </div>
+
+        <div class="heading-content">
+          <span class="heading-label">
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+            Project Leadership
+          </span>
+          <h2 id="admin-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>Project Admin</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Meet the maintainer guiding PetSathi and supporting its contributors.</p>
+        </div>
+      </div>
+      <div id="admin-container"></div>
+    </section>
+
+    <!-- Contributor Cards Grid -->
+    <section class="contrib-grid-section" id="contributors-section" aria-labelledby="contributors-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+            opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+            opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+        </div>
+        <div class="paw paw-left-2">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+        </div>
+        <div class="paw paw-right-1">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+        </div>
+        <div class="paw paw-right-2">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+        </div>
+
+        <div class="heading-content">
+          <span class="heading-label">
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+            Open Source Community
+          </span>
+          <h2 id="contributors-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>Contributors</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Meet the people building and improving PetSathi together.</p>
+        </div>
+      </div>
+      <div class="contributors-grid" id="contributors-container">
+        <!-- Rendered from the complete GitHub list or the last verified repository snapshot. -->
+      </div>
+    </section>
+
+    <section class="cta section-wrap" aria-labelledby="cert-cta-title">
+      <div>
+        <div class="eyebrow">Official Verification</div>
+        <h2 id="cert-cta-title">Contributed to PetSathi during <em>NSoC 2026?</em></h2>
+        <p>Verify your GitHub username and download your official Certificate of Appreciation for PetSathi contributions.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="certificate.html#cert-verify-section" class="button button-light">
+          <i class="fa-solid fa-award" aria-hidden="true"></i> Open Certificate Portal
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a href="team.html" class="button button-outline">Meet the Team</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Shared Footer -->
+  <div id="footer"></div>
+
+  <script src="../js/main.js"></script>
+  <template id="admin-card-template">
+    <article class="admin-profile-card">
+      <span class="admin-ribbon">
+        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+        <span data-admin-role></span>
+      </span>
+      <div class="admin-card-inner">
+        <div class="admin-avatar-wrap">
+          <img alt="" class="contrib-avatar admin-avatar" width="132" height="132" />
+          <span class="admin-badge-indicator" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+        </div>
+        <div class="admin-info">
+          <h3 class="contrib-name admin-name"></h3>
+          <span class="contrib-username admin-username"></span>
+          <p class="admin-bio">PetSathi Project Admin and open-source maintainer dedicated to pet welfare and collaborative engineering.</p>
+          <div class="admin-meta">
+            <span class="admin-meta-item" data-contribution-count>
+              <i class="fa-solid fa-code-commit" aria-hidden="true"></i><span></span>
+            </span>
+          </div>
+          <div class="admin-actions">
+            <a target="_blank" rel="noopener noreferrer" class="admin-profile-btn" data-profile-link>
+              <i class="fa-brands fa-github" aria-hidden="true"></i> View GitHub Profile
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+            <a href="certificate.html" class="btn-cert-link">
+              <i class="fa-solid fa-award" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <template id="contributor-card-template">
+    <article class="contrib-card">
+      <div class="contrib-avatar-wrap">
+        <img alt="" class="contrib-avatar" loading="lazy" width="90" height="90" />
+        <span class="contrib-badge-rank"></span>
+      </div>
+      <h3 class="contrib-name"></h3>
+      <div class="contrib-username"></div>
+      <div class="contrib-role-pill role-contributor"></div>
+      <div class="contrib-meta" data-contribution-count>
+        <i class="fa-solid fa-code-commit" aria-hidden="true"></i>
+        <span></span>
+      </div>
+      <div class="contrib-actions">
+        <a target="_blank" rel="noopener noreferrer" class="btn-github" data-profile-link>
+          <i class="fa-brands fa-github" aria-hidden="true"></i> Profile
+        </a>
+        <a href="certificate.html" class="btn-cert-link">
+          <i class="fa-solid fa-award" aria-hidden="true"></i>
+        </a>
+      </div>
+    </article>
+  </template>
+  <script src="../js/contributors.js"></script>
+</body>
+
+</html>
