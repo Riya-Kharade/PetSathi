@@ -40,36 +40,12 @@
 
         <p>
           Everything pet parents need to know about daily pet care, trusted walking companions,
-          PetSathi services, and managing your account. Search by keyword or browse by category below.
+          PetSathi services, and managing your account. Browse by category or search all answers below.
         </p>
 
-        <!-- Live Search Bar -->
-        <div class="faq-search-wrapper">
-          <form class="faq-search-bar" id="faq-search-form" role="search" aria-label="Search FAQs">
-            <span class="faq-search-icon" aria-hidden="true">
-              <i class="fa-solid fa-magnifying-glass"></i>
-            </span>
-            <input
-              type="search"
-              class="faq-search-input"
-              id="faq-search"
-              placeholder="Search questions (e.g. walking, nutrition, safety, account)..."
-              autocomplete="off"
-            >
-            <button type="button" class="faq-search-clear" id="faq-search-clear" aria-label="Clear search input">
-              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-            </button>
-            <button type="submit" class="faq-search-btn">
-              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-              <span>Search</span>
-            </button>
-          </form>
-        </div>
-
-        <!-- Support row link -->
-        <div class="faq-hero-support-row">
-          <span>Need personalized assistance?</span>
-          <a href="contact.html">Contact Us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <div class="hero-actions">
+          <a class="button" href="#faq-quick-nav">Browse FAQs ↓</a>
+          <a class="button button-outline" href="contact.html">Contact Us ↗</a>
         </div>
       </div>
 
@@ -98,51 +74,88 @@
     </section>
 
     <!-- ========================================================
-         3. CATEGORY NAVIGATION STRIP
+         3. QUICK NAVIGATION & SEARCH STRIP
          ======================================================== -->
-    <section class="faq-nav-strip section-wrap" aria-label="Browse FAQ categories">
-      <div class="faq-nav-strip-head">
-        <div class="faq-nav-strip-title">
-          <i class="fa-solid fa-compass" aria-hidden="true"></i>
-          <span>Browse by Category</span>
-        </div>
-        <span class="faq-nav-strip-hint">Filter questions or jump directly to a topic</span>
+    <section class="guides-nav-strip" id="faq-quick-nav" aria-label="Quick Navigation and FAQ Search">
+      <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+        <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
       </div>
 
-      <div class="faq-category-pills" role="tablist" aria-label="FAQ Categories">
-        <button class="faq-pill active" type="button" data-category="all" role="tab" aria-selected="true">
-          <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
-          <span>All Questions</span>
+      <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+        <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+      </div>
+
+      <div class="quick-nav-header">
+        <div class="quick-nav-eyebrow-wrap">
+          <span class="quick-nav-line"></span>
+          <div class="quick-nav-badge">
+            <i class="fa-solid fa-compass" aria-hidden="true"></i>
+            <span>QUICK NAVIGATION</span>
+          </div>
+          <span class="quick-nav-line"></span>
+        </div>
+        <h3 class="quick-nav-title">
+          Search &amp; Browse <span>FAQ Topics</span>
+        </h3>
+      </div>
+
+      <!-- Search Bar inside Quick Navigation -->
+      <form class="dog-search-filter-wrap" id="faq-search-form" role="search" aria-label="Search FAQs">
+        <div class="dog-search-bar">
+          <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+          <input
+            type="search"
+            class="faq-search-input"
+            id="faq-search"
+            placeholder="Search questions (e.g. walking, nutrition, safety, account)..."
+            autocomplete="off"
+          >
+          <button type="button" class="search-clear-btn" id="faq-search-clear" aria-label="Clear search input">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+        <button type="button" class="dog-filter-btn" id="faq-quick-reset">
+          <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+          <span>Reset</span>
+        </button>
+      </form>
+
+      <div class="guides-nav-grid faq-category-pills" role="tablist" aria-label="FAQ Categories">
+        <button class="guide-nav-item faq-pill active" type="button" data-category="all" role="tab" aria-selected="true">
+          <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">All Questions</span>
           <span class="pill-count">26</span>
         </button>
-        <button class="faq-pill" type="button" data-category="general" role="tab" aria-selected="false">
-          <i class="fa-solid fa-seedling" aria-hidden="true"></i>
-          <span>General Questions</span>
+        <button class="guide-nav-item faq-pill" type="button" data-category="general" role="tab" aria-selected="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-seedling" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">General</span>
           <span class="pill-count">5</span>
         </button>
-        <button class="faq-pill" type="button" data-category="pet-care" role="tab" aria-selected="false">
-          <i class="fa-solid fa-stethoscope" aria-hidden="true"></i>
-          <span>Pet Care &amp; Health</span>
+        <button class="guide-nav-item faq-pill" type="button" data-category="pet-care" role="tab" aria-selected="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Pet Care</span>
           <span class="pill-count">5</span>
         </button>
-        <button class="faq-pill" type="button" data-category="pet-services" role="tab" aria-selected="false">
-          <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>
-          <span>Pet Services</span>
+        <button class="guide-nav-item faq-pill" type="button" data-category="pet-services" role="tab" aria-selected="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Pet Services</span>
           <span class="pill-count">4</span>
         </button>
-        <button class="faq-pill" type="button" data-category="pet-walking" role="tab" aria-selected="false">
-          <i class="fa-solid fa-person-walking" aria-hidden="true"></i>
-          <span>Walker Services</span>
+        <button class="guide-nav-item faq-pill" type="button" data-category="pet-walking" role="tab" aria-selected="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-person-walking" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Walker Services</span>
           <span class="pill-count">5</span>
         </button>
-        <button class="faq-pill" type="button" data-category="pet-owners" role="tab" aria-selected="false">
-          <i class="fa-solid fa-paw" aria-hidden="true"></i>
-          <span>Owner Guidelines</span>
+        <button class="guide-nav-item faq-pill" type="button" data-category="pet-owners" role="tab" aria-selected="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Owner Guidelines</span>
           <span class="pill-count">3</span>
         </button>
-        <button class="faq-pill" type="button" data-category="account" role="tab" aria-selected="false">
-          <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
-          <span>Account &amp; Support</span>
+        <button class="guide-nav-item faq-pill" type="button" data-category="account" role="tab" aria-selected="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Account &amp; Support</span>
           <span class="pill-count">4</span>
         </button>
       </div>

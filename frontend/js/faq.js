@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const statusCountEl = document.getElementById("faq-matches-count");
   const noResultsEl = document.getElementById("faq-no-results");
   const resetSearchBtn = document.getElementById("faq-reset-search");
+  const quickResetBtn = document.getElementById("faq-quick-reset");
 
   // State
   let currentCategory = "all";
@@ -146,7 +147,9 @@ document.addEventListener("DOMContentLoaded", () => {
       statusCountEl.innerHTML = `Found <em>${visible}</em> ${visible === 1 ? "result" : "results"} for &ldquo;${escapeHtml(query)}&rdquo;`;
     } else if (currentCategory !== "all") {
       const activePill = document.querySelector(`.faq-pill[data-category="${currentCategory}"]`);
-      const labelEl = activePill ? activePill.querySelector("span:not(.pill-count)") : null;
+      const labelEl = activePill
+        ? activePill.querySelector(".guide-nav-label") || activePill.querySelector("span:not(.pill-count)")
+        : null;
       const catName = labelEl ? labelEl.textContent.trim() : "Selected Category";
       statusCountEl.innerHTML = `Showing <em>${visible}</em> questions in <em>${escapeHtml(catName)}</em>`;
     } else {
@@ -187,20 +190,26 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  if (resetSearchBtn) {
-    resetSearchBtn.addEventListener("click", () => {
-      if (searchInput) {
-        searchInput.value = "";
-      }
-      currentSearchQuery = "";
-      currentCategory = "all";
-      categoryPills.forEach((p) => {
-        const isAll = p.dataset.category === "all";
-        p.classList.toggle("active", isAll);
-        p.setAttribute("aria-selected", String(isAll));
-      });
-      filterFAQs();
+  function resetAllFilters() {
+    if (searchInput) {
+      searchInput.value = "";
+    }
+    currentSearchQuery = "";
+    currentCategory = "all";
+    categoryPills.forEach((p) => {
+      const isAll = p.dataset.category === "all";
+      p.classList.toggle("active", isAll);
+      p.setAttribute("aria-selected", String(isAll));
     });
+    filterFAQs();
+  }
+
+  if (resetSearchBtn) {
+    resetSearchBtn.addEventListener("click", resetAllFilters);
+  }
+
+  if (quickResetBtn) {
+    quickResetBtn.addEventListener("click", resetAllFilters);
   }
 
   // ========================================================
