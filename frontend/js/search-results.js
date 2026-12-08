@@ -8,7 +8,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const queryStatus = document.getElementById("query-status");
   const currentQueryLabel = document.getElementById("current-query-label");
   const activeCategoryLabel = document.getElementById("active-category-label");
+  const activeSpeciesLabel = document.getElementById("active-species-label");
   const categoryButtons = Array.from(document.querySelectorAll(".category-filter"));
+  const speciesButtons = Array.from(document.querySelectorAll(".species-filter"));
   const sortSelect = document.getElementById("sort-select");
   const noResults = document.getElementById("no-results");
   const resetButton = document.getElementById("reset-search");
@@ -23,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
     !queryStatus ||
     !currentQueryLabel ||
     !activeCategoryLabel ||
+    !activeSpeciesLabel ||
     !sortSelect ||
     !noResults ||
     !resetButton
@@ -40,6 +43,63 @@ document.addEventListener("DOMContentLoaded", () => {
     "pet-services": "Pet Services",
     "pet-guidance": "Pet Guidance",
     community: "Community"
+  };
+
+  const species = {
+    all: "All Pets",
+    dogs: "Dogs",
+    cats: "Cats",
+    birds: "Birds",
+    rabbits: "Rabbits",
+    fish: "Aquarium Fish",
+    reptiles: "Reptiles"
+  };
+
+  const speciesImages = {
+    general: "https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=800&q=85",
+    smallPets: "https://images.unsplash.com/photo-1548767797-d8c844163c4c?auto=format&fit=crop&w=800&q=85",
+    dogs: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=85",
+    cats: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=85",
+    birds: "https://images.unsplash.com/photo-1522926193341-e9ffd686c60f?auto=format&fit=crop&w=800&q=85",
+    rabbits: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=800&q=85",
+    fish: "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=800&q=85",
+    reptiles: "https://images.unsplash.com/photo-1532666331191-78776c6a6e32?auto=format&fit=crop&w=800&q=85"
+  };
+
+  const resultImages = {
+    "pets/dogs/breeds.html": "https://images.unsplash.com/photo-1757685546168-bbab7127b3aa?auto=format&fit=crop&w=700&q=85",
+    "pets/dogs/care.html": "https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&w=700&q=85",
+    "pets/dogs/food.html": "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=700&q=85",
+    "pets/dogs/health.html": "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=700&q=85",
+    "pets/dogs/training.html": "https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=700&q=85",
+    "pets/dogs/walking.html": "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=700&q=85",
+    "pets/cats/breeds.html": "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=700&q=85",
+    "pets/cats/care.html": "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=700&q=85",
+    "pets/cats/nutrition.html": "https://images.unsplash.com/photo-1589883661923-6476cb0ae9f2?auto=format&fit=crop&w=700&q=85",
+    "pets/cats/behaviour.html": "https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=700&q=85",
+    "pets/birds/species.html": "https://images.unsplash.com/photo-1480044965905-02098d419e96?auto=format&fit=crop&w=700&q=85",
+    "pets/birds/care.html": "https://images.unsplash.com/photo-1598755257130-c2aaca1f061c?auto=format&fit=crop&w=700&q=85",
+    "pets/birds/nutrition.html": "https://images.unsplash.com/photo-1516245834210-c4c142787335?auto=format&fit=crop&w=700&q=85",
+    "pets/birds/safety.html": "https://images.unsplash.com/photo-1520808663317-647b476a81b9?auto=format&fit=crop&w=700&q=85",
+    "pets/birds/behaviour.html": "https://images.unsplash.com/photo-1522858547137-f1dcec554f55?auto=format&fit=crop&w=700&q=85",
+    "pets/rabbits/breeds.html": "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=700&q=85",
+    "pets/rabbits/care.html": "https://plus.unsplash.com/premium_photo-1661832480567-68a86cb46f34?q=80&w=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "pets/rabbits/nutrition.html": "https://images.unsplash.com/photo-1597306599196-bf148477596b?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "pets/rabbits/health.html": "https://images.unsplash.com/photo-1535241749838-299277b6305f?q=80&w=446&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "pets/rabbits/behaviour.html": "https://images.pexels.com/photos/11431017/pexels-photo-11431017.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "pets/rabbits/safety.html": "https://images.unsplash.com/photo-1604953301575-7e3e9db82b04?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "pets/fish/breeds.html": "https://images.unsplash.com/photo-1516683037151-9a17603a8dc7?auto=format&fit=crop&w=700&q=85",
+    "pets/fish/care.html": "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=700&q=85",
+    "pets/fish/nutrition.html": "https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=700&q=85",
+    "pets/fish/health.html": "https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=700&q=85",
+    "pets/fish/behaviour.html": "https://images.unsplash.com/photo-1737688670910-084f54254e73?auto=format&fit=crop&w=700&q=85",
+    "pets/fish/safety.html": "https://images.unsplash.com/photo-1691387824643-227cc84127cf?auto=format&fit=crop&w=700&q=80",
+    "pets/reptiles/breeds.html": "https://images.unsplash.com/photo-1579702160915-63f490960c3d?auto=format&fit=crop&w=800&q=80",
+    "pets/reptiles/care.html": "https://images.unsplash.com/photo-1768346614944-e4227340bf52?auto=format&fit=crop&w=800&q=80",
+    "pets/reptiles/nutrition.html": "https://images.unsplash.com/photo-1618376371213-3e40848d2581?auto=format&fit=crop&w=800&q=80",
+    "pets/reptiles/health.html": "https://images.unsplash.com/photo-1542625331-b72c87806d21?auto=format&fit=crop&w=800&q=80",
+    "pets/reptiles/behaviour.html": "https://images.unsplash.com/photo-1532666331191-78776c6a6e32?auto=format&fit=crop&w=800&q=80",
+    "pets/reptiles/safety.html": "https://images.unsplash.com/photo-1687134666948-2111d1e991aa?auto=format&fit=crop&w=800&q=80"
   };
 
   // These entries correspond to existing PetSathi pages and sections.
@@ -373,6 +433,7 @@ document.addEventListener("DOMContentLoaded", () => {
       title: "Find a Walking Companion",
       description: "Discover walking companions for dogs and explore caregiver information for other companion animals.",
       href: "walker/index.html",
+      species: ["dogs", "cats", "birds", "rabbits"],
       icon: "🚶",
       category: "pet-services",
       categories: ["pet-services"],
@@ -400,6 +461,7 @@ document.addEventListener("DOMContentLoaded", () => {
       title: "Explore Pet Categories & Care Guides",
       description: "Browse dogs, cats, birds, rabbits, reptiles, and aquatic companions, with breed, care, and nutrition guides.",
       href: "pets/index.html",
+      species: ["dogs", "cats", "birds", "rabbits", "fish", "reptiles"],
       icon: "🐾",
       category: "pet-guidance",
       categories: ["pet-guidance", "pet-care", "pet-breeds"],
@@ -452,16 +514,22 @@ document.addEventListener("DOMContentLoaded", () => {
   const suggestionButtons = document.querySelectorAll("[data-suggestion]");
   const queryParams = new URLSearchParams(window.location.search);
   const validCategories = Object.keys(categories);
+  const validSpecies = Object.keys(species);
   const requestedCategory = queryParams.get("category");
+  const requestedSpecies = queryParams.get("species");
 
   let activeCategory = validCategories.includes(requestedCategory)
     ? requestedCategory
+    : "all";
+  let activeSpecies = validSpecies.includes(requestedSpecies)
+    ? requestedSpecies
     : "all";
 
   searchInput.value = queryParams.get("q") || "";
   let committedSearchState = {
     query: searchInput.value.trim(),
-    category: activeCategory
+    category: activeCategory,
+    species: activeSpecies
   };
 
   function normalizeText(value) {
@@ -493,6 +561,28 @@ document.addEventListener("DOMContentLoaded", () => {
     return tokens.every((token) => matchesToken(searchableText, token));
   }
 
+  function getResultSpecies(result) {
+    const match = result.href.match(
+      /(?:^|\/)pets\/(dogs|cats|birds|rabbits|fish|reptiles)(?:\/|$)/
+    );
+    return match ? match[1] : "";
+  }
+
+  function matchesResultSpecies(result, selectedSpecies) {
+    return result.species
+      ? result.species.includes(selectedSpecies)
+      : getResultSpecies(result) === selectedSpecies;
+  }
+
+  function getResultImage(result) {
+    if (resultImages[result.href]) return resultImages[result.href];
+    const resultSpecies = getResultSpecies(result);
+    if (resultSpecies) return speciesImages[resultSpecies];
+    return result.href.includes("pets/other/")
+      ? speciesImages.smallPets
+      : speciesImages.general;
+  }
+
   function relevanceScore(result, tokens) {
     const title = normalizeText(result.title);
     const searchableText = `${result.description} ${result.keywords}`;
@@ -513,10 +603,12 @@ document.addEventListener("DOMContentLoaded", () => {
     visual.className = "result-image";
     visual.setAttribute("aria-hidden", "true");
 
-    const icon = document.createElement("span");
-    icon.className = "result-icon";
-    icon.textContent = result.icon;
-    visual.appendChild(icon);
+    const image = document.createElement("img");
+    image.src = getResultImage(result);
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    visual.appendChild(image);
 
     const badge = document.createElement("span");
     badge.className = "result-badge";
@@ -568,7 +660,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return card;
   }
 
-  function createSearchUrl(query, category) {
+  function createSearchUrl(query, category, selectedSpecies) {
     const url = new URL(window.location.href);
 
     if (query.trim()) {
@@ -583,22 +675,30 @@ document.addEventListener("DOMContentLoaded", () => {
       url.searchParams.set("category", category);
     }
 
+    if (selectedSpecies === "all") {
+      url.searchParams.delete("species");
+    } else {
+      url.searchParams.set("species", selectedSpecies);
+    }
+
     return url;
   }
 
   function updateSearchUrl(query) {
-    const url = createSearchUrl(query, activeCategory);
+    const url = createSearchUrl(query, activeCategory, activeSpecies);
     window.history.replaceState(window.history.state, "", url);
   }
 
   function commitSearchUrl(query) {
     const nextState = {
       query: query.trim(),
-      category: activeCategory
+      category: activeCategory,
+      species: activeSpecies
     };
     const stateIsUnchanged =
       nextState.query === committedSearchState.query &&
-      nextState.category === committedSearchState.category;
+      nextState.category === committedSearchState.category &&
+      nextState.species === committedSearchState.species;
 
     if (stateIsUnchanged) {
       updateSearchUrl(query);
@@ -607,11 +707,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const previousUrl = createSearchUrl(
       committedSearchState.query,
-      committedSearchState.category
+      committedSearchState.category,
+      committedSearchState.species
     );
     window.history.replaceState(window.history.state, "", previousUrl);
 
-    const nextUrl = createSearchUrl(nextState.query, nextState.category);
+    const nextUrl = createSearchUrl(
+      nextState.query,
+      nextState.category,
+      nextState.species
+    );
     window.history.pushState(window.history.state, "", nextUrl);
     committedSearchState = nextState;
   }
@@ -623,15 +728,18 @@ document.addEventListener("DOMContentLoaded", () => {
       .map((result, index) => ({ result, index }))
       .filter(({ result }) => matchesQuery(result, tokens));
 
-    const categoryMatches = matchingQuery.filter(({ result }) =>
-      result.categories.includes(activeCategory) || activeCategory === "all"
+    const speciesMatches = matchingQuery.filter(({ result }) =>
+      activeSpecies === "all" || matchesResultSpecies(result, activeSpecies)
+    );
+    const categoryMatches = speciesMatches.filter(({ result }) =>
+      activeCategory === "all" || result.categories.includes(activeCategory)
     );
 
     categoryCountElements.forEach((element, category) => {
       if (!element) return;
       const count = category === "all"
-        ? matchingQuery.length
-        : matchingQuery.filter(({ result }) =>
+        ? speciesMatches.length
+        : speciesMatches.filter(({ result }) =>
           result.categories.includes(category)
         ).length;
       element.textContent = String(count);
@@ -663,23 +771,32 @@ document.addEventListener("DOMContentLoaded", () => {
     resultsGrid.replaceChildren(fragment);
 
     const categoryLabel = categories[activeCategory];
+    const speciesLabel = species[activeSpecies];
     const count = categoryMatches.length;
     const resultNoun = `result${count === 1 ? "" : "s"}`;
     const queryDescription = query ? ` for "${query}"` : "";
     const categoryDescription = activeCategory === "all"
       ? ""
       : ` in ${categoryLabel}`;
+    const speciesDescription = activeSpecies === "all"
+      ? ""
+      : ` for ${speciesLabel}`;
 
     resultsHeading.textContent = query
       ? `Search results for "${query}"`
-      : categoryLabel;
+      : activeSpecies !== "all"
+        ? speciesLabel
+        : categoryLabel;
     activeCategoryLabel.textContent = categoryLabel;
+    activeSpeciesLabel.textContent = speciesLabel;
     currentQueryLabel.textContent = query || "All topics";
     clearSearchButton.hidden = !query;
 
     if (count === 0) {
-      resultsCount.textContent = `No results found${queryDescription}${categoryDescription}.`;
-      queryStatus.textContent = `No matching PetSathi pages${queryDescription}${categoryDescription}.`;
+      resultsCount.textContent =
+        `No results found${queryDescription}${categoryDescription}${speciesDescription}.`;
+      queryStatus.textContent =
+        `No matching PetSathi pages${queryDescription}${categoryDescription}${speciesDescription}.`;
       noResults.hidden = false;
       resultsGrid.hidden = true;
     } else {
@@ -688,13 +805,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (query) {
         resultsCount.textContent =
-          `Found ${count} ${resultNoun}${queryDescription}${categoryDescription}.`;
+          `Found ${count} ${resultNoun}${queryDescription}${categoryDescription}${speciesDescription}.`;
         queryStatus.textContent =
-          `Showing ${count} matching ${resultNoun}${categoryDescription}.`;
-      } else if (activeCategory !== "all") {
+          `Showing ${count} matching ${resultNoun}${categoryDescription}${speciesDescription}.`;
+      } else if (activeCategory !== "all" || activeSpecies !== "all") {
         resultsCount.textContent =
-          `Showing ${count} ${resultNoun} in ${categoryLabel}.`;
-        queryStatus.textContent = `Browsing ${categoryLabel}.`;
+          `Showing ${count} ${resultNoun}${categoryDescription}${speciesDescription}.`;
+        queryStatus.textContent = activeSpecies === "all"
+          ? `Browsing ${categoryLabel}.`
+          : `Browsing ${speciesLabel}${categoryDescription}.`;
       } else {
         resultsCount.textContent =
           `Showing all ${count} PetSathi resources.`;
@@ -704,6 +823,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     categoryButtons.forEach((button) => {
       const isActive = button.dataset.category === activeCategory;
+      button.classList.toggle("is-active", isActive);
+      button.setAttribute("aria-pressed", String(isActive));
+    });
+
+    speciesButtons.forEach((button) => {
+      const isActive = button.dataset.species === activeSpecies;
       button.classList.toggle("is-active", isActive);
       button.setAttribute("aria-pressed", String(isActive));
     });
@@ -728,6 +853,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  speciesButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      activeSpecies = button.dataset.species || "all";
+      commitSearchUrl(searchInput.value);
+      renderResults();
+    });
+  });
+
   sortSelect.addEventListener("change", renderResults);
 
   clearSearchButton.addEventListener("click", () => {
@@ -741,6 +874,7 @@ document.addEventListener("DOMContentLoaded", () => {
     button.addEventListener("click", () => {
       searchInput.value = button.dataset.suggestion || "";
       activeCategory = "all";
+      activeSpecies = "all";
       commitSearchUrl(searchInput.value);
       renderResults();
       searchInput.focus();
@@ -750,6 +884,7 @@ document.addEventListener("DOMContentLoaded", () => {
   resetButton.addEventListener("click", () => {
     searchInput.value = "";
     activeCategory = "all";
+    activeSpecies = "all";
     sortSelect.value = "relevance";
     commitSearchUrl(searchInput.value);
     renderResults();
@@ -759,14 +894,19 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("popstate", () => {
     const params = new URLSearchParams(window.location.search);
     const requestedCategory = params.get("category");
+    const requestedSpecies = params.get("species");
 
     searchInput.value = params.get("q") || "";
     activeCategory = validCategories.includes(requestedCategory)
       ? requestedCategory
       : "all";
+    activeSpecies = validSpecies.includes(requestedSpecies)
+      ? requestedSpecies
+      : "all";
     committedSearchState = {
       query: searchInput.value.trim(),
-      category: activeCategory
+      category: activeCategory,
+      species: activeSpecies
     };
 
     renderResults();
