@@ -60,25 +60,29 @@
     }
 
     .about-badge-strip i,
-    .hero-note i,
-    .hero-visual .floating-card>i {
+    .hero-note i {
       color: var(--green);
     }
 
     .hero-visual {
       min-height: 450px;
+      position: relative;
+      display: grid;
+      place-items: center;
     }
 
-    main .hero-visual .hero-blob {
+    .hero-blob {
+      position: absolute;
       width: 90%;
       height: 92%;
-      background: radial-gradient(circle at 45% 45%, #e6f3e8 0%, #d8ebd9 100%) !important;
+      background: radial-gradient(circle at 45% 45%, #e6f3e8 0%, #d8ebd9 100%);
       border-radius: 46% 54% 40% 60%;
       z-index: 1;
       filter: blur(1px);
     }
 
-    .hero-visual .hero-photo {
+    .hero-photo {
+      position: relative;
       z-index: 2;
       width: 82%;
       height: 390px;
@@ -89,12 +93,15 @@
       transition: transform 0.35s ease;
     }
 
-    .hero-visual .hero-photo:hover {
+    .hero-photo:hover {
       transform: scale(1.02);
     }
 
-    .hero-visual .floating-card {
+    .floating-card {
+      position: absolute;
       z-index: 3;
+      display: flex;
+      align-items: center;
       gap: 12px;
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
@@ -102,35 +109,51 @@
       border-radius: 18px;
       box-shadow: 0 12px 30px rgba(30, 60, 42, 0.12);
       border: 1px solid rgba(220, 235, 222, 0.85);
+      font-size: 1.25rem;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .hero-visual .floating-card:hover {
+    .floating-card-icon {
+      font-size: 1.35rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .floating-card:hover {
       transform: translateY(-3px);
       box-shadow: 0 16px 36px rgba(30, 60, 42, 0.16);
     }
 
-    .hero-visual .floating-card>i {
-      font-size: 1.25rem;
-      flex-shrink: 0;
+    .floating-card span {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
     }
 
-    .hero-visual .floating-card b {
+    .floating-card b {
+      font-family: "Manrope", sans-serif;
       font-size: 0.86rem;
       color: #1e3325;
+      font-weight: 700;
+      line-height: 1.25;
     }
 
-    .hero-visual .floating-card small {
+    .floating-card small {
+      font-family: "DM Sans", sans-serif;
       font-size: 0.74rem;
       color: #64736a;
+      font-weight: 500;
     }
 
-    .hero-visual .card-top {
+    .card-top {
       top: 40px;
       right: 5px;
     }
 
-    .hero-visual .card-bottom {
+    .card-bottom {
       bottom: 30px;
       left: 5px;
     }
@@ -1392,33 +1415,30 @@
         justify-content: center !important;
       }
 
-      .hero-visual {
-        min-height: 340px;
-      }
-
-      .hero-visual .hero-photo {
+      .hero-photo {
         height: 290px;
         width: 90%;
       }
 
-      .hero-visual .floating-card {
+      .floating-card {
         padding: 9px 13px;
+        font-size: 1.05rem;
       }
 
-      .hero-visual .floating-card b {
+      .floating-card b {
         font-size: 0.78rem;
       }
 
-      .hero-visual .floating-card small {
+      .floating-card small {
         font-size: 0.66rem;
       }
 
-      .hero-visual .card-top {
+      .card-top {
         top: 20px;
         right: 0;
       }
 
-      .hero-visual .card-bottom {
+      .card-bottom {
         bottom: 20px;
         left: 0;
       }
@@ -1437,7 +1457,7 @@
           <span>ABOUT PETSATHI &bull; NSoC '26</span>
         </div>
         <h1>
-          Empowering every paw with <em>love, companionship &amp; care.</em>
+          Empowering every paw with <em>love &amp; care.</em>
         </h1>
         <p>
           PetSathi was born from a simple yet powerful belief: our pets are
@@ -1448,7 +1468,7 @@
         </p>
         <div class="hero-actions">
           <a class="button" href="#mission-vision" id="hero-cta-mission">Our Mission &amp; Vision <i
-              class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+              class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           <a class="button button-outline" href="#how-it-helps" id="hero-cta-helps">How PetSathi Helps</a>
         </div>
         <div class="hero-note">
@@ -1461,19 +1481,13 @@
         <div class="hero-blob"></div>
         <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1000&q=85"
           alt="Two happy dogs running in nature" class="hero-photo" loading="eager" />
-        <div class="floating-card card-top" aria-hidden="true">
-          <i class="fa-solid fa-seedling" aria-hidden="true"></i>
-          <span>
-            <b>NSoC Winter Edition</b>
-            <small>Open-source initiative</small>
-          </span>
+        <div class="floating-card card-top">
+          <i class="fa-solid fa-seedling floating-card-icon" style="color: #286849;" aria-hidden="true"></i>
+          <span><b>NSoC Winter Edition</b><small>Open-source initiative</small></span>
         </div>
-        <div class="floating-card card-bottom" aria-hidden="true">
-          <i class="fa-solid fa-paw" aria-hidden="true"></i>
-          <span>
-            <b>Happy Walks &amp; Tails</b>
-            <small>Because they're family</small>
-          </span>
+        <div class="floating-card card-bottom">
+          <i class="fa-solid fa-paw floating-card-icon" style="color: #286849;" aria-hidden="true"></i>
+          <span><b>Happy Walks &amp; Tails</b><small>Because they're family</small></span>
         </div>
       </div>
     </section>
