@@ -442,13 +442,22 @@
       margin: 0 auto 28px;
     }
 
-    .guides-nav-search-bar {
+    .guides-nav-search-row {
       display: flex;
       align-items: center;
-      background: #fbfdfc;
+      gap: 12px;
+    }
+
+    .guides-nav-search-bar {
+      flex: 1;
+      min-width: 0;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      background: #fafcf7;
       border: 1.5px solid #cce4d2;
       border-radius: 9999px;
-      padding: 8px 22px;
+      padding: 6px 18px;
       box-shadow: 0 2px 10px rgba(35, 80, 50, 0.04);
       transition: all 0.25s ease;
     }
@@ -461,20 +470,21 @@
 
     .guides-nav-search-icon {
       color: #237847;
-      font-size: 1.05rem;
+      font-size: 1rem;
       margin-right: 12px;
       flex-shrink: 0;
     }
 
     .guides-nav-search-input {
       flex: 1;
+      min-width: 0;
       border: none;
       background: transparent;
       outline: none;
-      font-family: "DM Sans", "Manrope", sans-serif;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
       font-size: 0.95rem;
       color: #1a251e;
-      padding: 4px 0;
+      padding: 8px 0;
     }
 
     .guides-nav-search-input::placeholder {
@@ -498,6 +508,51 @@
       color: #237847;
     }
 
+    .guides-nav-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 20px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      color: #1e6f43;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .guides-nav-reset-btn:hover {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .guides-nav-reset-btn.has-filters {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+    }
+
+    .guides-nav-reset-btn.has-filters:hover {
+      background: #1a5b35;
+      border-color: #1a5b35;
+    }
+
+    .guides-nav-reset-btn:focus-visible,
+    .guides-nav-clear-btn:focus-visible {
+      outline: 3px solid #b7deb8;
+      outline-offset: 2px;
+    }
+
     .search-feedback-text {
       text-align: center;
       font-size: 0.88rem;
@@ -512,20 +567,22 @@
       position: relative;
       z-index: 1;
       display: flex;
+      flex-wrap: nowrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       margin: 0;
       width: 100%;
     }
 
     .guide-nav-item {
-      flex: 1;
-      display: flex;
+      flex: 1 0 auto;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 5px 16px 5px 5px;
-      height: 54px;
+      justify-content: flex-start;
+      gap: 9px;
+      padding: 6px 14px 6px 6px;
+      height: 52px;
       background: #edf7f0;
       border: 1.5px solid #cce4d2;
       border-radius: 9999px;
@@ -535,11 +592,6 @@
       box-shadow: 0 2px 6px rgba(35, 80, 50, 0.04);
       min-width: 0;
       box-sizing: border-box;
-    }
-
-    .guide-nav-item#hub-link-fish {
-      flex: 1.28;
-      padding-right: 14px;
     }
 
     .guide-nav-item:hover {
@@ -561,8 +613,8 @@
     }
 
     .guide-nav-icon {
-      width: 44px;
-      height: 44px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: #d1ecda;
       color: #1e6f43;
@@ -570,7 +622,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-size: 1.15rem;
+      font-size: 1.02rem;
       line-height: 1;
       transition: all 0.22s ease;
     }
@@ -593,7 +645,7 @@
 
     .guide-nav-label {
       font-family: "DM Sans", "Manrope", sans-serif !important;
-      font-size: 0.93rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: #1c2b20;
       white-space: nowrap;
@@ -830,6 +882,10 @@
       transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
+    #service-dog-walking .dog-card-media img {
+      object-position: center 40%;
+    }
+
     .dog-card:hover .dog-card-media img {
       transform: scale(1.06);
     }
@@ -986,6 +1042,7 @@
     }
 
     .how-step-badge {
+      align-self: flex-start;
       display: inline-flex;
       align-items: center;
       padding: 5px 14px;
@@ -1355,16 +1412,16 @@
     /* -------------------------------------------------------------------------
        Responsive Media Queries
        ------------------------------------------------------------------------- */
-    @media (max-width: 1100px) {
+    @media (max-width: 1120px) {
       .guides-nav-grid {
-        flex-wrap: wrap;
-        justify-content: center;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 10px;
       }
 
       .guide-nav-item {
-        flex: 1 1 calc(25% - 10px);
-        min-width: 135px;
+        width: 100%;
+        flex: none;
       }
     }
 
@@ -1458,13 +1515,40 @@
         border-radius: 24px;
       }
 
+      .quick-nav-badge {
+        padding: 5px 12px;
+        font-size: 0.68rem;
+        letter-spacing: 0.9px;
+        white-space: nowrap;
+      }
+
+      .quick-nav-line {
+        width: 34px;
+      }
+
+      .guides-nav-search-wrap {
+        margin-bottom: 20px;
+      }
+
+      .guides-nav-search-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .guides-nav-reset-btn {
+        width: 100%;
+        min-height: 46px;
+      }
+
       .guides-nav-grid {
-        flex-wrap: wrap;
-        gap: 8px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
       }
 
       .guide-nav-item {
-        flex: 1 1 calc(50% - 8px);
+        width: 100%;
         height: 50px;
         padding: 4px 14px 4px 4px;
       }
@@ -1546,13 +1630,12 @@
       }
 
       .guides-nav-grid {
-        flex-direction: column;
+        grid-template-columns: 1fr;
         gap: 8px;
       }
 
       .guide-nav-item {
         width: 100%;
-        flex: none;
         height: 52px;
         padding: 5px 16px 5px 5px;
       }
@@ -1639,7 +1722,7 @@
         </p>
         <div class="hero-actions">
           <a class="button" href="frontend/pages/pets/index.html" id="hero-cta-pets">
-            Explore Pets ↗
+            Explore Pets <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </a>
           <a class="button button-outline" href="frontend/pages/walker/index.html" id="hero-cta-walker">
             Find a Walker
@@ -1693,13 +1776,19 @@
 
       <!-- Search Input Bar matching Reference -->
       <div class="guides-nav-search-wrap">
-        <div class="guides-nav-search-bar">
-          <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
-          <input type="text" id="guide-search-box" class="guides-nav-search-input"
-            placeholder="Search pet species, care guides, feeding, wellness..."
-            aria-label="Search Pet Knowledge Guides">
-          <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
-            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        <div class="guides-nav-search-row">
+          <div class="guides-nav-search-bar">
+            <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+            <input type="text" id="guide-search-box" class="guides-nav-search-input"
+              placeholder="Search pet species, care guides, feeding, wellness..."
+              aria-label="Search Pet Knowledge Guides">
+            <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <button id="reset-filters-btn" class="guides-nav-reset-btn" type="button" aria-label="Reset search and filters">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Reset Filters</span>
           </button>
         </div>
         <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
@@ -1932,10 +2021,10 @@
 
         <div class="card-grid">
           <!-- Dog Walking -->
-          <a class="dog-card" href="frontend/pages/pets/dogs/walking.html">
+          <a class="dog-card" id="service-dog-walking" href="frontend/pages/pets/dogs/walking.html">
             <div class="dog-card-media">
-              <img src="https://images.unsplash.com/photo-1558788353-f76d92427f16?auto=format&fit=crop&w=700&q=85"
-                alt="Dog walking outdoors on a sunny trail" loading="eager" />
+              <img src="https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=900&q=85"
+                alt="Dog walking and running happily outdoors on green grass" loading="eager" />
               <span class="dog-card-badge"><i class="fa-solid fa-person-walking"></i> Active Walking</span>
             </div>
             <div class="dog-card-body">
@@ -2101,7 +2190,7 @@
               <div class="difference-feature-item"><i class="fa-solid fa-circle-check"></i> Comprehensive Health &amp;
                 Care Guides</div>
             </div>
-            <a class="button button-primary" href="frontend/pages/walker/index.html">Find a Local Walker ↗</a>
+            <a class="button button-primary" href="frontend/pages/walker/index.html">Find a Local Walker <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </div>
           <div class="difference-media">
             <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=900&q=85"
@@ -2130,7 +2219,7 @@
               attentive care. We make it easy for owners to discover reliable care, schedule walks, and explore expert
               wellness resources tailored to every pet.
             </p>
-            <a class="button button-outline" href="frontend/pages/about.html">Learn More About Us ↗</a>
+            <a class="button button-outline" href="frontend/pages/about.html">Learn More About Us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </div>
         </div>
       </div>
@@ -2148,7 +2237,7 @@
       </div>
       <div class="cta-actions">
         <a class="button button-light" href="frontend/pages/auth/register.html" id="cta-get-started">Get Started Free
-          ↗</a>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         <a class="button button-outline" href="frontend/pages/services/index.html" id="cta-services">Explore
           Services</a>
       </div>
@@ -2163,6 +2252,7 @@
     (function () {
       const searchBox = document.getElementById('guide-search-box');
       const clearBtn = document.getElementById('clear-search-btn');
+      const resetBtn = document.getElementById('reset-filters-btn');
       const feedback = document.getElementById('search-feedback');
       const navItems = document.querySelectorAll('.guides-nav-grid .guide-nav-item');
       const petCards = document.querySelectorAll('#pets .card-grid .dog-card');
@@ -2174,6 +2264,9 @@
 
         if (clearBtn) {
           clearBtn.style.display = query ? 'block' : 'none';
+        }
+        if (resetBtn) {
+          resetBtn.classList.toggle('has-filters', Boolean(query));
         }
 
         if (!query) {
@@ -2222,6 +2315,14 @@
 
       if (clearBtn) {
         clearBtn.addEventListener('click', () => {
+          searchBox.value = '';
+          handleSearch();
+          searchBox.focus();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
           searchBox.value = '';
           handleSearch();
           searchBox.focus();
