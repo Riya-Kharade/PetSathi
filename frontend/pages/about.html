@@ -717,17 +717,17 @@
       background: #ffffff;
       border: 1px solid #dcebc9;
       border-radius: 20px;
-      padding: 28px 22px 26px;
+      padding: 30px 22px 28px;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
       box-shadow: 0 4px 18px rgba(35, 75, 45, 0.04);
       transition:
         transform 0.28s ease,
         box-shadow 0.28s ease,
         border-color 0.28s ease;
       height: 100%;
-      text-align: left;
+      text-align: center;
     }
 
     .value-card:hover {
@@ -737,16 +737,16 @@
     }
 
     .value-icon-wrap {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
       background: #edf6df;
       border: 1px solid #dcebc9;
       color: #246b43;
       display: grid;
       place-items: center;
-      font-size: 20px;
-      margin-bottom: 18px;
+      font-size: 21px;
+      margin: 0 auto 18px;
       flex-shrink: 0;
       transition:
         background 0.25s ease,
@@ -989,24 +989,27 @@
 
     .stats-section {
       background: transparent !important;
-      padding-block: 20px 45px !important;
+      padding-block: 16px 52px !important;
     }
 
     .stats-grid {
       display: grid !important;
-      grid-template-columns: repeat(4, 1fr) !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
       gap: 22px !important;
       width: 100% !important;
+      align-items: stretch !important;
     }
 
+    .stat-box,
     .stat-card {
       background: #ffffff;
       border: 1px solid #dcebc9;
       border-radius: 22px;
-      padding: 32px 22px 28px;
+      padding: 32px 20px 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
       box-shadow: 0 4px 18px rgba(35, 75, 45, 0.04);
       transition:
@@ -1014,8 +1017,11 @@
         box-shadow 0.28s ease,
         border-color 0.28s ease;
       position: relative;
+      height: 100%;
+      min-width: 0;
     }
 
+    .stat-box:hover,
     .stat-card:hover {
       transform: translateY(-5px);
       border-color: #246b43;
@@ -1040,6 +1046,7 @@
         transform 0.25s ease;
     }
 
+    .stat-box:hover .stat-icon-wrap,
     .stat-card:hover .stat-icon-wrap {
       background: #246b43;
       color: #ffffff;
@@ -1049,15 +1056,16 @@
 
     .stat-number-wrap {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: baseline;
       justify-content: center;
-      white-space: nowrap;
+      max-width: 100%;
       font-family: "Manrope", sans-serif !important;
-      font-size: clamp(2.2rem, 3.2vw, 3rem);
+      font-size: clamp(2rem, 2.6vw, 2.65rem);
       font-weight: 800;
       color: #246b43;
-      line-height: 1.1;
-      margin-bottom: 8px;
+      line-height: 1.12;
+      margin-bottom: 10px;
       letter-spacing: -0.02em;
     }
 
@@ -1075,7 +1083,7 @@
 
     .stat-suffix-goal,
     .stat-suffix-text {
-      font-size: 0.72em !important;
+      font-size: 0.62em !important;
       font-weight: 700 !important;
       color: #4b8f64 !important;
       margin-left: 0.28em !important;
@@ -1086,12 +1094,12 @@
 
     .stat-label {
       font-family: "Manrope", sans-serif !important;
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 700;
       color: #1a281f;
       line-height: 1.35;
       letter-spacing: -0.01em;
-      margin: 4px 0 6px;
+      margin: 2px 0 6px;
     }
 
     .stat-subtext {
@@ -1248,7 +1256,7 @@
 
     @media (max-width: 992px) {
       .stats-grid {
-        grid-template-columns: repeat(2, 1fr) !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 18px !important;
       }
     }
