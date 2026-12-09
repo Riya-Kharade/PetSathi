@@ -164,8 +164,8 @@
       position: relative;
       background: #ffffff;
       margin: 40px auto 35px;
-      max-width: 1200px;
-      width: calc(100% - 40px);
+      max-width: 1160px;
+      width: calc(100% - 48px);
       border: 1px solid #dceade;
       border-radius: 32px;
       padding: 42px 36px 38px;
@@ -405,20 +405,22 @@
       position: relative;
       z-index: 1;
       display: flex;
+      flex-wrap: nowrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       margin: 0;
       width: 100%;
     }
 
     .guide-nav-item {
       flex: 1 0 auto;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 5px 16px 5px 5px;
-      height: 54px;
+      justify-content: flex-start;
+      gap: 9px;
+      padding: 6px 14px 6px 6px;
+      height: 52px;
       background: #edf7f0;
       border: 1.5px solid #cce4d2;
       border-radius: 9999px;
@@ -443,9 +445,14 @@
       box-shadow: 0 10px 24px -2px rgba(25, 110, 60, 0.42), 0 4px 10px -2px rgba(25, 110, 60, 0.25);
     }
 
+    .guide-nav-item.active:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -2px rgba(25, 110, 60, 0.5);
+    }
+
     .guide-nav-icon {
-      width: 44px;
-      height: 44px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: #d1ecda;
       color: #1e6f43;
@@ -453,7 +460,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-size: 1.15rem;
+      font-size: 1.02rem;
       line-height: 1;
       transition: all 0.22s ease;
     }
@@ -470,7 +477,7 @@
     }
 
     .guide-nav-label {
-      font-size: 0.93rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: #1c2b20;
       white-space: nowrap;
@@ -1558,12 +1565,14 @@
        ========================================================================== */
     @media (max-width: 1120px) {
       .guides-nav-grid {
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 10px;
       }
 
       .guide-nav-item {
-        flex: 1 1 calc(33.333% - 10px);
+        width: 100%;
+        flex: none;
       }
     }
 
@@ -1681,13 +1690,29 @@
         font-size: 22px;
       }
 
+      .guides-nav-search-wrap {
+        margin-bottom: 20px;
+      }
+
+      .guides-nav-search-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .guides-nav-reset-btn {
+        width: 100%;
+        min-height: 46px;
+      }
+
       .guides-nav-grid {
-        flex-wrap: wrap;
-        gap: 8px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
       }
 
       .guide-nav-item {
-        flex: 1 1 calc(50% - 8px);
+        width: 100%;
         height: 50px;
         padding: 4px 14px 4px 4px;
       }
@@ -1769,13 +1794,12 @@
       }
 
       .guides-nav-grid {
-        flex-direction: column;
+        grid-template-columns: 1fr;
         gap: 8px;
       }
 
       .guide-nav-item {
         width: 100%;
-        flex: none;
         height: 52px;
         padding: 5px 16px 5px 5px;
       }
