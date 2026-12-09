@@ -399,28 +399,6 @@
       display: block;
     }
 
-    /* Contributors / Open Source Callout Contrast Fix */
-    #contributors-callout .community-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #e2f4e7;
-      margin-bottom: 14px;
-    }
-
-    #contributors-callout h2 em {
-      color: #a9deb9 !important;
-      font-style: italic;
-    }
-
     @media (max-width: 640px) {
       .dog-search-filter-wrap {
         flex-direction: column;
@@ -643,7 +621,8 @@
       padding: 38px 34px;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center !important;
+      text-align: center !important;
       box-shadow: 0 4px 18px rgba(35, 75, 45, 0.04);
       transition:
         transform 0.28s ease,
@@ -672,7 +651,7 @@
       display: grid;
       place-items: center;
       font-size: 22px;
-      margin-bottom: 20px;
+      margin: 0 auto 20px;
       flex-shrink: 0;
       transition:
         background 0.25s ease,
@@ -693,6 +672,7 @@
       font-weight: 700;
       color: #1a281f;
       margin: 0 0 12px;
+      text-align: center;
     }
 
     .vm-card p {
@@ -701,6 +681,7 @@
       line-height: 1.65;
       color: #4b5c51;
       margin: 0;
+      text-align: center;
     }
 
     .values-container {
@@ -720,14 +701,14 @@
       padding: 30px 22px 28px;
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: center !important;
       box-shadow: 0 4px 18px rgba(35, 75, 45, 0.04);
       transition:
         transform 0.28s ease,
         box-shadow 0.28s ease,
         border-color 0.28s ease;
       height: 100%;
-      text-align: center;
+      text-align: center !important;
     }
 
     .value-card:hover {
@@ -778,10 +759,16 @@
       margin: 0;
     }
 
+    main .about-hero-visual .about-hero-blob {
+      background: radial-gradient(circle at 45% 45%, #e6f3e8 0%, #d8ebd9 100%) !important;
+    }
+
     .purpose-card {
       border: 1px solid #dcebc9 !important;
       border-radius: 20px !important;
       box-shadow: 0 4px 18px rgba(35, 75, 45, 0.04) !important;
+      align-items: center !important;
+      text-align: center !important;
       transition:
         transform 0.28s ease,
         box-shadow 0.28s ease,
@@ -1341,17 +1328,9 @@
           essential pet care guidance simple, joyful, and accessible to
           everyone.
         </p>
-        <div class="hero-badges-row">
-          <span class="badge-item"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> 100%
-            Open Source</span>
-          <span class="badge-item"><i class="fa-solid fa-paw" aria-hidden="true"></i> Multi-Pet
-            Support</span>
-          <span class="badge-item"><i class="fa-solid fa-people-group" aria-hidden="true"></i>
-            Community Driven</span>
-        </div>
         <div class="about-hero-actions">
-          <a class="button" href="#mission-vision">Our Mission & Vision ▾</a>
-          <a class="button button-outline" href="#how-it-helps">How PetSathi Helps ↗</a>
+          <a class="button" href="#mission-vision">Our Mission &amp; Vision <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+          <a class="button button-outline" href="#how-it-helps">How PetSathi Helps</a>
         </div>
       </div>
 
@@ -2113,7 +2092,6 @@
               <div class="feature-icon-circle">
                 <i class="fa-solid fa-book-open" aria-hidden="true"></i>
               </div>
-              <span class="feature-tag">Care Hub</span>
             </div>
             <h3>Multispecies Pet Guides</h3>
             <p>
@@ -2130,7 +2108,6 @@
               <div class="feature-icon-circle">
                 <i class="fa-solid fa-magnifying-glass-location" aria-hidden="true"></i>
               </div>
-              <span class="feature-tag">Connect</span>
             </div>
             <h3>Smart Walker Discovery</h3>
             <p>
@@ -2147,7 +2124,6 @@
               <div class="feature-icon-circle">
                 <i class="fa-solid fa-id-card" aria-hidden="true"></i>
               </div>
-              <span class="feature-tag">Profiles</span>
             </div>
             <h3>Digital Pet Wellness Profiles</h3>
             <p>
@@ -2164,9 +2140,8 @@
               <div class="feature-icon-circle">
                 <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
               </div>
-              <span class="feature-tag">Scheduling</span>
             </div>
-            <h3>Walk Booking & Requests</h3>
+            <h3>Walk Booking &amp; Requests</h3>
             <p>
               Streamlined request workflows that let you schedule morning,
               afternoon, or weekend walking sessions with prompt
@@ -2181,7 +2156,6 @@
               <div class="feature-icon-circle">
                 <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
               </div>
-              <span class="feature-tag">Guidance</span>
             </div>
             <h3>Expert Pet Guidance</h3>
             <p>
@@ -2198,15 +2172,14 @@
               <div class="feature-icon-circle">
                 <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
               </div>
-              <span class="feature-tag">Community</span>
             </div>
-            <h3>Verified Reviews & Safety</h3>
+            <h3>Verified Reviews &amp; Safety</h3>
             <p>
               Transparent community feedback, clear code of conduct, and
               moderation guidelines ensuring a safe environment for all animal
               lovers.
             </p>
-            <a class="feature-link" href="services/pet-care.html">Safety & Care
+            <a class="feature-link" href="services/pet-care.html">Safety &amp; Care
               <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </article>
         </div>
@@ -2472,35 +2445,6 @@
       </div>
     </section>
 
-    <!-- Community, Contributors & Certificate Callout -->
-    <section class="section about-community-section section-wrap" id="contributors-callout" style="padding: 60px 0;">
-      <div
-        style="background: linear-gradient(135deg, #1c4d36 0%, #286849 100%); border-radius: 28px; padding: 48px 56px; color: #ffffff; display: flex; justify-content: space-between; align-items: center; gap: 40px; box-shadow: 0 16px 40px rgba(28, 77, 54, 0.18); flex-wrap: wrap;">
-        <div style="max-width: 620px;">
-          <div class="community-eyebrow">
-            <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
-            <span>Open Source Community &bull; NSoC 2026</span>
-          </div>
-          <h2 style="font-family: Georgia, serif; font-size: 2rem; color: #ffffff; margin: 0 0 12px;">Driven by
-            Passionate <em>Contributors</em></h2>
-          <p style="color: #d2e7d8; font-size: 1.05rem; line-height: 1.6; margin: 0;">
-            Explore our open-source contributors leaderboard and verify official certificates of appreciation for the
-            Nexus Spring of Code (NSoC) 2026 Winter Edition.
-          </p>
-        </div>
-        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <a href="contributors.html" class="button"
-            style="background: #ffffff; color: #1c4d36 !important; font-weight: 700; border-radius: 9999px; padding: 14px 26px; text-decoration: none;">
-            <i class="fa-solid fa-users"></i> Meet Contributors
-          </a>
-          <a href="certificate.html" class="button"
-            style="background: transparent; color: #ffffff !important; border: 1.5px solid #ffffff; font-weight: 700; border-radius: 9999px; padding: 14px 26px; text-decoration: none;">
-            <i class="fa-solid fa-award"></i> Certificate Portal
-          </a>
-        </div>
-      </div>
-    </section>
-
     <section class="cta section-wrap">
       <div>
         <div class="eyebrow">START YOUR DOG'S JOURNEY</div>
@@ -2513,7 +2457,7 @@
         </p>
       </div>
       <div class="cta-actions">
-        <a class="button button-light" href="services/walker.html" id="cta-find-walker">Find a Dog Walker ↗</a>
+        <a class="button button-light" href="services/walker.html" id="cta-find-walker">Find a Dog Walker <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         <a class="button button-outline" href="pets/dogs/walking.html" id="cta-walking-service">Dog Walking
           Service</a>
       </div>
