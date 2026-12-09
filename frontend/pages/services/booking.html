@@ -205,10 +205,33 @@
       line-height: 1;
     }
 
-    .decor-paw-1 { top: 14px; left: 28px; font-size: 28px; transform: rotate(-15deg); }
-    .decor-paw-2 { top: 38px; left: 12px; font-size: 19px; transform: rotate(20deg); }
-    .decor-paw-3 { bottom: 36px; right: 14px; font-size: 19px; transform: rotate(-25deg); }
-    .decor-paw-4 { bottom: 14px; right: 28px; font-size: 28px; transform: rotate(15deg); }
+    .decor-paw-1 {
+      top: 14px;
+      left: 28px;
+      font-size: 28px;
+      transform: rotate(-15deg);
+    }
+
+    .decor-paw-2 {
+      top: 38px;
+      left: 12px;
+      font-size: 19px;
+      transform: rotate(20deg);
+    }
+
+    .decor-paw-3 {
+      bottom: 36px;
+      right: 14px;
+      font-size: 19px;
+      transform: rotate(-25deg);
+    }
+
+    .decor-paw-4 {
+      bottom: 14px;
+      right: 28px;
+      font-size: 28px;
+      transform: rotate(15deg);
+    }
 
     .quick-nav-header {
       position: relative;
@@ -498,8 +521,19 @@
       z-index: 0;
     }
 
-    .wave-tl { top: 0; left: 0; width: 220px; height: 130px; }
-    .wave-br { bottom: 0; right: 0; width: 220px; height: 130px; }
+    .wave-tl {
+      top: 0;
+      left: 0;
+      width: 220px;
+      height: 130px;
+    }
+
+    .wave-br {
+      bottom: 0;
+      right: 0;
+      width: 220px;
+      height: 130px;
+    }
 
     .heading-content {
       position: relative;
@@ -559,15 +593,55 @@
       border-radius: 9999px;
     }
 
-    .heading-burst.left span { right: 0; transform-origin: right center; }
-    .heading-burst.left span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
-    .heading-burst.left span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
-    .heading-burst.left span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+    .heading-burst.left span {
+      right: 0;
+      transform-origin: right center;
+    }
 
-    .heading-burst.right span { left: 0; transform-origin: left center; }
-    .heading-burst.right span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
-    .heading-burst.right span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
-    .heading-burst.right span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+    .heading-burst.left span:nth-child(1) {
+      top: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(35deg);
+    }
+
+    .heading-burst.left span:nth-child(2) {
+      top: 11px;
+      width: 18px;
+      height: 2.8px;
+    }
+
+    .heading-burst.left span:nth-child(3) {
+      bottom: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(-35deg);
+    }
+
+    .heading-burst.right span {
+      left: 0;
+      transform-origin: left center;
+    }
+
+    .heading-burst.right span:nth-child(1) {
+      top: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(-35deg);
+    }
+
+    .heading-burst.right span:nth-child(2) {
+      top: 11px;
+      width: 18px;
+      height: 2.8px;
+    }
+
+    .heading-burst.right span:nth-child(3) {
+      bottom: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(35deg);
+    }
 
     .dog-topics-heading p {
       max-width: 720px;
@@ -585,34 +659,37 @@
       line-height: 1;
     }
 
-    .paw-left-1 { top: 64px; left: 96px; font-size: 56px; transform: rotate(20deg); }
-    .paw-left-2 { bottom: 22px; left: 74px; font-size: 36px; transform: rotate(-15deg); }
-    .paw-right-1 { top: 58px; right: 74px; font-size: 54px; transform: rotate(18deg); }
-    .paw-right-2 { bottom: 30px; right: 132px; font-size: 36px; transform: rotate(-15deg); }
+    .paw-left-1 {
+      top: 64px;
+      left: 96px;
+      font-size: 56px;
+      transform: rotate(20deg);
+    }
+
+    .paw-left-2 {
+      bottom: 22px;
+      left: 74px;
+      font-size: 36px;
+      transform: rotate(-15deg);
+    }
+
+    .paw-right-1 {
+      top: 58px;
+      right: 74px;
+      font-size: 54px;
+      transform: rotate(18deg);
+    }
+
+    .paw-right-2 {
+      bottom: 30px;
+      right: 132px;
+      font-size: 36px;
+      transform: rotate(-15deg);
+    }
 
     /* ==========================================================================
-       SHARED INFO NOTICES & GRIDS
+       SHARED GRIDS
        ========================================================================== */
-    .demo-notice {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 20px;
-      margin: 0 0 28px;
-      border-radius: 16px;
-      background: #f5faf4;
-      border: 1px solid #d5e6d3;
-      color: var(--ink);
-      font-size: 0.92rem;
-      line-height: 1.55;
-    }
-
-    .demo-notice i {
-      color: var(--green);
-      font-size: 1.05rem;
-      flex-shrink: 0;
-    }
-
     .cards-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -625,11 +702,11 @@
        ========================================================================== */
     .booking-service-card {
       background: #ffffff;
-      padding: 28px 24px 24px;
+      padding: 30px 24px 26px;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
+      align-items: center;
+      text-align: center;
       position: relative;
     }
 
@@ -643,8 +720,7 @@
       width: 100%;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      justify-content: center;
       margin-bottom: 18px;
     }
 
@@ -667,22 +743,6 @@
       background: var(--green);
       color: #ffffff;
       border-color: var(--green);
-    }
-
-    .service-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 9999px;
-      background: #edf7f0;
-      border: 1px solid #cce4d2;
-      color: var(--green);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      white-space: nowrap;
     }
 
     .booking-service-card h3 {
@@ -710,6 +770,7 @@
       color: var(--ink);
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       margin-bottom: 18px;
     }
@@ -762,24 +823,6 @@
 
     .walker-profile-card:hover .walker-media img {
       transform: scale(1.04);
-    }
-
-    .walker-demo-tag {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.95);
-      border: 1px solid #d5e5d4;
-      color: var(--green);
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
     }
 
     .walker-body {
@@ -964,29 +1007,64 @@
     .form-field select,
     .form-field textarea {
       width: 100%;
-      padding: 12px 14px;
-      border: 1px solid #d5ded2;
-      border-radius: 12px;
-      background: #fcfdf9;
+      min-height: 48px;
+      padding: 11px 15px;
+      border: 1.5px solid #d5e5d4;
+      border-radius: 14px;
+      background-color: #fafcf7;
       color: var(--ink);
       font-size: 0.94rem;
+      font-weight: 500;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 2px 8px rgba(35, 75, 45, 0.03);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .form-field select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      padding-right: 44px;
+      cursor: pointer;
+      font-weight: 600;
+      background-color: #edf7f0;
+      border-color: #cce4d2;
+      color: var(--ink);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5.5 7.75L10 12.25L14.5 7.75' stroke='%23286849' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 18px 18px;
+    }
+
+    .form-field input:hover,
+    .form-field textarea:hover {
+      border-color: #a4c6ae;
+    }
+
+    .form-field select:hover {
+      background-color: #e4f4e8;
+      border-color: var(--green);
     }
 
     .form-field input:focus,
     .form-field select:focus,
     .form-field textarea:focus {
-      background: #ffffff;
+      background-color: #ffffff;
       border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(40, 104, 73, 0.12);
+      box-shadow: 0 0 0 3px rgba(40, 104, 73, 0.14);
+    }
+
+    .form-field select option {
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 500;
     }
 
     .form-field.has-error input,
     .form-field.has-error select,
     .form-field.has-error textarea {
       border-color: #c24035;
-      background: #fff9f8;
+      background-color: #fff9f8;
     }
 
     .field-error {
@@ -994,20 +1072,6 @@
       font-size: 0.8rem;
       color: #b43c32;
       font-weight: 600;
-    }
-
-    .pet-sync-note {
-      margin-top: 18px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: #f5faf4;
-      border: 1px solid #d5e5d4;
-      color: var(--green);
-      font-size: 0.88rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
 
     .booking-workspace {
@@ -1504,6 +1568,7 @@
     }
 
     @media (max-width: 1024px) {
+
       .cards-grid-3,
       .steps-grid-5,
       .safety-tips-grid {
@@ -1592,10 +1657,29 @@
         height: 105px;
       }
 
-      .paw-left-1 { left: 26px; top: 22px; font-size: 32px; }
-      .paw-left-2 { left: 14px; bottom: 14px; font-size: 22px; }
-      .paw-right-1 { right: 22px; top: 22px; font-size: 32px; }
-      .paw-right-2 { right: 26px; bottom: 14px; font-size: 22px; }
+      .paw-left-1 {
+        left: 26px;
+        top: 22px;
+        font-size: 32px;
+      }
+
+      .paw-left-2 {
+        left: 14px;
+        bottom: 14px;
+        font-size: 22px;
+      }
+
+      .paw-right-1 {
+        right: 22px;
+        top: 22px;
+        font-size: 32px;
+      }
+
+      .paw-right-2 {
+        right: 26px;
+        bottom: 14px;
+        font-size: 22px;
+      }
 
       .guides-nav-grid {
         flex-wrap: wrap;
@@ -1729,6 +1813,7 @@
     }
 
     @media (max-width: 560px) {
+
       .hero-actions,
       .form-submit-row,
       .profile-modal-actions {
@@ -1928,24 +2013,15 @@
           </div>
         </div>
 
-        <div class="demo-notice">
-          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-          <span>
-            <strong>Demonstration Service Options:</strong> The options below represent sample walking categories designed
-            to preview PetSathi's booking request flow. Live scheduling dispatch and payment processing are not
-            currently active.
-          </span>
-        </div>
-
         <div class="cards-grid-3">
           <article class="booking-service-card service-card" data-search-item data-service-name="Daily Dog Walking"
             data-duration="45 Minutes (Active Walk)">
             <div class="service-card-top">
               <div class="card-icon-badge" aria-hidden="true"><i class="fa-solid fa-calendar-day"></i></div>
-              <span class="service-pill">Sample Service</span>
             </div>
             <h3>Daily Dog Walking</h3>
-            <p>Reliable weekday or weekend strolls designed to keep active dogs healthy, stimulated, and comfortable on a
+            <p>Reliable weekday or weekend strolls designed to keep active dogs healthy, stimulated, and comfortable on
+              a
               predictable everyday schedule.</p>
             <div class="service-meta">
               <i class="fa-regular fa-clock" aria-hidden="true"></i>
@@ -1961,7 +2037,6 @@
             data-duration="30 Minutes (Standard Walk)">
             <div class="service-card-top">
               <div class="card-icon-badge" aria-hidden="true"><i class="fa-solid fa-sun"></i></div>
-              <span class="service-pill">Sample Service</span>
             </div>
             <h3>Morning Walks</h3>
             <p>Refreshing early outings during cooler morning hours to help your dog start the day calmly with outdoor
@@ -1979,7 +2054,6 @@
             data-duration="30 Minutes (Standard Walk)">
             <div class="service-card-top">
               <div class="card-icon-badge" aria-hidden="true"><i class="fa-solid fa-moon"></i></div>
-              <span class="service-pill">Sample Service</span>
             </div>
             <h3>Evening Walks</h3>
             <p>Relaxed late-afternoon or sunset walks that gently burn off leftover energy and encourage settled evening
@@ -1997,7 +2071,6 @@
             data-duration="20 Minutes (Gentle / Puppy / Senior)">
             <div class="service-card-top">
               <div class="card-icon-badge" aria-hidden="true"><i class="fa-solid fa-bone"></i></div>
-              <span class="service-pill">Sample Service</span>
             </div>
             <h3>Puppy Walking</h3>
             <p>Short, unhurried outings built around developing joints, gentle confidence building, and positive leash
@@ -2015,7 +2088,6 @@
             data-duration="20 Minutes (Gentle / Puppy / Senior)">
             <div class="service-card-top">
               <div class="card-icon-badge" aria-hidden="true"><i class="fa-solid fa-shield-dog"></i></div>
-              <span class="service-pill">Sample Service</span>
             </div>
             <h3>Senior Dog Walking</h3>
             <p>Low-impact, shaded walks tailored to older companions' joints, slower pacing preferences, and frequent
@@ -2034,7 +2106,6 @@
             data-service-name="Personalized Walking Sessions" data-duration="60 Minutes (Extended Session)">
             <div class="service-card-top">
               <div class="card-icon-badge" aria-hidden="true"><i class="fa-solid fa-sliders"></i></div>
-              <span class="service-pill">Sample Service</span>
             </div>
             <h3>Personalized Walking Sessions</h3>
             <p>Custom walking durations, quieter neighborhood paths, and attentive care notes shaped around individual
@@ -2090,23 +2161,12 @@
           </div>
         </div>
 
-        <div class="demo-notice">
-          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-          <span>
-            <strong>Demonstration Data Notice:</strong> All walker profiles, locations, and sample ratings displayed below
-            are sample placeholders matching our walker directory preview — they do not represent real-time live
-            provider availability.
-          </span>
-        </div>
-
         <div class="cards-grid-3">
-          <!-- Sample Walker 1 -->
+          <!-- Walker 1 -->
           <article class="walker-profile-card importance-card" data-search-item data-walker-name="Riya K. (Demo)">
             <div class="walker-media">
-              <img
-                src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=700&q=85"
-                alt="Portrait photo representing sample walker Riya K." loading="eager" />
-              <span class="walker-demo-tag"><i class="fa-solid fa-flask" aria-hidden="true"></i> Sample Profile</span>
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=700&q=85"
+                alt="Portrait photo representing walker Riya K." loading="eager" />
             </div>
             <div class="walker-body">
               <div class="walker-title-row">
@@ -2118,7 +2178,7 @@
               </div>
               <div class="walker-rating-row">
                 <i class="fa-solid fa-star" aria-hidden="true"></i>
-                <span>4.9 / 5.0 (Demo Data)</span>
+                <span>4.9 / 5.0</span>
               </div>
               <ul class="walker-details-list">
                 <li><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span><strong>Experience:</strong> 4+ years
@@ -2139,13 +2199,11 @@
             </div>
           </article>
 
-          <!-- Sample Walker 2 -->
+          <!-- Walker 2 -->
           <article class="walker-profile-card importance-card" data-search-item data-walker-name="Sahil P. (Demo)">
             <div class="walker-media">
-              <img
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=85"
-                alt="Portrait photo representing sample walker Sahil P." loading="eager" />
-              <span class="walker-demo-tag"><i class="fa-solid fa-flask" aria-hidden="true"></i> Sample Profile</span>
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=85"
+                alt="Portrait photo representing walker Sahil P." loading="eager" />
             </div>
             <div class="walker-body">
               <div class="walker-title-row">
@@ -2157,7 +2215,7 @@
               </div>
               <div class="walker-rating-row">
                 <i class="fa-solid fa-star" aria-hidden="true"></i>
-                <span>4.8 / 5.0 (Demo Data)</span>
+                <span>4.8 / 5.0</span>
               </div>
               <ul class="walker-details-list">
                 <li><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span><strong>Experience:</strong> 3+ years
@@ -2178,13 +2236,11 @@
             </div>
           </article>
 
-          <!-- Sample Walker 3 -->
+          <!-- Walker 3 -->
           <article class="walker-profile-card importance-card" data-search-item data-walker-name="Aditi M. (Demo)">
             <div class="walker-media">
-              <img
-                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85"
-                alt="Portrait photo representing sample walker Aditi M." loading="eager" />
-              <span class="walker-demo-tag"><i class="fa-solid fa-flask" aria-hidden="true"></i> Sample Profile</span>
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85"
+                alt="Portrait photo representing walker Aditi M." loading="eager" />
             </div>
             <div class="walker-body">
               <div class="walker-title-row">
@@ -2196,7 +2252,7 @@
               </div>
               <div class="walker-rating-row">
                 <i class="fa-solid fa-star" aria-hidden="true"></i>
-                <span>4.9 / 5.0 (Demo Data)</span>
+                <span>4.9 / 5.0</span>
               </div>
               <ul class="walker-details-list">
                 <li><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span><strong>Experience:</strong> 5+ years
@@ -2252,7 +2308,8 @@
               <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
             </h2>
             <p>
-              Share your companion's breed, age, size, and handling notes. Your pet's name and requirements sync directly
+              Share your companion's breed, age, size, and handling notes. Your pet's name and requirements sync
+              directly
               into the booking request and summary below.
             </p>
           </div>
@@ -2331,12 +2388,6 @@
               <textarea id="petBehaviour" name="petBehaviour" rows="3" maxlength="400"
                 placeholder="How your pet responds around other dogs, vehicles, strangers, or harness clips..."></textarea>
             </div>
-          </div>
-
-          <div class="pet-sync-note">
-            <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
-            <span>Pet Name and special handling notes automatically carry forward to the Booking Form and Live Booking
-              Summary.</span>
           </div>
         </div>
       </div>
@@ -2438,10 +2489,10 @@
                 <div class="form-field">
                   <label for="walkerSelect">Select Walker <span class="req-star">*</span></label>
                   <select id="walkerSelect" name="walkerSelect" required>
-                    <option value="">Choose a sample walker...</option>
-                    <option value="Riya K. (Demo)">Riya K. — Kothrud, Pune (Demo Profile)</option>
-                    <option value="Sahil P. (Demo)">Sahil P. — Baner, Pune (Demo Profile)</option>
-                    <option value="Aditi M. (Demo)">Aditi M. — Viman Nagar, Pune (Demo Profile)</option>
+                    <option value="">Choose a walker...</option>
+                    <option value="Riya K. (Demo)">Riya K. — Kothrud, Pune</option>
+                    <option value="Sahil P. (Demo)">Sahil P. — Baner, Pune</option>
+                    <option value="Aditi M. (Demo)">Aditi M. — Viman Nagar, Pune</option>
                   </select>
                   <small class="field-error" id="err-walkerSelect"></small>
                 </div>
@@ -2626,7 +2677,8 @@
             <span class="how-step-badge">Step 05</span>
             <div class="how-step-icon" aria-hidden="true"><i class="fa-solid fa-clipboard-check"></i></div>
             <h3>Submit Booking Request</h3>
-            <p>Review everything inside the live Booking Summary and submit your request preview with instant validation.</p>
+            <p>Review everything inside the live Booking Summary and submit your request preview with instant
+              validation.</p>
           </article>
         </div>
       </div>
@@ -2824,7 +2876,8 @@
               <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
             </button>
             <div class="faq-answer">
-              <p>No. Riya K., Sahil P., and Aditi M. are demonstration placeholder profiles used to showcase how PetSathi
+              <p>No. Riya K., Sahil P., and Aditi M. are demonstration placeholder profiles used to showcase how
+                PetSathi
                 displays walker specialties, locations, preferred dog sizes, and sample ratings.</p>
             </div>
           </div>
@@ -2864,9 +2917,8 @@
         <i class="fa-solid fa-xmark" aria-hidden="true"></i>
       </button>
       <div class="profile-modal-top">
-        <img id="modalWalkerImg" src="" alt="Walker demonstration photo" />
+        <img id="modalWalkerImg" src="" alt="Walker profile photo" />
         <div>
-          <span class="service-pill" style="margin-bottom: 8px;">Demonstration Profile</span>
           <h3 id="modalWalkerName" style="margin: 0 0 4px;"></h3>
           <div class="walker-location" id="modalWalkerLoc" style="margin: 0;"></div>
         </div>
@@ -2896,7 +2948,7 @@
           value: "Riya K. (Demo)",
           name: "Riya K.",
           location: "Kothrud, Pune",
-          rating: "4.9 / 5.0 (Demo Data)",
+          rating: "4.9 / 5.0",
           image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=700&q=85",
           bio: "Sample caregiver profile focused on calm morning and evening neighborhood strolls, gentle leash guidance, and hydration routines.",
           experience: "4+ years neighborhood pet care",
@@ -2907,7 +2959,7 @@
           value: "Sahil P. (Demo)",
           name: "Sahil P.",
           location: "Baner, Pune",
-          rating: "4.8 / 5.0 (Demo Data)",
+          rating: "4.8 / 5.0",
           image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=85",
           bio: "Sample caregiver profile suited for energetic medium and large breeds needing steady exercise pacing and structured daily activity.",
           experience: "3+ years active dog handling",
@@ -2918,7 +2970,7 @@
           value: "Aditi M. (Demo)",
           name: "Aditi M.",
           location: "Viman Nagar, Pune",
-          rating: "4.9 / 5.0 (Demo Data)",
+          rating: "4.9 / 5.0",
           image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85",
           bio: "Sample caregiver profile highlighting patient, low-impact routines for puppies learning leash confidence and senior dogs needing shaded rest.",
           experience: "5+ years puppy & senior care",
