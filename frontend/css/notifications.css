@@ -58,7 +58,7 @@ body {
 
 .hero h1 em {
   color: var(--green, #286849);
-  font-style: italic;
+  font-style: normal;
 }
 
 /* Hero Stats Pills */
@@ -249,6 +249,173 @@ main > .cta p {
 .quick-nav-title span {
   color: #1e6f43;
   font-weight: 700;
+}
+
+/* Search Bar & Reset Filters inside Quick Navigation */
+.notif-search-filter-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 780px;
+  margin: 0 auto 14px;
+}
+
+.notif-search-bar {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.notif-search-icon {
+  position: absolute;
+  left: 16px;
+  color: #4f6b5a;
+  font-size: 0.95rem;
+  pointer-events: none;
+}
+
+.notif-search-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 42px 0 44px;
+  border: 1.5px solid #cde4d3;
+  border-radius: 9999px;
+  background: #f8fcf9;
+  color: #1a251e;
+  font-family: "DM Sans", "Manrope", sans-serif;
+  font-size: 0.93rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.notif-search-input:focus {
+  outline: none;
+  border-color: #1e6f43;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(30, 111, 67, 0.1);
+}
+
+.notif-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.notif-search-clear {
+  position: absolute;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: #e3f1e7;
+  color: #1e6f43;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.notif-search-clear[hidden] {
+  display: none;
+}
+
+.notif-search-clear:hover {
+  background: #cde4d3;
+}
+
+.notif-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 20px;
+  border: 1.5px solid #b7deb8;
+  border-radius: 9999px;
+  background: #f4faf5;
+  color: #1e6f43;
+  font-family: "DM Sans", "Manrope", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.notif-reset-btn:hover {
+  background: #e4f3e8;
+  border-color: #1e6f43;
+  transform: translateY(-1px);
+}
+
+.notif-search-feedback {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #2f5c43;
+  min-height: 20px;
+  margin-bottom: 14px;
+}
+
+/* Relevant Quick Navigation Links Row */
+.notif-quick-links {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed #d6ead9;
+}
+
+.notif-quick-links-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #4f6b5a;
+  margin-right: 4px;
+}
+
+.notif-quick-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 9999px;
+  background: #f6fbf7;
+  border: 1px solid #d5e8d8;
+  color: #1e6f43;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.notif-quick-link:hover {
+  background: #e4f3e8;
+  border-color: #1e6f43;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+  .notif-search-filter-wrap {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .notif-reset-btn {
+    justify-content: center;
+  }
 }
 
 .guides-nav-grid {

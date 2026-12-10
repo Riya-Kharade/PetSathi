@@ -126,6 +126,7 @@
   // Application State
   let notifications = [];
   let currentFilter = "all";
+  let currentSearch = "";
   let pendingConfirmAction = null;
 
   // DOM Elements
@@ -135,6 +136,10 @@
   let clearAllBtn;
   let resetDemoBtn;
   let filterTabs;
+  let searchInputEl;
+  let searchClearBtn;
+  let resetFiltersBtn;
+  let searchFeedbackEl;
   let statUnreadCountEl;
   let statTotalCountEl;
   let navUnreadDot;
@@ -302,26 +307,51 @@
   }
 
   /**
-   * Filter notifications based on active selection
+   * Filter notifications based on active category/status and search query
    */
   function getFilteredNotifications() {
+    let list;
     switch (currentFilter) {
       case "unread":
-        return notifications.filter(n => !n.read);
+        list = notifications.filter(n => !n.read);
+        break;
       case "read":
-        return notifications.filter(n => n.read);
+        list = notifications.filter(n => n.read);
+        break;
       case "care":
-        return notifications.filter(n => n.category === "care");
+        list = notifications.filter(n => n.category === "care");
+        break;
       case "walking":
-        return notifications.filter(n => n.category === "walking");
+        list = notifications.filter(n => n.category === "walking");
+        break;
       case "booking":
-        return notifications.filter(n => n.category === "booking");
+        list = notifications.filter(n => n.category === "booking");
+        break;
       case "announcement":
-        return notifications.filter(n => n.category === "announcement");
+        list = notifications.filter(n => n.category === "announcement");
+        break;
       case "all":
       default:
-        return notifications;
+        list = notifications;
+        break;
     }
+
+    const query = currentSearch.trim().toLowerCase();
+    if (!query) return list;
+
+    return list.filter(n => {
+      const haystack = [
+        n.title,
+        n.description,
+        n.categoryLabel,
+        n.timestamp,
+        n.actionLabel
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(query);
+    });
   }
 
   /**
@@ -343,7 +373,23 @@
         announcement: "Announcements"
       };
       const label = filterLabels[currentFilter] || "Notifications";
-      statusSummaryEl.innerHTML = `Showing <span class="active-filter-label">${filtered.length} ${escapeHtml(label)}</span>`;
+      const queryPart = currentSearch.trim()
+        ? ` matching "${escapeHtml(currentSearch.trim())}"`
+        : "";
+      statusSummaryEl.innerHTML = `Showing <span class="active-filter-label">${filtered.length} ${escapeHtml(label)}${queryPart}</span>`;
+    }
+
+    if (searchFeedbackEl) {
+      const trimmed = currentSearch.trim();
+      if (trimmed || currentFilter !== "all") {
+        searchFeedbackEl.textContent = `Showing ${filtered.length} of ${notifications.length} notification${notifications.length === 1 ? "" : "s"}${trimmed ? ` for "${trimmed}"` : ""}`;
+      } else {
+        searchFeedbackEl.textContent = "";
+      }
+    }
+
+    if (searchClearBtn) {
+      searchClearBtn.hidden = currentSearch.length === 0;
     }
 
     if (filtered.length === 0) {
@@ -360,6 +406,13 @@
         if (emptyActionBtn) {
           emptyActionBtn.innerHTML = `<i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span>Restore Sample Notifications</span>`;
           emptyActionBtn.onclick = resetSampleNotifications;
+        }
+      } else if (currentSearch.trim()) {
+        if (emptyTitle) emptyTitle.textContent = "No Matching Notifications Found";
+        if (emptyDesc) emptyDesc.textContent = `No notifications matched "${currentSearch.trim()}". Try a different keyword or reset search and filters.`;
+        if (emptyActionBtn) {
+          emptyActionBtn.innerHTML = `<i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span>Reset Search &amp; Filters</span>`;
+          emptyActionBtn.onclick = resetSearchAndFilters;
         }
       } else if (currentFilter === "unread") {
         if (emptyTitle) emptyTitle.textContent = "You're All Caught Up!";
@@ -538,10 +591,27 @@
   function resetSampleNotifications() {
     notifications = JSON.parse(JSON.stringify(SAMPLE_NOTIFICATIONS));
     currentFilter = "all";
+    currentSearch = "";
+    if (searchInputEl) searchInputEl.value = "";
     updateActiveFilterTab("all");
     saveNotifications();
     render();
     showToast("Restored sample notifications", "fa-solid fa-rotate-left");
+  }
+
+  /**
+   * Clear search query and reset category filter back to All
+   */
+  function resetSearchAndFilters() {
+    const hadChanges = currentFilter !== "all" || currentSearch.trim() !== "";
+    currentFilter = "all";
+    currentSearch = "";
+    if (searchInputEl) searchInputEl.value = "";
+    updateActiveFilterTab("all");
+    render();
+    if (hadChanges) {
+      showToast("Search and filters reset", "fa-solid fa-rotate-left");
+    }
   }
 
   /**
@@ -576,6 +646,35 @@
           setFilter(tab.dataset.filter);
         });
       });
+    }
+
+    if (searchInputEl) {
+      searchInputEl.addEventListener("input", () => {
+        currentSearch = searchInputEl.value;
+        render();
+      });
+      searchInputEl.addEventListener("keydown", e => {
+        if (e.key === "Escape" && searchInputEl.value) {
+          currentSearch = "";
+          searchInputEl.value = "";
+          render();
+        }
+      });
+    }
+
+    if (searchClearBtn) {
+      searchClearBtn.addEventListener("click", () => {
+        currentSearch = "";
+        if (searchInputEl) {
+          searchInputEl.value = "";
+          searchInputEl.focus();
+        }
+        render();
+      });
+    }
+
+    if (resetFiltersBtn) {
+      resetFiltersBtn.addEventListener("click", resetSearchAndFilters);
     }
 
     if (markAllReadBtn) {
@@ -643,6 +742,10 @@
     clearAllBtn = document.getElementById("clearAllBtn");
     resetDemoBtn = document.getElementById("resetDemoBtn");
     filterTabs = document.querySelectorAll(".filter-tab");
+    searchInputEl = document.getElementById("notifSearchInput");
+    searchClearBtn = document.getElementById("notifSearchClear");
+    resetFiltersBtn = document.getElementById("notifResetBtn");
+    searchFeedbackEl = document.getElementById("notifSearchFeedback");
     statUnreadCountEl = document.getElementById("statUnreadCount");
     statTotalCountEl = document.getElementById("statTotalCount");
     navUnreadDot = document.getElementById("navUnreadDot");

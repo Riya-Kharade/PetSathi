@@ -95,15 +95,43 @@
         <div class="quick-nav-eyebrow-wrap">
           <span class="quick-nav-line"></span>
           <div class="quick-nav-badge">
-            <i class="fa-solid fa-compass" aria-hidden="true"></i>
-            <span>QUICK NAVIGATION</span>
+            <i class="fa-regular fa-compass quick-nav-badge-icon" aria-hidden="true"></i>
+            <span>QUICK NAVIGATION &amp; FILTER</span>
           </div>
           <span class="quick-nav-line"></span>
         </div>
         <h3 class="quick-nav-title">
-          Filter Your <span>Notifications &amp; Updates</span>
+          Search &amp; Filter Your <span>Notifications &amp; Updates</span>
         </h3>
       </div>
+
+      <!-- Search Bar & Reset Filters (Matches Reference Design) -->
+      <div class="notif-search-filter-wrap">
+        <div class="notif-search-bar">
+          <i class="fa-solid fa-magnifying-glass notif-search-icon" aria-hidden="true"></i>
+          <input
+            type="search"
+            id="notifSearchInput"
+            class="notif-search-input"
+            placeholder="Search notifications (e.g., Bruno, walk, booking, webinar)..."
+            aria-label="Search notifications"
+          />
+          <button
+            type="button"
+            id="notifSearchClear"
+            class="notif-search-clear"
+            aria-label="Clear search input"
+            hidden
+          >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+        <button type="button" class="notif-reset-btn" id="notifResetBtn">
+          <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+          <span>Reset Filters</span>
+        </button>
+      </div>
+      <div id="notifSearchFeedback" class="notif-search-feedback" role="status" aria-live="polite"></div>
 
       <div class="guides-nav-grid notif-filters" role="tablist" aria-label="Filter notifications">
         <button type="button" class="guide-nav-item filter-tab active" data-filter="all" role="tab" aria-selected="true">
@@ -163,6 +191,38 @@
           </button>
         </div>
       </div>
+
+      <!-- Relevant Quick Navigation Links -->
+      <nav class="notif-quick-links" aria-label="Related PetSathi Quick Links">
+        <span class="notif-quick-links-label">
+          <i class="fa-solid fa-compass" aria-hidden="true"></i>
+          Quick Links:
+        </span>
+        <a href="#notificationsList" class="notif-quick-link">
+          <i class="fa-solid fa-bell" aria-hidden="true"></i>
+          <span>Notifications Feed</span>
+        </a>
+        <a href="services/pet-care.html" class="notif-quick-link">
+          <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
+          <span>Pet Care Guides</span>
+        </a>
+        <a href="walker/index.html" class="notif-quick-link">
+          <i class="fa-solid fa-person-walking" aria-hidden="true"></i>
+          <span>Find a Walker</span>
+        </a>
+        <a href="services/booking.html" class="notif-quick-link">
+          <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+          <span>My Bookings</span>
+        </a>
+        <a href="pets/index.html" class="notif-quick-link">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+          <span>Explore Pets</span>
+        </a>
+        <a href="faq.html" class="notif-quick-link">
+          <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
+          <span>FAQ &amp; Help</span>
+        </a>
+      </nav>
     </section>
 
     <!-- Notifications Section -->
