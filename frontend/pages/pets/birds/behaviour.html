@@ -581,28 +581,25 @@
     .guides-nav-grid {
       position: relative;
       z-index: 1;
-      display: flex;
-      flex-wrap: nowrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
       margin: 0;
       width: 100%;
     }
 
     .guide-nav-item {
-      flex: 1 0 auto;
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      justify-content: flex-start;
-      gap: 7px;
-      height: 48px;
-      padding: 5px 11px 5px 5px;
+      gap: 9px;
+      height: 52px;
+      padding: 6px 14px 6px 6px;
       background: #edf7f0;
       border: 1.5px solid #cce4d2;
       border-radius: 9999px;
       text-decoration: none;
       font-family: inherit;
+      width: 100%;
       text-align: left;
       cursor: pointer;
       box-sizing: border-box;
@@ -623,15 +620,15 @@
     }
 
     .guide-nav-icon {
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: #d1ecda;
       color: #1e6f43;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      font-size: 0.9rem;
+      font-size: 1rem;
       line-height: 1;
       transition: background 0.2s ease, color 0.2s ease;
     }
@@ -648,7 +645,7 @@
 
     .guide-nav-label {
       font-family: 'DM Sans', 'Manrope', sans-serif !important;
-      font-size: 0.8rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: #1c2b20;
       white-space: nowrap;
@@ -1058,19 +1055,6 @@
     /* =============================================
        RESPONSIVE BREAKPOINTS
        ============================================= */
-    @media (max-width: 1140px) {
-      .guides-nav-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      .guide-nav-item {
-        width: 100%;
-        flex: none;
-      }
-    }
-
     @media (max-width: 960px) {
 
       .behaviour-cards-grid,
@@ -1079,7 +1063,6 @@
       }
 
       .guides-nav-grid {
-        display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
