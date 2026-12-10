@@ -42,6 +42,7 @@
             --bird-pink-text: #9d2b45;
         }
 
+        html,
         body {
             background: #ffffff;
             overflow-x: hidden;
@@ -435,6 +436,353 @@
         .species-filter-btn.active .filter-count {
             background: rgba(255, 255, 255, 0.25);
             color: #ffffff;
+        }
+
+        /* Quick Navigation & Filter Strip matching dogs/food.html */
+        .guides-nav-strip {
+            position: relative;
+            background: #ffffff;
+            margin: 40px auto;
+            max-width: 1200px;
+            width: calc(100% - 40px);
+            border: 1px solid #dceade;
+            border-radius: 32px;
+            padding: 42px 36px 38px;
+            box-shadow: 0 4px 24px rgba(35, 80, 50, 0.04);
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .quick-nav-decor {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+            color: #cde4d3;
+            opacity: 0.55;
+        }
+
+        .decor-top-left {
+            top: -8px;
+            left: -8px;
+            width: 130px;
+            height: 130px;
+            background: radial-gradient(circle at 10% 10%, #eaf5ed 0%, rgba(234, 245, 237, 0) 70%);
+            border-radius: 0 0 100% 0;
+        }
+
+        .decor-bottom-right {
+            bottom: -8px;
+            right: -8px;
+            width: 130px;
+            height: 130px;
+            background: radial-gradient(circle at 90% 90%, #eaf5ed 0%, rgba(234, 245, 237, 0) 70%);
+            border-radius: 100% 0 0 0;
+        }
+
+        .decor-paw {
+            position: absolute;
+            display: inline-block;
+            line-height: 1;
+        }
+
+        .decor-paw-1 { top: 14px; left: 28px; font-size: 28px; transform: rotate(-15deg); }
+        .decor-paw-2 { top: 38px; left: 12px; font-size: 19px; transform: rotate(20deg); }
+        .decor-paw-3 { bottom: 36px; right: 14px; font-size: 19px; transform: rotate(-25deg); }
+        .decor-paw-4 { bottom: 14px; right: 28px; font-size: 28px; transform: rotate(15deg); }
+
+        .quick-nav-header {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .quick-nav-eyebrow-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+
+        .quick-nav-line {
+            height: 1px;
+            flex: 1 1 0;
+            max-width: 110px;
+            min-width: 14px;
+            background: #d6ead9;
+        }
+
+        .quick-nav-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            background: #f4faf5;
+            border: 1px solid #b7deb8;
+            border-radius: 9999px;
+            color: #1e6f43;
+            font-family: "DM Sans", "Manrope", sans-serif !important;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            box-shadow: 0 1px 4px rgba(35, 100, 55, 0.04);
+        }
+
+        .quick-nav-badge i {
+            font-size: 0.95rem;
+            line-height: 1;
+            color: #1e6f43;
+            flex-shrink: 0;
+        }
+
+        .quick-nav-title {
+            font-family: "Manrope", sans-serif !important;
+            font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+            font-weight: 800;
+            color: #1a251e;
+            margin: 0;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            text-align: center;
+        }
+
+        .quick-nav-title span {
+            color: #1e6f43;
+            font-weight: 800;
+        }
+
+        .guides-nav-search-wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
+            margin: 0 auto 28px;
+        }
+
+        .guides-nav-search-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .guides-nav-search-bar {
+            flex: 1;
+            min-width: 0;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            background: #fafcf7;
+            border: 1.5px solid #cce4d2;
+            border-radius: 9999px;
+            padding: 6px 18px;
+            box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
+            transition: all 0.25s ease;
+        }
+
+        .guides-nav-search-bar:focus-within {
+            background: #ffffff;
+            border-color: #237847;
+            box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
+        }
+
+        .guides-nav-search-icon {
+            color: #237847;
+            font-size: 1rem;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .guides-nav-search-input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-family: "DM Sans", "Manrope", sans-serif !important;
+            font-size: 0.95rem;
+            color: #1a251e;
+            padding: 8px 0;
+        }
+
+        .guides-nav-search-input::placeholder {
+            color: #7a8c80;
+        }
+
+        .guides-nav-clear-btn {
+            background: none;
+            border: none;
+            color: #8fa094;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            margin-left: 6px;
+            border-radius: 50%;
+            display: none;
+            transition: color 0.2s ease;
+        }
+
+        .guides-nav-clear-btn:hover {
+            color: #237847;
+        }
+
+        .guides-nav-reset-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 50px;
+            padding: 0 20px;
+            background: #edf7f0;
+            border: 1.5px solid #cce4d2;
+            border-radius: 9999px;
+            color: #1e6f43;
+            font-family: "DM Sans", "Manrope", sans-serif !important;
+            font-size: 0.9rem;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: none;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+        }
+
+        .guides-nav-reset-btn:hover {
+            background: #237847;
+            border-color: #237847;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .guides-nav-reset-btn.has-filters {
+            background: #237847;
+            border-color: #237847;
+            color: #ffffff;
+        }
+
+        .guides-nav-reset-btn.has-filters:hover {
+            background: #1a5b35;
+            border-color: #1a5b35;
+        }
+
+        .guides-nav-reset-btn:focus-visible,
+        .guides-nav-clear-btn:focus-visible {
+            outline: 3px solid #b7deb8;
+            outline-offset: 2px;
+        }
+
+        .search-feedback-text {
+            text-align: center;
+            font-size: 0.88rem;
+            color: #246b43;
+            font-weight: 600;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .guides-nav-grid {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+            width: 100%;
+        }
+
+        .guide-nav-item {
+            flex: 1 0 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 9px;
+            padding: 6px 14px 6px 6px;
+            height: 52px;
+            background: #edf7f0;
+            border: 1.5px solid #cce4d2;
+            border-radius: 9999px;
+            text-decoration: none;
+            cursor: pointer;
+            font-family: inherit;
+            text-align: left;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        .guide-nav-item:hover {
+            background: #e4f4e8;
+            border-color: #237847;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
+        }
+
+        .guide-nav-item.active {
+            background: #237847;
+            border-color: #237847;
+            box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
+        }
+
+        .guide-nav-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #d1ecda;
+            color: #1e6f43;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            font-size: 1rem;
+            line-height: 1;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .guide-nav-item:hover:not(.active) .guide-nav-icon {
+            background: #1e6f43;
+            color: #ffffff;
+        }
+
+        .guide-nav-item.active .guide-nav-icon {
+            background: #ffffff;
+            color: #237847;
+        }
+
+        .guide-nav-label {
+            font-family: "DM Sans", "Manrope", sans-serif !important;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #1c2b20;
+            white-space: nowrap;
+        }
+
+        .guide-nav-item.active .guide-nav-label {
+            color: #ffffff;
+        }
+
+        .species-no-results {
+            padding: 35px 20px;
+            margin: 0 0 24px;
+            border: 1px dashed #cbd9ce;
+            border-radius: 16px;
+            background: #fafcf7;
+            color: var(--muted);
+            text-align: center;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .species-no-results i {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--green);
+            font-size: 1.4rem;
+        }
+
+        .species-no-results[hidden] {
+            display: none;
         }
 
         /* =========================================
@@ -1025,10 +1373,57 @@
         /* =========================================
            RESPONSIVE DESIGN BREAKPOINTS
         ========================================= */
+        @media (max-width: 1120px) {
+            .guides-nav-grid {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .guide-nav-item {
+                width: 100%;
+                flex: none;
+            }
+        }
+
         @media (max-width: 1100px) {
             .bird-grid {
                 grid-template-columns: repeat(3, 1fr);
                 gap: 18px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .guides-nav-strip {
+                padding: 30px 18px 24px;
+                border-radius: 24px;
+            }
+
+            .quick-nav-line {
+                width: 34px;
+            }
+
+            .quick-nav-badge {
+                padding: 5px 12px;
+                font-size: 0.68rem;
+                letter-spacing: 0.9px;
+            }
+
+            .guides-nav-search-row {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+
+            .guides-nav-reset-btn {
+                width: 100%;
+                min-height: 46px;
+            }
+
+            .guides-nav-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
             }
         }
 
@@ -1077,6 +1472,17 @@
         }
 
         @media (max-width: 640px) {
+            .guides-nav-strip {
+                width: calc(100% - 34px);
+                padding: 24px 16px;
+                border-radius: 20px;
+            }
+
+            .guides-nav-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
             .bird-grid {
                 grid-template-columns: 1fr;
                 gap: 20px;
@@ -1093,6 +1499,12 @@
             .hero-photo {
                 width: 90%;
                 height: 300px;
+            }
+
+            .hero-blob {
+                width: 96%;
+                height: 96%;
+                transform: none;
             }
 
             .card-top {
@@ -1184,6 +1596,93 @@
                 </div>
             </div>
         </section>
+
+        <!-- =========================================
+             QUICK NAVIGATION & FILTER HUB (Matches dogs/food.html)
+        ========================================= -->
+        <div class="guides-nav-strip" id="filter-controls-area">
+            <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+                <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+                <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+            </div>
+
+            <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+                <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+                <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+            </div>
+
+            <div class="quick-nav-header">
+                <div class="quick-nav-eyebrow-wrap">
+                    <span class="quick-nav-line"></span>
+                    <div class="quick-nav-badge">
+                        <i class="fa-regular fa-compass quick-nav-badge-icon" aria-hidden="true"></i>
+                        <span>QUICK NAVIGATION &amp; FILTER</span>
+                    </div>
+                    <span class="quick-nav-line"></span>
+                </div>
+                <h3 class="quick-nav-title">Explore Companion <span>Bird Species &amp; Filters</span></h3>
+            </div>
+
+            <div class="guides-nav-search-wrap">
+                <div class="guides-nav-search-row">
+                    <div class="guides-nav-search-bar">
+                        <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+                        <input
+                            type="text"
+                            id="species-search-box"
+                            class="guides-nav-search-input"
+                            placeholder="Search bird species, temperament, size, lifespan, care..."
+                            aria-label="Search Bird Species Directory"
+                        />
+                        <button
+                            id="clear-search-btn"
+                            class="guides-nav-clear-btn"
+                            aria-label="Clear search input"
+                            type="button"
+                        >
+                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <button
+                        id="reset-filters-btn"
+                        class="guides-nav-reset-btn"
+                        type="button"
+                        aria-label="Reset search and filters"
+                    >
+                        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                        <span>Reset Filters</span>
+                    </button>
+                </div>
+                <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="guides-nav-grid" role="group" aria-label="Bird species quick navigation and filters">
+                <button class="guide-nav-item quick-filter-pill active" data-filter="all" type="button" aria-pressed="true">
+                    <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+                    <span class="guide-nav-label">All Birds</span>
+                </button>
+                <button class="guide-nav-item quick-filter-pill" data-filter="parakeet" type="button" aria-pressed="false">
+                    <span class="guide-nav-icon"><i class="fa-solid fa-feather" aria-hidden="true"></i></span>
+                    <span class="guide-nav-label">Parakeets</span>
+                </button>
+                <button class="guide-nav-item quick-filter-pill" data-filter="parrot" type="button" aria-pressed="false">
+                    <span class="guide-nav-icon"><i class="fa-solid fa-dove" aria-hidden="true"></i></span>
+                    <span class="guide-nav-label">Parrots</span>
+                </button>
+                <button class="guide-nav-item quick-filter-pill" data-filter="songbird" type="button" aria-pressed="false">
+                    <span class="guide-nav-icon"><i class="fa-solid fa-music" aria-hidden="true"></i></span>
+                    <span class="guide-nav-label">Songbirds</span>
+                </button>
+                <a class="guide-nav-item" href="#comparison">
+                    <span class="guide-nav-icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span>
+                    <span class="guide-nav-label">Compare Table</span>
+                </a>
+                <a class="guide-nav-item" href="#bird-care-pillars">
+                    <span class="guide-nav-icon"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
+                    <span class="guide-nav-label">Care Pillars</span>
+                </a>
+            </div>
+        </div>
 
         <!-- =========================================
              2. SECTION TITLE: BIRD SPECIES CARDS
@@ -1280,6 +1779,10 @@
              3. BIRD SPECIES CARDS (Consistent Dog & Cat Card Structure)
         ========================================= -->
         <section class="section-wrap species-section">
+            <p class="species-no-results" id="species-no-results" hidden>
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                No bird species matched your search or filter. Click Reset Filters to view all species.
+            </p>
             <div class="bird-grid">
 
                 <!-- 01 BUDGERIGAR -->
@@ -2089,34 +2592,145 @@
 
     <script src="../../../js/main.js"></script>
     <script>
-        // Category Filter for Bird Cards
+        // Category Filter, Search & Reset for Bird Species Page (matching dogs/food.html)
+        const quickFilterPills = document.querySelectorAll('.quick-filter-pill');
         const filterBtns = document.querySelectorAll('.species-filter-btn');
         const birdCards = document.querySelectorAll('.bird-card');
+        const speciesSearchBox = document.getElementById('species-search-box');
+        const clearSearchBtn = document.getElementById('clear-search-btn');
+        const resetFiltersBtn = document.getElementById('reset-filters-btn');
+        const searchFeedback = document.getElementById('search-feedback');
+        const speciesNoResults = document.getElementById('species-no-results');
 
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-
-                const filter = btn.getAttribute('data-filter');
-                birdCards.forEach(card => {
-                    const category = card.getAttribute('data-category');
-                    if (filter === 'all' || category === filter) {
-                        card.style.display = 'flex';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            });
-        });
-
-        // Filter for Comparison Table
-        const searchInput = document.getElementById('tableSearchInput');
+        const tableSearchInput = document.getElementById('tableSearchInput');
         const tableRows = document.querySelectorAll('#speciesComparisonTable tbody tr');
         const countSpan = document.getElementById('table-row-count');
 
-        if (searchInput) {
-            searchInput.addEventListener('input', (e) => {
+        let currentFilter = 'all';
+        let currentQuery = '';
+
+        function updateActiveButtons() {
+            quickFilterPills.forEach(pill => {
+                const isMatch = (pill.getAttribute('data-filter') || 'all') === currentFilter;
+                pill.classList.toggle('active', isMatch);
+                pill.setAttribute('aria-pressed', String(isMatch));
+            });
+            filterBtns.forEach(btn => {
+                const isMatch = (btn.getAttribute('data-filter') || 'all') === currentFilter;
+                btn.classList.toggle('active', isMatch);
+            });
+        }
+
+        function applySpeciesFilters() {
+            const q = currentQuery.trim().toLowerCase();
+            let visibleCount = 0;
+
+            birdCards.forEach(card => {
+                const category = card.getAttribute('data-category') || '';
+                const text = card.textContent.toLowerCase();
+                const matchesCat = currentFilter === 'all' || category === currentFilter;
+                const matchesQuery = !q || text.includes(q);
+
+                if (matchesCat && matchesQuery) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (speciesNoResults) {
+                speciesNoResults.hidden = visibleCount !== 0;
+            }
+
+            if (searchFeedback) {
+                if (q || currentFilter !== 'all') {
+                    searchFeedback.style.display = 'block';
+                    searchFeedback.textContent =
+                        visibleCount === 0
+                            ? `No species found matching "${q || currentFilter}". Click Reset Filters to restore all 10 species.`
+                            : `Showing ${visibleCount} matching bird species.`;
+                } else {
+                    searchFeedback.style.display = 'none';
+                    searchFeedback.textContent = '';
+                }
+            }
+
+            if (clearSearchBtn) {
+                clearSearchBtn.style.display = q ? 'block' : 'none';
+            }
+
+            if (resetFiltersBtn) {
+                resetFiltersBtn.classList.toggle('has-filters', Boolean(q) || currentFilter !== 'all' || Boolean(tableSearchInput && tableSearchInput.value.trim()));
+            }
+        }
+
+        function resetAllSpeciesFilters() {
+            currentFilter = 'all';
+            currentQuery = '';
+            if (speciesSearchBox) speciesSearchBox.value = '';
+            if (tableSearchInput) {
+                tableSearchInput.value = '';
+                tableRows.forEach(row => { row.style.display = ''; });
+                if (countSpan) countSpan.textContent = String(tableRows.length);
+            }
+            updateActiveButtons();
+            applySpeciesFilters();
+        }
+
+        quickFilterPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                currentFilter = pill.getAttribute('data-filter') || 'all';
+                updateActiveButtons();
+                applySpeciesFilters();
+                if (currentFilter !== 'all') {
+                    const targetEl = document.getElementById('bird-species');
+                    if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentFilter = btn.getAttribute('data-filter') || 'all';
+                updateActiveButtons();
+                applySpeciesFilters();
+            });
+        });
+
+        if (speciesSearchBox) {
+            speciesSearchBox.addEventListener('input', (e) => {
+                currentQuery = e.target.value;
+                applySpeciesFilters();
+            });
+        }
+
+        if (clearSearchBtn && speciesSearchBox) {
+            clearSearchBtn.addEventListener('click', () => {
+                speciesSearchBox.value = '';
+                currentQuery = '';
+                applySpeciesFilters();
+                speciesSearchBox.focus();
+            });
+        }
+
+        if (resetFiltersBtn) {
+            resetFiltersBtn.addEventListener('click', resetAllSpeciesFilters);
+        }
+
+        // Smooth scroll for anchor Quick Nav items
+        document.querySelectorAll('.guides-nav-grid a[href^="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const targetEl = document.querySelector(link.getAttribute('href'));
+                if (targetEl) {
+                    e.preventDefault();
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        if (tableSearchInput) {
+            tableSearchInput.addEventListener('input', (e) => {
                 const query = e.target.value.toLowerCase().trim();
                 let visibleCount = 0;
 
@@ -2132,6 +2746,9 @@
 
                 if (countSpan) {
                     countSpan.textContent = visibleCount;
+                }
+                if (resetFiltersBtn) {
+                    resetFiltersBtn.classList.toggle('has-filters', Boolean(currentQuery.trim()) || currentFilter !== 'all' || Boolean(query));
                 }
             });
         }
