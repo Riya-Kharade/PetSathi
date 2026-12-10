@@ -601,6 +601,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const visual = document.createElement("div");
     visual.className = "result-image";
+    visual.dataset.resultHref = result.href;
     visual.setAttribute("aria-hidden", "true");
 
     const image = document.createElement("img");
