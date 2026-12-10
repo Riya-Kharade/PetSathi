@@ -13,12 +13,15 @@
     .not-found {
       --err: #b3261e;
       --err-dark: #8f1d17;
-      --err-soft: #fde4e4;
+      --err-line: #efbdb8;
+      --header-h: 84px;
       position: relative;
-      min-height: calc(100vh - 84px);
+      /* header + this section fill exactly one screen, so the footer starts below the fold */
+      min-height: calc(100vh - var(--header-h));
+      min-height: calc(100svh - var(--header-h));
       display: grid;
       place-items: center;
-      padding: 48px 20px;
+      padding: clamp(12px, 2.4vh, 32px) 20px;
       overflow: hidden;
       text-align: center;
     }
@@ -48,49 +51,83 @@
 
     .not-found-content {
       position: relative;
-      width: min(100%, 640px);
+      width: min(100%, 720px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(12px, 2.2vh, 22px);
+    }
+
+    .illustration-frame {
+      width: clamp(104px, min(17vh, 34vw), 168px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--err-line);
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 42%, #fff 0%, #fff6f5 68%, #fdeceb 100%);
+      box-shadow: 0 10px 26px rgba(179, 38, 30, .1);
     }
 
     .pet-illustration {
-      width: 190px;
+      width: 84%;
       height: auto;
-      margin: 0 auto 8px;
       display: block;
     }
 
+    .not-found-card {
+      width: 100%;
+      padding: clamp(18px, 3.4vh, 34px) clamp(18px, 4vw, 44px);
+      border: 1.5px solid var(--err-line);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, .62);
+      box-shadow: 0 16px 40px rgba(179, 38, 30, .08);
+    }
+
     .not-found .eyebrow {
+      margin: 0 0 clamp(4px, 1vh, 10px);
       color: var(--err-dark);
-    }
-
-    .error-code {
-      margin: 0;
-      color: var(--err);
-      font-size: clamp(6rem, 22vw, 10rem);
-      font-weight: 800;
-      line-height: .95;
-      letter-spacing: -.08em;
-      text-shadow: 0 8px 24px rgba(179, 38, 30, .18);
-    }
-
-    .not-found h1 {
-      margin: 16px 0 12px;
-      color: #4a1512;
-      font-size: clamp(1.9rem, 5.5vw, 3rem);
-      letter-spacing: -1.5px;
-    }
-
-    .not-found p {
-      max-width: 470px;
-      margin: 0 auto 28px;
-      color: #5a2b28;
-      font-size: 1.05rem;
+      font-size: .78rem;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: .22em;
     }
 
     .not-found .error-code {
       max-width: none;
       margin: 0;
+      /* balances the trailing letter-spacing so the number stays centred */
+      padding-left: .06em;
       color: var(--err);
-      font-size: clamp(6rem, 22vw, 10rem);
+      font-size: clamp(4rem, min(13vh, 24vw), 7.5rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: .06em;
+      text-shadow: 0 6px 18px rgba(179, 38, 30, .16);
+    }
+
+    .not-found h1 {
+      margin: clamp(6px, 1.4vh, 14px) 0 clamp(6px, 1.2vh, 12px);
+      color: #4a1512;
+      font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: .02em;
+      text-wrap: balance;
+    }
+
+    .not-found .no-break {
+      white-space: nowrap;
+    }
+
+    .not-found .not-found-text {
+      max-width: 60ch;
+      margin: 0 auto clamp(14px, 2.6vh, 26px);
+      color: #5a2b28;
+      font-size: 1.05rem;
+      font-weight: 400;
+      line-height: 1.7;
+      letter-spacing: .02em;
     }
 
     .not-found-actions {
@@ -101,12 +138,19 @@
     }
 
     .not-found .button {
-      border-color: var(--err);
+      min-height: 46px;
+      padding: 0 24px;
+      border: 1.5px solid var(--err-dark);
+      border-radius: 999px;
       background: var(--err);
-      box-shadow: 0 8px 20px rgba(179, 38, 30, .22);
+      box-shadow: 0 8px 18px rgba(179, 38, 30, .2);
+      color: #fff;
       cursor: pointer;
       font: inherit;
+      font-size: 1rem;
       font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: .04em;
     }
 
     .not-found .button:hover {
@@ -115,8 +159,8 @@
     }
 
     .not-found .button-outline {
-      border-color: #d98c88;
-      background: rgba(255, 255, 255, .7);
+      border-color: #e3a29d;
+      background: #fff;
       box-shadow: none;
       color: var(--err-dark);
     }
@@ -149,25 +193,36 @@
       .not-found .button:hover { transform: none; }
     }
 
+    /* global.css drops the header to 74px at this width */
+    @media (max-width: 850px) {
+      .not-found {
+        --header-h: 74px;
+      }
+    }
+
     @media (max-width: 600px) {
       .not-found {
-        min-height: calc(100vh - 74px);
-        padding-inline: 24px;
+        padding: 24px 16px 32px;
       }
 
-      .pet-illustration {
-        width: 150px;
+      .not-found-card {
+        padding: 22px 18px;
+        border-radius: 20px;
       }
 
-      .not-found p {
-        font-size: .98rem;
+      .not-found .eyebrow {
+        letter-spacing: .18em;
+      }
+
+      .not-found .not-found-text {
+        font-size: 1rem;
       }
 
       .not-found-actions {
         flex-direction: column;
         align-items: stretch;
-        width: min(100%, 280px);
-        margin: auto;
+        width: min(100%, 300px);
+        margin: 0 auto;
       }
     }
   </style>
@@ -178,34 +233,38 @@
   <main class="not-found">
     <svg class="bg-paws" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g transform="translate(70 90) rotate(-20)"><ellipse cx="0" cy="8" rx="13" ry="11"/><ellipse cx="-14" cy="-8" rx="5" ry="7"/><ellipse cx="-5" cy="-17" rx="5" ry="7"/><ellipse cx="6" cy="-17" rx="5" ry="7"/><ellipse cx="15" cy="-8" rx="5" ry="7"/></g><g transform="translate(150 200) rotate(15)"><ellipse cx="0" cy="8" rx="13" ry="11"/><ellipse cx="-14" cy="-8" rx="5" ry="7"/><ellipse cx="-5" cy="-17" rx="5" ry="7"/><ellipse cx="6" cy="-17" rx="5" ry="7"/><ellipse cx="15" cy="-8" rx="5" ry="7"/></g><g transform="translate(40 320) rotate(-10)"><ellipse cx="0" cy="8" rx="13" ry="11"/><ellipse cx="-14" cy="-8" rx="5" ry="7"/><ellipse cx="-5" cy="-17" rx="5" ry="7"/><ellipse cx="6" cy="-17" rx="5" ry="7"/><ellipse cx="15" cy="-8" rx="5" ry="7"/></g><g transform="translate(1130 70) rotate(20)"><ellipse cx="0" cy="8" rx="13" ry="11"/><ellipse cx="-14" cy="-8" rx="5" ry="7"/><ellipse cx="-5" cy="-17" rx="5" ry="7"/><ellipse cx="6" cy="-17" rx="5" ry="7"/><ellipse cx="15" cy="-8" rx="5" ry="7"/></g><g transform="translate(1050 230) rotate(-15)"><ellipse cx="0" cy="8" rx="13" ry="11"/><ellipse cx="-14" cy="-8" rx="5" ry="7"/><ellipse cx="-5" cy="-17" rx="5" ry="7"/><ellipse cx="6" cy="-17" rx="5" ry="7"/><ellipse cx="15" cy="-8" rx="5" ry="7"/></g><g transform="translate(1150 360) rotate(10)"><ellipse cx="0" cy="8" rx="13" ry="11"/><ellipse cx="-14" cy="-8" rx="5" ry="7"/><ellipse cx="-5" cy="-17" rx="5" ry="7"/><ellipse cx="6" cy="-17" rx="5" ry="7"/><ellipse cx="15" cy="-8" rx="5" ry="7"/></g><g transform="translate(220 480) rotate(25)"><ellipse cx="0" cy="8" rx="13" ry="11"/><ellipse cx="-14" cy="-8" rx="5" ry="7"/><ellipse cx="-5" cy="-17" rx="5" ry="7"/><ellipse cx="6" cy="-17" rx="5" ry="7"/><ellipse cx="15" cy="-8" rx="5" ry="7"/></g><g transform="translate(960 500) rotate(-25)"><ellipse cx="0" cy="8" rx="13" ry="11"/><ellipse cx="-14" cy="-8" rx="5" ry="7"/><ellipse cx="-5" cy="-17" rx="5" ry="7"/><ellipse cx="6" cy="-17" rx="5" ry="7"/><ellipse cx="15" cy="-8" rx="5" ry="7"/></g><g transform="translate(600 40) rotate(5)"><ellipse cx="0" cy="8" rx="13" ry="11"/><ellipse cx="-14" cy="-8" rx="5" ry="7"/><ellipse cx="-5" cy="-17" rx="5" ry="7"/><ellipse cx="6" cy="-17" rx="5" ry="7"/><ellipse cx="15" cy="-8" rx="5" ry="7"/></g><g transform="translate(620 560) rotate(-5)"><ellipse cx="0" cy="8" rx="13" ry="11"/><ellipse cx="-14" cy="-8" rx="5" ry="7"/><ellipse cx="-5" cy="-17" rx="5" ry="7"/><ellipse cx="6" cy="-17" rx="5" ry="7"/><ellipse cx="15" cy="-8" rx="5" ry="7"/></g></svg>
     <div class="not-found-content">
-      <svg class="pet-illustration" viewBox="0 0 200 190" role="img" aria-label="Illustration of a confused puppy with a question mark">
-        <ellipse cx="100" cy="176" rx="62" ry="9" fill="#e8b4b4" opacity=".55"/>
-        <path class="tail" d="M146 140 C168 128 176 108 168 94" fill="none" stroke="#c98a5b" stroke-width="12" stroke-linecap="round"/>
-        <ellipse cx="100" cy="138" rx="46" ry="38" fill="#e0a673"/>
-        <ellipse cx="100" cy="150" rx="24" ry="24" fill="#f6dcc0"/>
-        <ellipse cx="72" cy="170" rx="13" ry="7" fill="#f6dcc0"/>
-        <ellipse cx="128" cy="170" rx="13" ry="7" fill="#f6dcc0"/>
-        <path d="M54 62 C36 60 28 92 40 108 C50 114 60 100 62 84 Z" fill="#a8683a"/>
-        <path d="M146 62 C164 60 172 92 160 108 C150 114 140 100 138 84 Z" fill="#a8683a"/>
-        <circle cx="100" cy="82" r="48" fill="#e0a673"/>
-        <ellipse cx="100" cy="102" rx="26" ry="20" fill="#f6dcc0"/>
-        <circle cx="82" cy="78" r="8" fill="#fff"/><circle cx="118" cy="78" r="8" fill="#fff"/>
-        <circle cx="84" cy="80" r="4" fill="#26372e"/><circle cx="120" cy="80" r="4" fill="#26372e"/>
-        <path d="M72 70 L92 62" stroke="#6b3d1f" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M128 70 L108 62" stroke="#6b3d1f" stroke-width="3.5" stroke-linecap="round"/>
-        <ellipse cx="100" cy="94" rx="9" ry="6.5" fill="#26372e"/>
-        <path d="M92 108 Q100 103 108 108" fill="none" stroke="#26372e" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="160" cy="34" r="20" fill="#fff" stroke="#b3261e" stroke-width="3"/>
-        <text x="160" y="43" text-anchor="middle" font-size="26" font-weight="800" fill="#b3261e" font-family="Manrope, Arial, sans-serif">?</text>
-      </svg>
-      <div class="eyebrow">Looks like a little detour</div>
-      <p class="error-code" aria-label="Error 404">404</p>
-      <h1>Oops! This Paw-some Page Is Missing!</h1>
-      <p>Our curious pup sniffed around, but the page you asked for could not be found. It may have moved or never existed. Let's get you back to somewhere familiar.</p>
-      <div class="not-found-actions">
-        <a class="button" href="../../index.html">Go to Homepage <span aria-hidden="true">↗</span></a>
-        <button class="button button-outline back-button" type="button" onclick="if (history.length > 1) history.back(); else location.href='../../index.html'">Go Back</button>
-        <a class="button button-outline" href="pets/index.html">Explore Pets</a>
+      <div class="illustration-frame">
+        <svg class="pet-illustration" viewBox="0 0 200 190" role="img" aria-label="Illustration of a confused puppy with a question mark">
+          <ellipse cx="100" cy="176" rx="62" ry="9" fill="#e8b4b4" opacity=".55"/>
+          <path class="tail" d="M146 140 C168 128 176 108 168 94" fill="none" stroke="#c98a5b" stroke-width="12" stroke-linecap="round"/>
+          <ellipse cx="100" cy="138" rx="46" ry="38" fill="#e0a673"/>
+          <ellipse cx="100" cy="150" rx="24" ry="24" fill="#f6dcc0"/>
+          <ellipse cx="72" cy="170" rx="13" ry="7" fill="#f6dcc0"/>
+          <ellipse cx="128" cy="170" rx="13" ry="7" fill="#f6dcc0"/>
+          <path d="M54 62 C36 60 28 92 40 108 C50 114 60 100 62 84 Z" fill="#a8683a"/>
+          <path d="M146 62 C164 60 172 92 160 108 C150 114 140 100 138 84 Z" fill="#a8683a"/>
+          <circle cx="100" cy="82" r="48" fill="#e0a673"/>
+          <ellipse cx="100" cy="102" rx="26" ry="20" fill="#f6dcc0"/>
+          <circle cx="82" cy="78" r="8" fill="#fff"/><circle cx="118" cy="78" r="8" fill="#fff"/>
+          <circle cx="84" cy="80" r="4" fill="#26372e"/><circle cx="120" cy="80" r="4" fill="#26372e"/>
+          <path d="M72 70 L92 62" stroke="#6b3d1f" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M128 70 L108 62" stroke="#6b3d1f" stroke-width="3.5" stroke-linecap="round"/>
+          <ellipse cx="100" cy="94" rx="9" ry="6.5" fill="#26372e"/>
+          <path d="M92 108 Q100 103 108 108" fill="none" stroke="#26372e" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="160" cy="34" r="20" fill="#fff" stroke="#b3261e" stroke-width="3"/>
+          <text x="160" y="43" text-anchor="middle" font-size="26" font-weight="800" fill="#b3261e" font-family="Manrope, Arial, sans-serif">?</text>
+        </svg>
+      </div>
+      <div class="not-found-card">
+        <div class="eyebrow">Looks like a little detour</div>
+        <p class="error-code" aria-label="Error 404">404</p>
+        <h1>Oops! This <span class="no-break">Paw-some</span> Page Is Missing!</h1>
+        <p class="not-found-text">Our curious pup sniffed around, but the page you asked for could not be found. It may have moved or never existed. Let's get you back to somewhere familiar.</p>
+        <div class="not-found-actions">
+          <a class="button" href="../../index.html">Go to Homepage <span aria-hidden="true">↗</span></a>
+          <button class="button button-outline back-button" type="button" onclick="if (history.length > 1) history.back(); else location.href='../../index.html'">Go Back</button>
+          <a class="button button-outline" href="pets/index.html">Explore Pets</a>
+        </div>
       </div>
     </div>
   </main>
