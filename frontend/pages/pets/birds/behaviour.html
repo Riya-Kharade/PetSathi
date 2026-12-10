@@ -196,7 +196,6 @@
       background: #eaf2e9;
       color: var(--green);
       border-radius: 999px;
-      font-family: "DM Sans", "Manrope", sans-serif !important;
       font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 1px;
@@ -204,19 +203,9 @@
       margin-bottom: 16px;
     }
 
-    #bird-training-hero {
-      padding-block: 52px 64px;
-    }
-
     #bird-training-hero h1 em {
       color: var(--green);
       font-style: normal;
-    }
-
-    #bird-training-hero .hero-copy > p {
-      color: var(--dog-muted);
-      font-size: 1.02rem;
-      line-height: 1.8;
     }
 
     #bird-training-hero .hero-note {
@@ -241,11 +230,11 @@
       position: relative;
       background: #ffffff;
       margin: 40px auto;
-      max-width: 1200px;
+      max-width: 1280px;
       width: calc(100% - 40px);
       border: 1px solid #dceade;
       border-radius: 32px;
-      padding: 42px 36px 38px;
+      padding: 42px 32px 38px;
       box-shadow: 0 4px 24px rgba(35, 80, 50, 0.04);
       overflow: hidden;
     }
@@ -453,8 +442,8 @@
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
     margin: 0;
     width: 100%;
 }
@@ -462,8 +451,9 @@
     .guide-nav-item {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 8px 16px 8px 8px;
+      gap: 9px;
+      height: 50px;
+      padding: 5px 12px 5px 5px;
       background: #edf7f0;
       border: 1.5px solid #cce4d2;
       border-radius: 9999px;
@@ -490,14 +480,14 @@
     }
 
     .guide-nav-icon {
-      width: 40px; height: 40px;
+      width: 36px; height: 36px;
       border-radius: 50%;
       background: #d1ecda;
       color: #1e6f43;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      font-size: 1.05rem;
+      font-size: 0.95rem;
       line-height: 1;
       transition: background 0.2s ease, color 0.2s ease;
     }
@@ -508,7 +498,7 @@
 
     .guide-nav-label {
       font-family: 'DM Sans', 'Manrope', sans-serif !important;
-      font-size: 0.9rem;
+      font-size: 0.83rem;
       font-weight: 700;
       color: #1c2b20;
       white-space: nowrap;
@@ -535,8 +525,6 @@
     .beh-section-alt {
       background: #f7faf5;
       padding: 60px 0;
-      border-top: 1px solid #e7efe9;
-      border-bottom: 1px solid #e7efe9;
     }
     
     /* =============================================
@@ -1009,17 +997,20 @@
     <!-- HERO -->
     <section class="hero section-wrap" id="bird-training-hero">
         <div class="hero-copy">
-          <div class="bird-badge-strip"><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> PETSATHI &bull; BIRD BEHAVIOUR GUIDE</div>
+          <div class="bird-badge-strip"><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> PetSathi &bull; Bird Behaviour Guide</div>
           <h1>Every Chirp Has a <em>Meaning!</em></h1>
           <p>
-            Discover how birds communicate, learn, play and bond.
-            Get to know your feathered companion beyond the cage.
+            Welcome to PetSathi's dedicated bird behaviour and enrichment guide.
+            Discover how companion birds communicate through chirps, posture,
+            and feather signals, understand natural instincts like preening and
+            foraging, ease everyday stress, and build lasting trust beyond the
+            cage.
           </p>
           <div class="hero-actions">
             <a class="button" href="#understanding-section">Explore Behaviour <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
             <a class="button button-outline" href="../birds/index.html">Birds Home <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </div>
-          <div class="hero-note"><i class="fa-solid fa-heart" aria-hidden="true"></i> &nbsp; Dedicated to happy wings, healthy habits, and lifelong feathered friendships.</div>
+          <div class="hero-note"><i class="fa-solid fa-heart" aria-hidden="true"></i> Dedicated to happy wings, healthy habits, and lifelong feathered friendships.</div>
         </div>
 
         <div class="hero-visual">
@@ -1466,36 +1457,6 @@
     </div>
   </div>
 
-  <!-- Search & Filter Controls -->
-  <div class="search-filter-container" role="search" aria-label="Filter bird behaviours">
-    <div class="search-input-wrap">
-      <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
-      <input
-        type="search"
-        id="behaviour-search"
-        placeholder="Search a habit (e.g. preening, bathing, foraging)..."
-        aria-label="Search bird behaviours">
-    </div>
-
-    <div class="filter-pills-row" role="group" aria-label="Filter by category">
-      <button class="filter-btn active" data-filter="all" aria-pressed="true">
-        <i class="fa-solid fa-border-all" aria-hidden="true"></i> All Habits
-      </button>
-      <button class="filter-btn" data-filter="emotion" aria-pressed="false">
-        <i class="fa-solid fa-heart" aria-hidden="true"></i> Comfort &amp; Care
-      </button>
-      <button class="filter-btn" data-filter="communication" aria-pressed="false">
-        <i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Communication
-      </button>
-      <button class="filter-btn" data-filter="instinct" aria-pressed="false">
-        <i class="fa-solid fa-leaf" aria-hidden="true"></i> Natural Instinct
-      </button>
-      <button type="button" class="filter-btn" id="reset-filter-btn" aria-label="Reset habit filters">
-        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset
-      </button>
-    </div>
-  </div>
-
   <!-- Bird Behaviour Cards Grid (7 Items) -->
   <div class="behaviour-cards-grid" id="behaviour-cards-grid">
 
@@ -1582,14 +1543,6 @@
         <p>Birds often tilt their heads to view objects from different angles. This movement helps them use their vision to inspect food, surroundings, and unfamiliar objects.</p>
       </div>
     </article>
-
-    <!-- No Results Fallback -->
-    <div id="no-results-msg" class="no-results-card" style="display: none;">
-      <div class="no-results-icon"><i class="fa-solid fa-dove" aria-hidden="true"></i></div>
-      <h3>No matching bird habits found</h3>
-      <p>Try searching for another keyword like "preening", "bathing", or "foraging", or reset the category filter.</p>
-      <button class="button button-small" id="reset-filter-btn" type="button">Reset Filters</button>
-    </div>
 
   </div>
 </section>
@@ -1843,16 +1796,8 @@
     const quickSearchFeedback = document.getElementById('quick-search-feedback');
     const behaviourSections = Array.from(document.querySelectorAll('main > section[id]'));
 
-    // ── Habits Section Search & Filter Logic ──────────────────────────────────────
-    const searchInput = document.getElementById('behaviour-search');
-    const filterBtns = Array.from(document.querySelectorAll('.filter-pills-row .filter-btn[data-filter]'));
-    const cards = document.querySelectorAll('#behaviour-cards-grid .beh-card');
-    const noResultsMsg = document.getElementById('no-results-msg');
-    const resetFilterBtn = document.getElementById('reset-filter-btn');
-
     let activeQuickSection = 'all';
     let quickQuery = '';
-    let activeFilter = 'all';
 
     function applyQuickNavFilters() {
       const q = quickQuery.trim().toLowerCase();
@@ -1871,9 +1816,7 @@
 
         if (!q) {
           sec.style.display = '';
-          if (secId !== 'habits-section') {
-            items.forEach(el => { el.style.display = ''; });
-          }
+          items.forEach(el => { el.style.display = ''; });
           matchedItems += items.length || 1;
           return;
         }
@@ -1914,35 +1857,7 @@
       }
 
       if (resetQuickFiltersBtn) {
-        resetQuickFiltersBtn.classList.toggle('has-filters', Boolean(q) || activeQuickSection !== 'all' || Boolean(searchInput && searchInput.value.trim()) || activeFilter !== 'all');
-      }
-    }
-
-    function applyFilters() {
-      const query = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
-      let visibleCount = 0;
-
-      cards.forEach(card => {
-        const category = card.dataset.category || '';
-        const text = card.textContent.toLowerCase();
-
-        const matchesFilter = activeFilter === 'all' || category === activeFilter;
-        const matchesQuery = !query || text.includes(query);
-
-        if (matchesFilter && matchesQuery) {
-          card.style.display = '';
-          visibleCount++;
-        } else {
-          card.style.display = 'none';
-        }
-      });
-
-      if (noResultsMsg) {
-        noResultsMsg.style.display = visibleCount === 0 ? 'block' : 'none';
-      }
-
-      if (resetQuickFiltersBtn) {
-        resetQuickFiltersBtn.classList.toggle('has-filters', Boolean(quickQuery.trim()) || activeQuickSection !== 'all' || Boolean(query) || activeFilter !== 'all');
+        resetQuickFiltersBtn.classList.toggle('has-filters', Boolean(q) || activeQuickSection !== 'all');
       }
     }
 
@@ -1956,14 +1871,6 @@
         btn.setAttribute('aria-pressed', String(isAll));
       });
 
-      if (searchInput) searchInput.value = '';
-      activeFilter = 'all';
-      filterBtns.forEach(b => {
-        const isAll = b.dataset.filter === 'all';
-        b.classList.toggle('active', isAll);
-        b.setAttribute('aria-pressed', String(isAll));
-      });
-
       behaviourSections.forEach(sec => {
         sec.style.display = '';
         sec.querySelectorAll('.info-card, .beh-card').forEach(el => {
@@ -1971,7 +1878,6 @@
         });
       });
 
-      applyFilters();
       applyQuickNavFilters();
     }
 
@@ -2011,35 +1917,6 @@
 
     if (resetQuickFiltersBtn) {
       resetQuickFiltersBtn.addEventListener('click', resetAllBehaviourFilters);
-    }
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeFilter = btn.dataset.filter;
-        filterBtns.forEach(b => {
-          const isActive = b === btn;
-          b.classList.toggle('active', isActive);
-          b.setAttribute('aria-pressed', String(isActive));
-        });
-        applyFilters();
-      });
-    });
-
-    if (searchInput) {
-      searchInput.addEventListener('input', applyFilters);
-    }
-
-    if (resetFilterBtn) {
-      resetFilterBtn.addEventListener('click', () => {
-        if (searchInput) searchInput.value = '';
-        activeFilter = 'all';
-        filterBtns.forEach(b => {
-          const isAll = b.dataset.filter === 'all';
-          b.classList.toggle('active', isAll);
-          b.setAttribute('aria-pressed', String(isAll));
-        });
-        applyFilters();
-      });
     }
 
       /* BACK TO TOP */
