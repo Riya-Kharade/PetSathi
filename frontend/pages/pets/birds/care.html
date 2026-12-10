@@ -1058,58 +1058,6 @@
     }
 
     /* =========================================
-       HAPPY HABITAT BANNER
-    ========================================= */
-
-    .habitat-banner {
-      display: grid;
-      grid-template-columns: 110px minmax(0, 1fr);
-      align-items: center;
-      gap: 24px;
-      margin-top: 28px;
-      padding: 28px 32px;
-      border: 1px solid #dcebc9;
-      border-radius: 22px;
-      background: #edf6df !important;
-    }
-
-    .habitat-icon {
-      display: grid;
-      place-items: center;
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      background: #ffffff;
-      color: var(--green);
-      font-size: 2.1rem;
-      box-shadow: 0 6px 18px rgba(35, 57, 43, 0.06);
-    }
-
-    .habitat-label {
-      display: block;
-      margin-bottom: 6px;
-      color: var(--green);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-    }
-
-    .habitat-banner h3 {
-      margin: 0 0 7px;
-      color: var(--dark);
-      font-size: 1.4rem;
-      font-weight: 700;
-    }
-
-    .habitat-banner p {
-      margin: 0;
-      color: #53675a;
-      font-size: 0.92rem;
-      line-height: 1.75;
-    }
-
-    /* =========================================
        HEALTH & SAFETY PANELS
     ========================================= */
 
@@ -1514,7 +1462,7 @@
       border: 1px solid #ecd9d2;
     }
 
-    main > .cta {
+    main>.cta {
       background: #f9eae6 !important;
     }
 
@@ -1542,50 +1490,14 @@
       border-color: #edf3ec !important;
     }
 
-    .cta > div:first-child {
+    .cta>div:first-child {
       text-align: left;
     }
 
-    .cta > div:first-child .eyebrow,
-    .cta > div:first-child h2,
-    .cta > div:first-child p {
+    .cta>div:first-child .eyebrow,
+    .cta>div:first-child h2,
+    .cta>div:first-child p {
       text-align: left;
-    }
-
-    /* =========================================
-       BACK TO TOP
-    ========================================= */
-
-    .back-to-top {
-      position: fixed;
-      right: 24px;
-      bottom: 24px;
-      z-index: 30;
-      display: grid;
-      place-items: center;
-      width: 46px;
-      height: 46px;
-      border: none;
-      border-radius: 50%;
-      background: var(--green);
-      color: #ffffff;
-      font-size: 1rem;
-      cursor: pointer;
-      box-shadow: 0 5px 18px rgba(35, 57, 43, 0.2);
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(10px);
-      transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, background 0.25s ease;
-    }
-
-    .back-to-top.visible {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-
-    .back-to-top:hover {
-      background: var(--dark);
     }
 
     /* =========================================
@@ -1712,20 +1624,6 @@
         grid-template-columns: 1fr;
       }
 
-      .habitat-banner {
-        grid-template-columns: 1fr;
-        gap: 16px;
-        padding: 24px;
-        text-align: center;
-      }
-
-      .habitat-icon {
-        width: 72px;
-        height: 72px;
-        margin: 0 auto;
-        font-size: 1.7rem;
-      }
-
       .care-topics-heading {
         padding: 34px 18px 30px;
         border-radius: 24px;
@@ -1760,10 +1658,29 @@
         width: 13px;
       }
 
-      .decor-left-1 { left: 35px; top: 25px; font-size: 34px; }
-      .decor-left-2 { left: 18px; bottom: 14px; font-size: 24px; }
-      .decor-right-1 { right: 25px; top: 25px; font-size: 34px; }
-      .decor-right-2 { right: 35px; bottom: 14px; font-size: 24px; }
+      .decor-left-1 {
+        left: 35px;
+        top: 25px;
+        font-size: 34px;
+      }
+
+      .decor-left-2 {
+        left: 18px;
+        bottom: 14px;
+        font-size: 24px;
+      }
+
+      .decor-right-1 {
+        right: 25px;
+        top: 25px;
+        font-size: 34px;
+      }
+
+      .decor-right-2 {
+        right: 35px;
+        bottom: 14px;
+        font-size: 24px;
+      }
 
       .birdcare-section {
         padding: 48px 0 56px;
@@ -1867,16 +1784,11 @@
         padding: 0 16px 18px;
       }
 
-      main > .cta {
+      main>.cta {
         width: calc(100% - 34px);
         max-width: none;
         margin-bottom: 65px;
         padding: 30px 22px;
-      }
-
-      .back-to-top {
-        right: 17px;
-        bottom: 17px;
       }
     }
 
@@ -1943,10 +1855,10 @@
 
         <div class="hero-actions">
           <a class="button" href="#daily-care" id="hero-cta-guide">
-            Explore the Care Guide <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+            Explore the Care Guide <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </a>
           <a class="button button-outline" href="index.html" id="hero-cta-home">
-            Birds Home <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            Birds Home
           </a>
         </div>
 
@@ -1958,12 +1870,9 @@
       <div class="hero-visual">
         <div class="hero-blob" aria-hidden="true"></div>
 
-        <img
-          class="hero-photo"
-          id="hero-bird-image"
-          src="../../../assets/images/birds/bird-perching.png"
-          alt="Robin perched comfortably on a mossy branch, showing its complete body"
-          width="2048" height="1362" fetchpriority="high">
+        <img class="hero-photo" id="hero-bird-image" src="../../../assets/images/birds/bird-perching.png"
+          alt="Robin perched comfortably on a mossy branch, showing its complete body" width="2048" height="1362"
+          fetchpriority="high">
 
         <div class="floating-card card-top">
           <i class="fa-solid fa-feather-pointed" aria-hidden="true"></i>
@@ -2016,28 +1925,15 @@
         <div class="guides-nav-search-row">
           <div class="guides-nav-search-bar">
             <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
-            <input
-              type="text"
-              id="care-search-box"
-              class="guides-nav-search-input"
+            <input type="text" id="care-search-box" class="guides-nav-search-input"
               placeholder="Search daily care, housing, health signs, safety, vet visits..."
-              aria-label="Search Bird Care Guide"
-            />
-            <button
-              id="clear-search-btn"
-              class="guides-nav-clear-btn"
-              aria-label="Clear search input"
-              type="button"
-            >
+              aria-label="Search Bird Care Guide" />
+            <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
               <i class="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>
           </div>
-          <button
-            id="reset-filters-btn"
-            class="guides-nav-reset-btn"
-            type="button"
-            aria-label="Reset search and filters"
-          >
+          <button id="reset-filters-btn" class="guides-nav-reset-btn" type="button"
+            aria-label="Reset search and filters">
             <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
             <span>Reset Filters</span>
           </button>
@@ -2091,10 +1987,14 @@
             <use href="#bird-wave-br"></use>
           </svg>
 
-          <div class="heading-decor decor-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
-          <div class="heading-decor decor-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
-          <div class="heading-decor decor-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
-          <div class="heading-decor decor-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="heading-decor decor-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -2265,10 +2165,14 @@
             <use href="#bird-wave-br"></use>
           </svg>
 
-          <div class="heading-decor decor-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
-          <div class="heading-decor decor-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
-          <div class="heading-decor decor-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
-          <div class="heading-decor decor-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="heading-decor decor-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -2350,22 +2254,6 @@
             </p>
           </article>
         </div>
-
-        <div class="habitat-banner">
-          <div class="habitat-icon" aria-hidden="true">
-            <i class="fa-solid fa-seedling"></i>
-          </div>
-          <div>
-            <span class="habitat-label">A Happy Habitat</span>
-            <h3>More than just a cage.</h3>
-            <p>
-              Birds are active and intelligent animals. A thoughtful
-              environment should include room to move, suitable perches,
-              enrichment, social interaction, and a predictable routine.
-              Adapt the setup to your bird's individual species and needs.
-            </p>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -2383,10 +2271,14 @@
             <use href="#bird-wave-br"></use>
           </svg>
 
-          <div class="heading-decor decor-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
-          <div class="heading-decor decor-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
-          <div class="heading-decor decor-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
-          <div class="heading-decor decor-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="heading-decor decor-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -2486,10 +2378,14 @@
             <use href="#bird-wave-br"></use>
           </svg>
 
-          <div class="heading-decor decor-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
-          <div class="heading-decor decor-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
-          <div class="heading-decor decor-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
-          <div class="heading-decor decor-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="heading-decor decor-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -2580,10 +2476,14 @@
             <use href="#bird-wave-br"></use>
           </svg>
 
-          <div class="heading-decor decor-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
-          <div class="heading-decor decor-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
-          <div class="heading-decor decor-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
-          <div class="heading-decor decor-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="heading-decor decor-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -2673,10 +2573,14 @@
             <use href="#bird-wave-br"></use>
           </svg>
 
-          <div class="heading-decor decor-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
-          <div class="heading-decor decor-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
-          <div class="heading-decor decor-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
-          <div class="heading-decor decor-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="heading-decor decor-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -2773,10 +2677,14 @@
             <use href="#bird-wave-br"></use>
           </svg>
 
-          <div class="heading-decor decor-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
-          <div class="heading-decor decor-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
-          <div class="heading-decor decor-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
-          <div class="heading-decor decor-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="heading-decor decor-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -2796,8 +2704,7 @@
         </div>
 
         <div class="resource-grid">
-          <a class="resource-card"
-            href="https://www.rspca.org.uk/adviceandwelfare/pets/birds/environment"
+          <a class="resource-card" href="https://www.rspca.org.uk/adviceandwelfare/pets/birds/environment"
             target="_blank" rel="noopener noreferrer">
             <div class="resource-icon">
               <i class="fa-solid fa-shield-heart" aria-hidden="true"></i>
@@ -2849,7 +2756,8 @@
           </a>
         </div>
 
-        <p class="resources-note">External resources open in a new tab. PetSathi is not responsible for the content of third-party websites.</p>
+        <p class="resources-note">External resources open in a new tab. PetSathi is not responsible for the content of
+          third-party websites.</p>
       </div>
     </section>
 
@@ -2879,14 +2787,6 @@
     </section>
 
   </main>
-
-  <!-- =========================================
-       BACK TO TOP (unchanged behavior)
-  ========================================= -->
-
-  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
-    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
-  </button>
 
   <!-- =========================================
        FOOTER (unchanged)
@@ -3135,31 +3035,6 @@
         });
       });
 
-      /* =====================================
-         4. BACK TO TOP BUTTON
-      ===================================== */
-      const backToTop = document.getElementById("backToTop");
-
-      if (backToTop) {
-        window.addEventListener(
-          "scroll",
-          () => {
-            backToTop.classList.toggle("visible", window.scrollY > 450);
-          },
-          { passive: true }
-        );
-
-        backToTop.addEventListener("click", () => {
-          const reducedMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-          ).matches;
-
-          window.scrollTo({
-            top: 0,
-            behavior: reducedMotion ? "auto" : "smooth",
-          });
-        });
-      }
     });
   </script>
 

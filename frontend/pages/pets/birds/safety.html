@@ -918,41 +918,6 @@
     }
 
     /* =========================================
-       BACK TO TOP
-    ========================================= */
-    .back-to-top {
-      position: fixed;
-      right: 24px;
-      bottom: 24px;
-      z-index: 30;
-      display: grid;
-      place-items: center;
-      width: 46px;
-      height: 46px;
-      border: none;
-      border-radius: 50%;
-      background: var(--green);
-      color: #ffffff;
-      font-size: 1rem;
-      cursor: pointer;
-      box-shadow: 0 5px 18px rgba(35, 57, 43, 0.2);
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(10px);
-      transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, background 0.25s ease;
-    }
-
-    .back-to-top.visible {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-
-    .back-to-top:hover {
-      background: var(--dark);
-    }
-
-    /* =========================================
        RESPONSIVE
     ========================================= */
     @media (max-width: 1100px) {
@@ -1022,7 +987,6 @@
       }
       .cta .cta-actions { flex-direction: column; align-items: stretch; }
       .cta .cta-actions .button { width: 100%; }
-      .back-to-top { right: 17px; bottom: 17px; }
     }
 
     @media (prefers-reduced-motion: reduce) { .safety-page *, .safety-page *::before, .safety-page *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
@@ -1798,32 +1762,10 @@
     </section>
   </main>
 
-  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
-    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
-  </button>
-
   <div id="footer"></div>
   <script src="../../../js/main.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const backToTop = document.getElementById("backToTop");
-      if (backToTop) {
-        window.addEventListener(
-          "scroll",
-          () => {
-            backToTop.classList.toggle("visible", window.scrollY > 450);
-          },
-          { passive: true }
-        );
-        backToTop.addEventListener("click", () => {
-          const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          window.scrollTo({
-            top: 0,
-            behavior: reducedMotion ? "auto" : "smooth",
-          });
-        });
-      }
-
       /* Quick Navigation Search, Filter & Reset (matching dogs/food.html) */
       const searchInput = document.getElementById("safety-search-input");
       const clearBtn = document.getElementById("safety-search-clear");
