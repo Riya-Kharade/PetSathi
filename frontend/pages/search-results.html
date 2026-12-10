@@ -29,113 +29,149 @@
       <div class="search-shell">
         <div class="search-hero-content">
           <div class="search-eyebrow">
-            <span aria-hidden="true">🐾</span>
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
             PETSATHI DISCOVERY
           </div>
 
-          <h1>Find Everything Your Pet Needs!</h1>
+          <h1>Find Everything Your <em>Pet Needs!</em></h1>
           <p class="search-hero-description">
-            Explore real PetSathi guides, services, and community resources for happier, healthier companions.
+            Discover a better way to care for your beloved pets. Find trusted walking companions, explore expert guides
+            across every species, and make every day brighter, healthier, and full of joy.
           </p>
 
           <div class="search-hero-actions">
-            <a class="button" href="#quick-navigation">Explore Pet Guides <span aria-hidden="true">↗</span></a>
+            <a class="button" href="#quick-navigation-hub">
+              Explore Pet Guides <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
             <a class="button button-outline" href="pets/index.html">Browse All Pets</a>
           </div>
-          <p class="search-hero-note">Thoughtful guidance for every kind of companion.</p>
+          <p class="search-hero-note">
+            <i class="fa-solid fa-heart" aria-hidden="true"></i>
+            Dedicated to happy paws and loving homes.
+          </p>
         </div>
 
         <div class="search-hero-visual">
           <div class="search-hero-blob" aria-hidden="true"></div>
           <img
             class="search-hero-photo"
-            src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
-            alt="Two happy dogs running together in a sunny field">
+            src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&amp;fit=crop&amp;w=1200&amp;q=90"
+            alt="Adorable golden retriever puppy sitting outdoors with a flower">
           <div class="search-floating-card search-card-top">
-            <span class="search-floating-icon" aria-hidden="true">♥</span>
-            <span><b>Happy, healthy pets</b><small>Care that grows with them</small></span>
+            <i class="fa-solid fa-sun search-floating-icon" aria-hidden="true"></i>
+            <span><b>Happy Pets</b><small>Loving companions</small></span>
           </div>
           <div class="search-floating-card search-card-bottom">
-            <span class="search-floating-icon" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
-            <span><b>Guidance for every paw</b><small>Explore, learn, and thrive</small></span>
+            <i class="fa-solid fa-paw search-floating-icon" aria-hidden="true"></i>
+            <span><b>Walk. Wag. Repeat.</b><small>Every day is an adventure</small></span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="quick-navigation-section" id="quick-navigation" aria-labelledby="quick-navigation-title">
-      <div class="search-shell">
-        <div class="quick-navigation-card">
-          <i class="quick-nav-paw quick-nav-paw-left fa-solid fa-paw" aria-hidden="true"></i>
-          <i class="quick-nav-paw quick-nav-paw-right fa-solid fa-paw" aria-hidden="true"></i>
-          <div class="quick-nav-header">
-            <div class="quick-nav-eyebrow-wrap">
-              <span class="quick-nav-line" aria-hidden="true"></span>
-              <span class="quick-nav-badge">
-                <i class="fa-regular fa-compass" aria-hidden="true"></i>
-                <span>QUICK NAVIGATION &amp; FILTER</span>
-              </span>
-              <span class="quick-nav-line" aria-hidden="true"></span>
-            </div>
-            <h2 id="quick-navigation-title">Explore Dedicated <em>Pet Knowledge Guides</em></h2>
+    <!-- Quick Navigation & Category Filter Strip (Matches index.html) -->
+    <section class="guides-nav-strip" id="quick-navigation-hub" aria-label="Quick Navigation and Category Filter">
+      <!-- Two-Paw Corner Decorations -->
+      <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+        <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+      </div>
+
+      <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+        <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+      </div>
+
+      <!-- Eyebrow Badge & Title -->
+      <div class="quick-nav-header">
+        <div class="quick-nav-eyebrow-wrap">
+          <span class="quick-nav-line"></span>
+          <div class="quick-nav-badge">
+            <i class="fa-regular fa-compass quick-nav-badge-icon" aria-hidden="true"></i>
+            <span>QUICK NAVIGATION &amp; FILTER</span>
           </div>
-
-          <form class="search-form" id="search-form" role="search">
-            <span class="search-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
-            <label class="visually-hidden" for="search-input">Search PetSathi</label>
-            <input type="search" id="search-input" name="q"
-              placeholder="Search care, breeds, health, behaviour and more..."
-              autocomplete="off" aria-controls="results-grid">
-            <button type="button" class="search-clear" id="clear-search" aria-label="Clear search"
-              title="Clear search" hidden>×</button>
-            <button type="submit" class="search-submit">Search <span aria-hidden="true">→</span></button>
-          </form>
-
-          <div class="species-filters" role="group" aria-label="Filter results by pet">
-            <button class="species-filter is-active" type="button" data-species="all" aria-pressed="true">
-              <span class="species-filter-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
-              <span class="species-filter-label">All Pets</span>
-            </button>
-            <button class="species-filter" type="button" data-species="dogs" aria-pressed="false">
-              <span class="species-filter-icon"><i class="fa-solid fa-dog" aria-hidden="true"></i></span>
-              <span class="species-filter-label">Dogs</span>
-            </button>
-            <button class="species-filter" type="button" data-species="cats" aria-pressed="false">
-              <span class="species-filter-icon"><i class="fa-solid fa-cat" aria-hidden="true"></i></span>
-              <span class="species-filter-label">Cats</span>
-            </button>
-            <button class="species-filter" type="button" data-species="birds" aria-pressed="false">
-              <span class="species-filter-icon"><i class="fa-solid fa-dove" aria-hidden="true"></i></span>
-              <span class="species-filter-label">Birds</span>
-            </button>
-            <button class="species-filter" type="button" data-species="rabbits" aria-pressed="false">
-              <span class="species-filter-icon"><i class="fa-solid fa-carrot" aria-hidden="true"></i></span>
-              <span class="species-filter-label">Rabbits</span>
-            </button>
-            <button class="species-filter" type="button" data-species="fish" aria-pressed="false">
-              <span class="species-filter-icon"><i class="fa-solid fa-fish" aria-hidden="true"></i></span>
-              <span class="species-filter-label">Aquarium Fish</span>
-            </button>
-            <button class="species-filter" type="button" data-species="reptiles" aria-pressed="false">
-              <span class="species-filter-icon"><i class="fa-solid fa-dragon" aria-hidden="true"></i></span>
-              <span class="species-filter-label">Reptiles</span>
-            </button>
-          </div>
-
-          <div class="search-suggestions" role="group" aria-label="Popular searches">
-            <span>Popular searches:</span>
-            <button type="button" data-suggestion="Dog Breeds">Dog Breeds</button>
-            <button type="button" data-suggestion="Cat Care">Cat Care</button>
-            <button type="button" data-suggestion="Pet Nutrition">Pet Nutrition</button>
-            <button type="button" data-suggestion="Pet Health">Pet Health</button>
-            <button type="button" data-suggestion="Dog Walking">Dog Walking</button>
-            <button type="button" data-suggestion="Pet Behaviour">Pet Behaviour</button>
-            <button type="button" data-suggestion="Pet Safety">Pet Safety</button>
-            <button type="button" data-suggestion="Pet Adoption">Pet Adoption</button>
-          </div>
-
-          <p class="search-query-status" id="query-status">Showing all PetSathi resources.</p>
+          <span class="quick-nav-line"></span>
         </div>
+        <h2 class="quick-nav-title">
+          Explore PetSathi <span>Categories &amp; Guides</span>
+        </h2>
+      </div>
+
+      <!-- Search & Reset Row -->
+      <div class="guides-nav-search-wrap">
+        <div class="guides-nav-search-row">
+          <div class="guides-nav-search-bar">
+            <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+            <input
+              type="text"
+              id="guide-search-box"
+              class="guides-nav-search-input"
+              placeholder="Search breeds, care guides, health, services, community..."
+              aria-label="Search categories and guides"
+            />
+            <button
+              id="clear-search-btn"
+              class="guides-nav-clear-btn"
+              aria-label="Clear search input"
+              type="button"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <button
+            id="reset-filters-btn"
+            class="guides-nav-reset-btn"
+            type="button"
+            aria-label="Reset search and filters"
+          >
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Reset Filters</span>
+          </button>
+        </div>
+        <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+      </div>
+
+      <!-- Single-Row Category Navigation Pills -->
+      <div class="guides-nav-grid" role="group" aria-label="Filter by category">
+        <button type="button" class="guide-nav-item active" data-category="all" aria-pressed="true">
+          <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">All Results</span>
+        </button>
+
+        <button type="button" class="guide-nav-item" data-category="care" aria-pressed="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Care</span>
+        </button>
+
+        <button type="button" class="guide-nav-item" data-category="breeds" aria-pressed="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Breeds</span>
+        </button>
+
+        <button type="button" class="guide-nav-item" data-category="health" aria-pressed="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Health</span>
+        </button>
+
+        <button type="button" class="guide-nav-item" data-category="behaviour" aria-pressed="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Behaviour</span>
+        </button>
+
+        <button type="button" class="guide-nav-item" data-category="services" aria-pressed="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-person-walking" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Services</span>
+        </button>
+
+        <button type="button" class="guide-nav-item" data-category="guidance" aria-pressed="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Guidance</span>
+        </button>
+
+        <button type="button" class="guide-nav-item" data-category="community" aria-pressed="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-people-group" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Community</span>
+        </button>
       </div>
     </section>
 
@@ -168,45 +204,6 @@
           </div>
         </div>
 
-        <div class="filter-section">
-          <div class="filter-heading">
-            <div>
-              <span class="filter-eyebrow">EXPLORE BY RESOURCE TYPE</span>
-              <h2>Refine your results</h2>
-            </div>
-            <a href="pets/index.html" class="browse-all-link">
-              Browse all pets <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-
-          <div class="category-filters" role="group" aria-label="Filter search results by category">
-            <button class="category-filter is-active" type="button" data-category="all" aria-pressed="true">
-              All Results <span class="category-count" id="count-all">0</span>
-            </button>
-            <button class="category-filter" type="button" data-category="pet-care" aria-pressed="false">
-              Pet Care <span class="category-count" id="count-pet-care">0</span>
-            </button>
-            <button class="category-filter" type="button" data-category="pet-breeds" aria-pressed="false">
-              Pet Breeds <span class="category-count" id="count-pet-breeds">0</span>
-            </button>
-            <button class="category-filter" type="button" data-category="health" aria-pressed="false">
-              Health <span class="category-count" id="count-health">0</span>
-            </button>
-            <button class="category-filter" type="button" data-category="behaviour" aria-pressed="false">
-              Behaviour <span class="category-count" id="count-behaviour">0</span>
-            </button>
-            <button class="category-filter" type="button" data-category="pet-services" aria-pressed="false">
-              Pet Services <span class="category-count" id="count-pet-services">0</span>
-            </button>
-            <button class="category-filter" type="button" data-category="pet-guidance" aria-pressed="false">
-              Pet Guidance <span class="category-count" id="count-pet-guidance">0</span>
-            </button>
-            <button class="category-filter" type="button" data-category="community" aria-pressed="false">
-              Community <span class="category-count" id="count-community">0</span>
-            </button>
-          </div>
-        </div>
-
         <div class="results-toolbar">
           <div class="results-information">
             <h2 id="results-heading">All Results</h2>
@@ -232,8 +229,8 @@
 
         <div class="no-results" id="no-results" hidden>
           <div class="no-results-illustration" aria-hidden="true">
-            <span>🐾</span>
-            <span>⌕</span>
+            <i class="fa-solid fa-paw"></i>
+            <i class="fa-solid fa-magnifying-glass"></i>
           </div>
           <span class="no-results-eyebrow">NOTHING FOUND THIS TIME</span>
           <h2>Oops! No Results Found</h2>
@@ -250,13 +247,18 @@
 
         <div class="search-bottom-cta">
           <div class="search-cta-copy">
-            <span class="search-cta-eyebrow">YOUR PET'S NEXT CHAPTER</span>
-            <h3>Still exploring?</h3>
-            <p>Browse PetSathi's real pet guides and services to find a helpful place to start.</p>
+            <span class="search-cta-eyebrow">START YOUR PET'S JOURNEY</span>
+            <h2>Ready to Give Your Pet the <em>Best Care?</em></h2>
+            <p>
+              Whether you are preparing to welcome a new companion or looking to give your faithful pet the best
+              daily walks, nutrition, and wellness support, PetSathi is here to guide and support you every step of the way.
+            </p>
           </div>
           <div class="search-cta-actions">
-            <a href="pets/index.html" class="button">Explore all pets <span aria-hidden="true">↗</span></a>
-            <a href="services/index.html" class="button button-outline">Explore services</a>
+            <a href="auth/register.html" class="button button-light">
+              Get Started Free ↗
+            </a>
+            <a href="services/index.html" class="button button-outline">Explore Services</a>
           </div>
         </div>
       </div>
