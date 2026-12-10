@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const statusCountEl = document.getElementById("faq-matches-count");
   const noResultsEl = document.getElementById("faq-no-results");
   const resetSearchBtn = document.getElementById("faq-reset-search");
+  const quickResetBtn = document.getElementById("faq-quick-reset");
 
   // State
   let currentCategory = "all";
@@ -127,6 +128,12 @@ document.addEventListener("DOMContentLoaded", () => {
       block.style.display = blockVisibleCount > 0 ? "block" : "none";
     });
 
+    if (toggleAllBtn) {
+      isAllExpanded = false;
+      toggleAllBtn.innerHTML = '<i class="fa-solid fa-chevron-down" aria-hidden="true"></i> <span>Expand All</span>';
+      toggleAllBtn.setAttribute("aria-expanded", "false");
+    }
+
     // Update status counter and no-results view
     updateStatusCount(visibleCount, totalCount, query);
     if (noResultsEl) {
@@ -140,8 +147,11 @@ document.addEventListener("DOMContentLoaded", () => {
       statusCountEl.innerHTML = `Found <em>${visible}</em> ${visible === 1 ? "result" : "results"} for &ldquo;${escapeHtml(query)}&rdquo;`;
     } else if (currentCategory !== "all") {
       const activePill = document.querySelector(`.faq-pill[data-category="${currentCategory}"]`);
-      const catName = activePill ? activePill.childNodes[0].textContent.trim() : "Selected Category";
-      statusCountEl.innerHTML = `Showing <em>${visible}</em> questions in <em>${catName}</em>`;
+      const labelEl = activePill
+        ? activePill.querySelector(".guide-nav-label") || activePill.querySelector("span:not(.pill-count)")
+        : null;
+      const catName = labelEl ? labelEl.textContent.trim() : "Selected Category";
+      statusCountEl.innerHTML = `Showing <em>${visible}</em> questions in <em>${escapeHtml(catName)}</em>`;
     } else {
       statusCountEl.innerHTML = `Showing all <em>${visible}</em> frequently asked questions`;
     }
@@ -180,16 +190,26 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  if (resetSearchBtn) {
-    resetSearchBtn.addEventListener("click", () => {
-      if (searchInput) {
-        searchInput.value = "";
-      }
-      currentSearchQuery = "";
-      currentCategory = "all";
-      categoryPills.forEach((p) => p.classList.toggle("active", p.dataset.category === "all"));
-      filterFAQs();
+  function resetAllFilters() {
+    if (searchInput) {
+      searchInput.value = "";
+    }
+    currentSearchQuery = "";
+    currentCategory = "all";
+    categoryPills.forEach((p) => {
+      const isAll = p.dataset.category === "all";
+      p.classList.toggle("active", isAll);
+      p.setAttribute("aria-selected", String(isAll));
     });
+    filterFAQs();
+  }
+
+  if (resetSearchBtn) {
+    resetSearchBtn.addEventListener("click", resetAllFilters);
+  }
+
+  if (quickResetBtn) {
+    quickResetBtn.addEventListener("click", resetAllFilters);
   }
 
   // ========================================================
@@ -197,8 +217,12 @@ document.addEventListener("DOMContentLoaded", () => {
   // ========================================================
   categoryPills.forEach((pill) => {
     pill.addEventListener("click", () => {
-      categoryPills.forEach((p) => p.classList.remove("active"));
+      categoryPills.forEach((p) => {
+        p.classList.remove("active");
+        p.setAttribute("aria-selected", "false");
+      });
       pill.classList.add("active");
+      pill.setAttribute("aria-selected", "true");
       currentCategory = pill.dataset.category || "all";
       filterFAQs();
 
