@@ -759,43 +759,6 @@
       transform: translateX(4px);
     }
 
-    /* Warning Cards Styling - Matching Reviewer Specification */
-    .nutrition-card.warning-highlight {
-      background: #fffcf8;
-      border: 1.5px solid #f6d8ae;
-      box-shadow: 0 4px 18px rgba(181, 106, 0, 0.06);
-    }
-    .nutrition-card.warning-highlight:hover {
-      border-color: #d97706;
-      box-shadow: 0 10px 26px rgba(181, 106, 0, 0.12);
-    }
-    .nutrition-card.warning-highlight .nutrition-card-icon {
-      background: #fff3e0;
-      border: 1px solid #f7dfbe;
-      color: #b56a00;
-    }
-    .nutrition-card.warning-highlight:hover .nutrition-card-icon {
-      background: #b56a00;
-      color: #ffffff;
-      border-color: #b56a00;
-    }
-    .nutrition-card.warning-highlight h3 {
-      color: #263b30;
-    }
-    .nutrition-card.warning-highlight p {
-      color: #5d6e64;
-    }
-    .nutrition-card.warning-highlight strong {
-      color: #92400e;
-    }
-    .nutrition-card.warning-highlight .nutrition-card-link {
-      color: #b56a00;
-    }
-    .nutrition-card.warning-highlight .nutrition-card-link:hover {
-      color: #d97706;
-      transform: translateX(4px);
-    }
-
     /* Visual Diet Ratio Bar */
     .ratio-bar-wrap {
       background: white;
@@ -974,82 +937,113 @@
       color: #4a5c52;
     }
 
-    /* Final Light Pink CTA Section - Exactly Two Buttons Matching Reference */
-    .bird-pink-cta {
-      position: relative;
-      background: var(--bird-pink-bg);
-      border: 1px solid var(--bird-pink-border);
-      border-radius: 32px;
-      padding: 44px 48px;
+    /* Final CTA Section (Matching PetSathi index.html) */
+    main > .cta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 32px;
-      margin: 50px auto 75px;
-      max-width: 1200px;
-      width: 100%;
-      box-shadow: 0 4px 24px rgba(214, 51, 108, 0.04);
+      gap: 36px;
+      background: #f2e8d9 !important;
+      border: 1px solid #e6d7c3 !important;
+      border-radius: 30px !important;
+      padding: 48px 56px !important;
+      margin: 30px auto 85px !important;
+      box-shadow: 0 10px 30px rgba(70, 50, 20, 0.05);
+      position: relative;
       overflow: hidden;
     }
-    .bird-pink-cta .eyebrow {
+    .cta .eyebrow {
       display: block !important;
       background: transparent !important;
       border: none !important;
       border-radius: 0 !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
       padding: 0 !important;
       margin: 0 0 12px 0 !important;
       width: auto !important;
-      color: var(--bird-pink-text) !important;
-      font-size: 0.75rem !important;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.76rem !important;
       font-weight: 700 !important;
-      letter-spacing: 1.5px !important;
+      letter-spacing: 1.6px !important;
+      color: #286849 !important;
       text-transform: uppercase !important;
       text-align: left !important;
-      justify-content: flex-start !important;
     }
-    .bird-pink-cta h2 {
+    .cta h2 {
       font-family: Georgia, "Times New Roman", serif !important;
-      font-size: clamp(1.7rem, 2.7vw, 2.25rem);
-      margin: 0 0 10px;
-      color: #1a251e;
-      line-height: 1.25;
+      font-size: clamp(1.8rem, 3vw, 2.5rem) !important;
+      font-weight: 700 !important;
+      color: #1a2e22 !important;
+      line-height: 1.2 !important;
+      margin: 0 0 14px 0 !important;
       text-align: left !important;
     }
-    .bird-pink-cta h2 em {
-      color: var(--green);
-      font-style: normal;
+    .cta h2 em {
+      color: #286849 !important;
+      font-style: normal !important;
     }
-    .bird-pink-cta p {
-      color: #55665b;
-      font-size: 0.95rem;
-      max-width: 620px;
-      margin: 0;
-      line-height: 1.65;
+    .cta p {
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.98rem !important;
+      line-height: 1.7 !important;
+      color: #4a5c51 !important;
+      max-width: 620px !important;
+      margin: 0 !important;
       text-align: left !important;
     }
-    .bird-pink-cta-actions {
+    .cta-actions {
       display: flex;
+      align-items: center;
       gap: 14px;
       flex-wrap: wrap;
       flex-shrink: 0;
     }
-    .bird-pink-cta-actions .button {
-      background: var(--green);
-      color: white;
-      border-color: var(--green);
+    .cta .button.button-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 9999px;
+      background: #ffffff !important;
+      color: #1a2e22 !important;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid rgba(0, 0, 0, 0.08) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      text-decoration: none;
+      transition: all 0.25s ease;
+      white-space: nowrap;
     }
-    .bird-pink-cta-actions .button:hover {
-      background: var(--dark);
-      border-color: var(--dark);
+    .cta .button.button-light:hover {
+      background: #fdfdfd !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
     }
-    .bird-pink-cta-actions .button-outline {
-      background: white;
-      color: var(--green);
-      border-color: var(--green);
+    .cta .button.button-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 9999px;
+      background: transparent !important;
+      color: #286849 !important;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1.5px solid #286849 !important;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      white-space: nowrap;
     }
-    .bird-pink-cta-actions .button-outline:hover {
-      background: #edf7f0;
-      color: var(--dark);
+    .cta .button.button-outline:hover {
+      background: #286849 !important;
+      color: #ffffff !important;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(40, 104, 73, 0.2);
     }
 
     /* Responsive Design */
@@ -1070,10 +1064,15 @@
       .guides-nav-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .bird-pink-cta {
+      main > .cta {
         flex-direction: column;
         align-items: flex-start;
-        padding: 34px 28px;
+        padding: 40px 32px !important;
+      }
+      .cta-actions {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
       }
       .bird-topics-heading {
         padding: 35px 20px 30px;
@@ -1118,14 +1117,14 @@
       .hero-photo {
         height: 280px;
       }
-      .bird-pink-cta {
-        padding: 26px 20px;
+      main > .cta {
+        padding: 32px 20px !important;
       }
-      .bird-pink-cta-actions {
+      .cta-actions {
         width: 100%;
         flex-direction: column;
       }
-      .bird-pink-cta-actions .button {
+      .cta-actions .button {
         width: 100%;
         text-align: center;
         justify-content: center;
@@ -1751,63 +1750,63 @@
         </div>
 
         <div class="nutrition-card-grid">
-          <article class="nutrition-card warning-highlight">
+          <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-ban" aria-hidden="true"></i></div>
             <h3>Avocado (Persin Toxin)</h3>
             <p><strong>Persin toxin</strong> in avocado skin, flesh, and pit causes acute heart muscle necrosis, fluid around the heart, respiratory failure, and sudden death within 12–24 hours.</p>
             <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
-          <article class="nutrition-card warning-highlight">
+          <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-cookie-bite" aria-hidden="true"></i></div>
             <h3>Chocolate &amp; Cocoa</h3>
             <p><strong>Theobromine &amp; caffeine</strong> cause severe vomiting, rapid hyperactivity, heart arrhythmias, tremors, seizures, and fatal nervous system breakdown.</p>
             <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
-          <article class="nutrition-card warning-highlight">
+          <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i></div>
             <h3>Caffeine (Coffee &amp; Teas)</h3>
             <p><strong>Caffeine alkaloids</strong> dramatically spike avian heart rates, inducing dangerous metabolic hyperactivity, cardiac arrhythmias, and sudden cardiac arrest.</p>
             <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
-          <article class="nutrition-card warning-highlight">
+          <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-wine-glass" aria-hidden="true"></i></div>
             <h3>Alcohol &amp; Spirits</h3>
             <p><strong>Ethanol depressant</strong> mere drops cause hypothermia, severe loss of coordination, acute respiratory failure, irreversible liver damage, and death.</p>
             <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
-          <article class="nutrition-card warning-highlight">
+          <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-apple-whole" aria-hidden="true"></i></div>
             <h3>Apple Seeds &amp; Stone Pits</h3>
             <p><strong>Cyanogenic glycosides</strong> in apple seeds, pear cores, and stone fruit pits break down into lethal cyanide when crushed by beaks; always core fruit.</p>
             <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
-          <article class="nutrition-card warning-highlight">
+          <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-burst" aria-hidden="true"></i></div>
             <h3>Onions &amp; Garlic</h3>
             <p><strong>Thiosulfates &amp; disulfides</strong> in allium family plants rupture avian red blood cells, causing severe hemolytic anemia, crop ulcers, and gastric damage.</p>
             <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
-          <article class="nutrition-card warning-highlight">
+          <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-cubes-stacked" aria-hidden="true"></i></div>
             <h3>High-Sodium Table Food</h3>
             <p><strong>Excessive sodium ion load</strong> from chips, crackers, and salted snacks severely upsets avian electrolyte balances, causing kidney strain and dehydration.</p>
             <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
-          <article class="nutrition-card warning-highlight">
+          <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></div>
             <h3>Rhubarb Stems &amp; Leaves</h3>
             <p><strong>Soluble oxalates</strong> bind essential circulating calcium in the bloodstream, forming insoluble crystals that damage renal tubules and cause acute kidney failure.</p>
             <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
-          <article class="nutrition-card warning-highlight">
+          <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-candy-cane" aria-hidden="true"></i></div>
             <h3>Xylitol &amp; Sweeteners</h3>
             <p><strong>Synthetic sugar replacers</strong> in baked diet goods and gums cause severe metabolic distress, rapid hepatic necrosis, and life-threatening hypoglycemia.</p>
@@ -2054,20 +2053,18 @@
       </div>
     </section>
 
-    <!-- 13. Final CTA Section - Retaining Exactly Two Buttons Matching Reference -->
-    <section class="section-wrap" aria-labelledby="cta-heading">
-      <div class="bird-pink-cta">
-        <div>
-          <div class="eyebrow">HEALTHY NUTRITION FOR HAPPY BIRDS</div>
-          <h2 id="cta-heading">Every Feathered Friend Deserves <em>Healthy Nutrition</em></h2>
-          <p>
-            From wholesome daily pellets and fresh greens to vital hydration, providing species-tailored nutrition is the key to brilliant plumage, enthusiastic singing, and a long, joyful life together.
-          </p>
-        </div>
-        <div class="bird-pink-cta-actions">
-          <a class="button" href="index.html" id="cta-birds-overview">Explore Birds Overview <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          <a class="button button-outline" href="care.html" id="cta-bird-care">Explore Bird Care</a>
-        </div>
+    <!-- 13. Final CTA Section (Matching PetSathi index.html) -->
+    <section class="cta section-wrap" aria-labelledby="cta-heading">
+      <div>
+        <div class="eyebrow">HEALTHY NUTRITION FOR HAPPY BIRDS</div>
+        <h2 id="cta-heading">Every Feathered Friend Deserves <em>Healthy Nutrition</em></h2>
+        <p>
+          From wholesome daily pellets and fresh greens to vital hydration, providing species-tailored nutrition is the key to brilliant plumage, enthusiastic singing, and a long, joyful life together.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a class="button button-light" href="index.html" id="cta-birds-overview">Explore Birds Overview <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a class="button button-outline" href="care.html" id="cta-bird-care">Explore Bird Care</a>
       </div>
     </section>
 
