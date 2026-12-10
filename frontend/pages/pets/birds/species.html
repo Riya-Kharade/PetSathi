@@ -383,60 +383,6 @@
             transform: rotate(-15deg);
         }
 
-        /* Filter Controls */
-        .species-filter-strip {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin: 0 auto 30px;
-            max-width: 1160px;
-            padding: 0 24px;
-        }
-
-        .species-filter-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 18px;
-            border-radius: 999px;
-            background: #ffffff;
-            border: 1px solid #d0ded1;
-            color: #3b5042;
-            font-size: 0.86rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .species-filter-btn:hover {
-            border-color: var(--green);
-            color: var(--green);
-            background: #f4faf5;
-        }
-
-        .species-filter-btn.active {
-            background: var(--green);
-            border-color: var(--green);
-            color: #ffffff;
-            box-shadow: 0 4px 14px rgba(40, 104, 73, 0.16);
-        }
-
-        .filter-count {
-            display: inline-block;
-            font-size: 0.72rem;
-            padding: 2px 7px;
-            border-radius: 999px;
-            background: #edf5eb;
-            color: var(--green);
-        }
-
-        .species-filter-btn.active .filter-count {
-            background: rgba(255, 255, 255, 0.25);
-            color: #ffffff;
-        }
-
         /* Quick Navigation & Filter Strip matching dogs/food.html */
         .guides-nav-strip {
             position: relative;
@@ -1268,105 +1214,116 @@
         }
 
         /* =========================================
-           FINAL LIGHT PINK CTA SECTION
+           FINAL CTA SECTION (Matching PetSathi index.html)
         ========================================= */
-        main section.species-pink-cta-wrap,
-        main .species-pink-cta-wrap,
-        section.species-pink-cta-wrap,
-        .species-pink-cta-wrap {
-            padding: 20px 0 80px;
-            background-color: transparent !important;
-            background: transparent !important;
-        }
-
-        main .bird-pink-cta,
-        .bird-pink-cta {
-            position: relative;
-            background-color: var(--bird-pink-bg) !important;
-            background: var(--bird-pink-bg) !important;
-            border: 1px solid var(--bird-pink-border);
-            border-radius: 32px;
-            padding: 44px 48px;
+        main > .cta {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 32px;
-            margin: 0 auto;
-            max-width: 1160px;
-            width: calc(100% - 48px);
-            box-shadow: none !important;
+            gap: 36px;
+            background: #f2e8d9 !important;
+            border: 1px solid #e6d7c3 !important;
+            border-radius: 30px !important;
+            padding: 48px 56px !important;
+            margin: 30px auto 85px !important;
+            box-shadow: 0 10px 30px rgba(70, 50, 20, 0.05);
+            position: relative;
             overflow: hidden;
         }
 
-        .bird-pink-cta .eyebrow {
-            display: block !important;
-            background: transparent !important;
-            border: none !important;
-            border-radius: 0 !important;
-            box-shadow: none !important;
-            text-shadow: none !important;
-            padding: 0 !important;
-            margin: 0 0 12px 0 !important;
-            width: auto !important;
-            color: var(--bird-pink-text) !important;
-            font-size: 0.75rem !important;
+        .cta .eyebrow {
+            font-family: "DM Sans", "Manrope", sans-serif !important;
+            font-size: 0.76rem !important;
             font-weight: 700 !important;
-            letter-spacing: 1.5px !important;
+            letter-spacing: 1.6px !important;
+            color: #286849 !important;
             text-transform: uppercase !important;
+            margin-bottom: 12px !important;
+            display: block !important;
             text-align: left !important;
-            justify-content: flex-start !important;
         }
 
-        .bird-pink-cta h2 {
+        .cta h2 {
             font-family: Georgia, "Times New Roman", serif !important;
-            font-size: clamp(1.7rem, 2.7vw, 2.25rem);
-            margin: 0 0 10px;
-            color: #1a251e;
-            line-height: 1.25;
+            font-size: clamp(1.8rem, 3vw, 2.5rem) !important;
+            font-weight: 700 !important;
+            color: #1a2e22 !important;
+            line-height: 1.2 !important;
+            margin: 0 0 14px 0 !important;
             text-align: left !important;
         }
 
-        .bird-pink-cta h2 em {
-            color: var(--green);
-            font-style: normal;
+        .cta h2 em {
+            color: #286849 !important;
+            font-style: normal !important;
         }
 
-        .bird-pink-cta p {
-            color: #55665b;
-            font-size: 0.95rem;
-            max-width: 620px;
-            margin: 0;
-            line-height: 1.65;
+        .cta p {
+            font-family: "DM Sans", "Manrope", sans-serif !important;
+            font-size: 0.98rem !important;
+            line-height: 1.7 !important;
+            color: #4a5c51 !important;
+            max-width: 620px !important;
+            margin: 0 !important;
             text-align: left !important;
         }
 
-        .bird-pink-cta-actions {
+        .cta-actions {
             display: flex;
+            align-items: center;
             gap: 14px;
             flex-wrap: wrap;
             flex-shrink: 0;
         }
 
-        .bird-pink-cta-actions .button {
-            background: var(--green);
-            color: white;
-            border-color: var(--green);
+        .cta .button.button-light {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 26px;
+            border-radius: 9999px;
+            background: #ffffff !important;
+            color: #1a2e22 !important;
+            font-family: "DM Sans", "Manrope", sans-serif !important;
+            font-weight: 700;
+            font-size: 0.92rem;
+            border: 1px solid rgba(0, 0, 0, 0.08) !important;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+            text-decoration: none;
+            transition: all 0.25s ease;
+            white-space: nowrap;
         }
 
-        .bird-pink-cta-actions .button:hover {
-            background: var(--dark);
-            border-color: var(--dark);
+        .cta .button.button-light:hover {
+            background: #fdfdfd !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
         }
 
-        .bird-pink-cta-actions .button-outline {
-            background: white;
-            color: var(--green);
-            border-color: var(--green);
+        .cta .button.button-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 24px;
+            border-radius: 9999px;
+            background: transparent !important;
+            color: #286849 !important;
+            font-family: "DM Sans", "Manrope", sans-serif !important;
+            font-weight: 700;
+            font-size: 0.92rem;
+            border: 1.5px solid #286849 !important;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            white-space: nowrap;
         }
 
-        .bird-pink-cta-actions .button-outline:hover {
-            background: #edf7f0;
-            color: var(--dark);
+        .cta .button.button-outline:hover {
+            background: #286849 !important;
+            color: #ffffff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(40, 104, 73, 0.2);
         }
 
         /* =========================================
@@ -1464,10 +1421,16 @@
                 gap: 14px;
             }
 
-            .bird-pink-cta {
+            main > .cta {
                 flex-direction: column;
                 align-items: flex-start;
-                padding: 34px 28px;
+                padding: 40px 32px !important;
+            }
+
+            .cta-actions {
+                width: 100%;
+                justify-content: flex-start;
+                flex-wrap: wrap;
             }
         }
 
@@ -1528,17 +1491,16 @@
                 display: block;
             }
 
-            .bird-pink-cta {
-                padding: 26px 20px;
-                width: calc(100% - 32px);
+            main > .cta {
+                padding: 32px 20px !important;
             }
 
-            .bird-pink-cta-actions {
+            .cta-actions {
                 width: 100%;
                 flex-direction: column;
             }
 
-            .bird-pink-cta-actions .button {
+            .cta-actions .button {
                 width: 100%;
                 text-align: center;
                 justify-content: center;
@@ -1760,22 +1722,6 @@
                     </p>
                 </div>
             </div>
-        </div>
-
-        <!-- Filter Buttons -->
-        <div class="species-filter-strip">
-            <button class="species-filter-btn active" data-filter="all">
-                <i class="fa-solid fa-border-all"></i> All Birds <span class="filter-count">10</span>
-            </button>
-            <button class="species-filter-btn" data-filter="parakeet">
-                <i class="fa-solid fa-feather"></i> Parakeets <span class="filter-count">3</span>
-            </button>
-            <button class="species-filter-btn" data-filter="parrot">
-                <i class="fa-solid fa-dove"></i> Parrots <span class="filter-count">5</span>
-            </button>
-            <button class="species-filter-btn" data-filter="songbird">
-                <i class="fa-solid fa-music"></i> Songbirds <span class="filter-count">2</span>
-            </button>
         </div>
 
         <!-- =========================================
@@ -2569,22 +2515,19 @@
         </section>
 
         <!-- =========================================
-             6. FINAL LIGHT PINK CTA SECTION
-             Heading: "Every Feathered Friend Deserves Care"
+             6. FINAL CTA SECTION (Matching PetSathi index.html)
         ========================================= -->
-        <section class="species-pink-cta-wrap" aria-labelledby="cta-heading">
-            <div class="bird-pink-cta">
-                <div>
-                    <div class="eyebrow">COMPASSIONATE BIRD CARE & COMPANIONSHIP</div>
-                    <h2 id="cta-heading">Every Feathered Friend Deserves <em>Care</em></h2>
-                    <p>
-                        From balanced daily nutrition and engaging foraging activities to proper cage hygiene and regular veterinary wellness checks, explore PetSathi's dedicated resources to give your companion birds the happiest, healthiest life.
-                    </p>
-                </div>
-                <div class="bird-pink-cta-actions">
-                    <a class="button" href="care.html" id="cta-bird-care">Explore Bird Care Guide <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                    <a class="button button-outline" href="index.html" id="cta-birds-index">Birds Overview</a>
-                </div>
+        <section class="cta section-wrap" aria-labelledby="cta-heading">
+            <div>
+                <div class="eyebrow">COMPASSIONATE BIRD CARE &amp; COMPANIONSHIP</div>
+                <h2 id="cta-heading">Every Feathered Friend Deserves <em>Care</em></h2>
+                <p>
+                    From balanced daily nutrition and engaging foraging activities to proper cage hygiene and regular veterinary wellness checks, explore PetSathi's dedicated resources to give your companion birds the happiest, healthiest life.
+                </p>
+            </div>
+            <div class="cta-actions">
+                <a class="button button-light" href="care.html" id="cta-bird-care">Explore Bird Care Guide <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                <a class="button button-outline" href="index.html" id="cta-birds-index">Birds Overview</a>
             </div>
         </section>
 
@@ -2597,7 +2540,6 @@
     <script>
         // Category Filter, Search & Reset for Bird Species Page (matching dogs/food.html)
         const quickFilterPills = document.querySelectorAll('.quick-filter-pill');
-        const filterBtns = document.querySelectorAll('.species-filter-btn');
         const birdCards = document.querySelectorAll('.bird-card');
         const speciesSearchBox = document.getElementById('species-search-box');
         const clearSearchBtn = document.getElementById('clear-search-btn');
@@ -2617,10 +2559,6 @@
                 const isMatch = (pill.getAttribute('data-filter') || 'all') === currentFilter;
                 pill.classList.toggle('active', isMatch);
                 pill.setAttribute('aria-pressed', String(isMatch));
-            });
-            filterBtns.forEach(btn => {
-                const isMatch = (btn.getAttribute('data-filter') || 'all') === currentFilter;
-                btn.classList.toggle('active', isMatch);
             });
         }
 
@@ -2690,14 +2628,6 @@
                     const targetEl = document.getElementById('bird-species');
                     if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
-            });
-        });
-
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                currentFilter = btn.getAttribute('data-filter') || 'all';
-                updateActiveButtons();
-                applySpeciesFilters();
             });
         });
 
