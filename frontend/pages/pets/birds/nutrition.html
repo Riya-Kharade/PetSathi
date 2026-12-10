@@ -270,43 +270,49 @@
       position: relative;
       z-index: 1;
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 24px;
     }
     .quick-nav-eyebrow-wrap {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 16px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .quick-nav-line {
       height: 1px;
-      width: 90px;
+      flex: 1 1 0;
+      max-width: 110px;
+      min-width: 14px;
       background: #d6ead9;
     }
     .quick-nav-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 18px;
-      background: #edf6df;
-      border: 1px solid #dcebc9;
+      padding: 6px 16px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: #f4faf5;
+      border: 1px solid #b7deb8;
       border-radius: 9999px;
-      color: #246b43;
+      color: #1e6f43;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
       font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 1.2px;
       text-transform: uppercase;
+      box-shadow: 0 1px 4px rgba(35, 100, 55, 0.04);
     }
     .quick-nav-badge i {
-      font-size: 0.85rem;
+      font-size: 0.95rem;
       line-height: 1;
       color: #1e6f43;
       flex-shrink: 0;
     }
     .quick-nav-title {
       font-family: "Manrope", sans-serif !important;
-      font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+      font-size: clamp(1.45rem, 2.4vw, 1.95rem);
       font-weight: 800;
       color: #1a251e;
       margin: 0;
@@ -318,26 +324,142 @@
       color: #1e6f43;
       font-weight: 800;
     }
+    .guides-nav-search-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+    .guides-nav-search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .guides-nav-search-bar {
+      flex: 1;
+      min-width: 0;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      background: #fafcf7;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      padding: 6px 18px;
+      box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
+      transition: all 0.25s ease;
+    }
+    .guides-nav-search-bar:focus-within {
+      background: #ffffff;
+      border-color: #237847;
+      box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
+    }
+    .guides-nav-search-icon {
+      color: #237847;
+      font-size: 1rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+    .guides-nav-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.95rem;
+      color: #1a251e;
+      padding: 8px 0;
+    }
+    .guides-nav-search-input::placeholder {
+      color: #7a8c80;
+    }
+    .guides-nav-clear-btn {
+      background: none;
+      border: none;
+      color: #8fa094;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-left: 6px;
+      border-radius: 50%;
+      display: none;
+      transition: color 0.2s ease;
+    }
+    .guides-nav-clear-btn:hover {
+      color: #237847;
+    }
+    .guides-nav-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 20px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      color: #1e6f43;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .guides-nav-reset-btn:hover {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+    .guides-nav-reset-btn.has-filters {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+    }
+    .guides-nav-reset-btn.has-filters:hover {
+      background: #1a5b35;
+      border-color: #1a5b35;
+    }
+    .guides-nav-reset-btn:focus-visible,
+    .guides-nav-clear-btn:focus-visible {
+      outline: 3px solid #b7deb8;
+      outline-offset: 2px;
+    }
+    .search-feedback-text {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #246b43;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+    }
     .guides-nav-grid {
       position: relative;
       z-index: 1;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
       margin: 0;
     }
     .guide-nav-item {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 9px 16px 9px 9px;
+      gap: 9px;
+      padding: 7px 12px 7px 7px;
       background: #edf7f0;
-      border: 1px solid #cce4d2;
+      border: 1.5px solid #cce4d2;
       border-radius: 9999px;
       text-decoration: none;
+      font-family: inherit;
+      text-align: left;
+      width: 100%;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
       min-width: 0;
       cursor: pointer;
+      box-sizing: border-box;
     }
     .guide-nav-item:hover {
       background: #e4f4e8;
@@ -345,31 +467,41 @@
       transform: translateY(-2px);
       box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
     }
+    .guide-nav-item.active {
+      background: #237847;
+      border-color: #237847;
+      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
+    }
     .guide-nav-icon {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background: #d1ecda;
       color: #1e6f43;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       line-height: 1;
       transition: background 0.2s ease, color 0.2s ease;
     }
-    .guide-nav-item:hover .guide-nav-icon {
+    .guide-nav-item:hover:not(.active) .guide-nav-icon {
       background: #1e6f43;
       color: #ffffff;
     }
+    .guide-nav-item.active .guide-nav-icon {
+      background: #ffffff;
+      color: #237847;
+    }
     .guide-nav-label {
       font-family: "DM Sans", "Manrope", sans-serif !important;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: #1c2b20;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    }
+    .guide-nav-item.active .guide-nav-label {
+      color: #ffffff;
     }
 
     /* Section Foundations & Alternating Backgrounds */
@@ -921,6 +1053,12 @@
     }
 
     /* Responsive Design */
+    @media (max-width: 1120px) {
+      .guides-nav-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 960px) {
       .hero {
         grid-template-columns: 1fr;
@@ -930,10 +1068,7 @@
         grid-template-columns: repeat(2, 1fr);
       }
       .guides-nav-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .guides-nav-grid .guide-nav-item:nth-child(9) {
-        grid-column: span 2;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .bird-pink-cta {
         flex-direction: column;
@@ -948,15 +1083,36 @@
       }
     }
 
+    @media (max-width: 768px) {
+      .guides-nav-strip {
+        padding: 30px 18px 24px;
+        border-radius: 24px;
+      }
+      .guides-nav-search-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .guides-nav-reset-btn {
+        width: 100%;
+        min-height: 46px;
+      }
+      .quick-nav-line {
+        width: 34px;
+      }
+      .quick-nav-badge {
+        padding: 5px 12px;
+        font-size: 0.68rem;
+        letter-spacing: 0.9px;
+      }
+    }
+
     @media (max-width: 640px) {
       .nutrition-card-grid {
         grid-template-columns: 1fr;
       }
       .guides-nav-grid {
         grid-template-columns: 1fr;
-      }
-      .guides-nav-grid .guide-nav-item:nth-child(9) {
-        grid-column: span 1;
       }
       .hero-photo {
         height: 280px;
@@ -974,7 +1130,8 @@
         justify-content: center;
       }
       .guides-nav-strip {
-        padding: 24px 18px;
+        padding: 24px 16px;
+        width: calc(100% - 34px);
       }
       .ratio-legend {
         flex-direction: column;
@@ -1007,7 +1164,7 @@
             <a class="button button-outline" href="#quick-nav" id="hero-cta-nav">Quick Navigation</a>
           </div>
           <div class="hero-note">
-            ♥ &nbsp; Dedicated to healthy feathers and joyful songs.
+            <i class="fa-solid fa-heart" style="color: var(--green);" aria-hidden="true"></i> &nbsp; Dedicated to healthy feathers and joyful songs.
           </div>
         </div>
 
@@ -1050,7 +1207,7 @@
           <span class="quick-nav-line"></span>
           <div class="quick-nav-badge">
             <i class="fa-regular fa-compass quick-nav-badge-icon" aria-hidden="true"></i>
-            <span>QUICK NAVIGATION HUB</span>
+            <span>QUICK NAVIGATION &amp; FILTER</span>
           </div>
           <span class="quick-nav-line"></span>
         </div>
@@ -1059,52 +1216,91 @@
         </h3>
       </div>
 
-      <!-- Navigation Links Grid -->
-      <div class="guides-nav-grid">
-        <a href="#nutrition-basics" class="guide-nav-item" id="hub-link-basics">
+      <!-- Search & Reset Controls matching dogs/food.html -->
+      <div class="guides-nav-search-wrap">
+        <div class="guides-nav-search-row">
+          <div class="guides-nav-search-bar">
+            <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+            <input
+              type="text"
+              id="nutrition-search-box"
+              class="guides-nav-search-input"
+              placeholder="Search pellets, greens, seeds, toxic foods, feeding schedules..."
+              aria-label="Search Bird Nutrition Guide"
+            />
+            <button
+              id="clear-search-btn"
+              class="guides-nav-clear-btn"
+              aria-label="Clear search input"
+              type="button"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <button
+            id="reset-filters-btn"
+            class="guides-nav-reset-btn"
+            type="button"
+            aria-label="Reset search and filters"
+          >
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Reset Filters</span>
+          </button>
+        </div>
+        <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+      </div>
+
+      <!-- Navigation & Filter Pills Grid -->
+      <div class="guides-nav-grid" role="group" aria-label="Filter bird nutrition sections">
+        <button class="guide-nav-item filter-btn active" data-filter="all" id="hub-link-all" type="button" aria-pressed="true">
+          <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">All Topics</span>
+        </button>
+
+        <button class="guide-nav-item filter-btn" data-filter="nutrition-basics" id="hub-link-basics" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Nutrition Basics</span>
-        </a>
+        </button>
 
-        <a href="#balanced-diet" class="guide-nav-item" id="hub-link-diet">
+        <button class="guide-nav-item filter-btn" data-filter="balanced-diet" id="hub-link-diet" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Balanced Diet</span>
-        </a>
+        </button>
 
-        <a href="#seeds-grains" class="guide-nav-item" id="hub-link-seeds">
+        <button class="guide-nav-item filter-btn" data-filter="seeds-grains" id="hub-link-seeds" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-seedling" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Seeds &amp; Grains</span>
-        </a>
+        </button>
 
-        <a href="#fruits-vegetables" class="guide-nav-item" id="hub-link-produce">
+        <button class="guide-nav-item filter-btn" data-filter="fruits-vegetables" id="hub-link-produce" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-apple-whole" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Fruits &amp; Vegetables</span>
-        </a>
+          <span class="guide-nav-label">Fruits &amp; Veggies</span>
+        </button>
 
-        <a href="#pellets-food" class="guide-nav-item" id="hub-link-pellets">
+        <button class="guide-nav-item filter-btn" data-filter="pellets-food" id="hub-link-pellets" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Pellets &amp; Food</span>
-        </a>
+        </button>
 
-        <a href="#feeding-guide" class="guide-nav-item" id="hub-link-guide">
+        <button class="guide-nav-item filter-btn" data-filter="feeding-guide" id="hub-link-guide" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Feeding Guide</span>
-        </a>
+        </button>
 
-        <a href="#foods-to-avoid" class="guide-nav-item" id="hub-link-avoid">
+        <button class="guide-nav-item filter-btn" data-filter="foods-to-avoid" id="hub-link-avoid" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Foods to Avoid</span>
-        </a>
+        </button>
 
-        <a href="#feeding-schedule" class="guide-nav-item" id="hub-link-schedule">
+        <button class="guide-nav-item filter-btn" data-filter="feeding-schedule" id="hub-link-schedule" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-clock" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Feeding Schedule</span>
-        </a>
+        </button>
 
-        <a href="#hydration" class="guide-nav-item" id="hub-link-hydration">
+        <button class="guide-nav-item filter-btn" data-filter="hydration" id="hub-link-hydration" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-droplet" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Hydration</span>
-        </a>
+        </button>
       </div>
     </div>
 
@@ -1909,14 +2105,128 @@
         });
       });
 
-      // Quick Nav Smooth Scroll Handling
-      document.querySelectorAll('.guide-nav-item').forEach(link => {
-        link.addEventListener('click', (e) => {
-          const targetId = link.getAttribute('href');
-          if (targetId && targetId.startsWith('#')) {
-            const targetEl = document.querySelector(targetId);
+      // Quick Nav Search, Filter & Reset Handling (matching dogs/food.html)
+      const searchBox = document.getElementById('nutrition-search-box');
+      const clearBtn = document.getElementById('clear-search-btn');
+      const resetBtn = document.getElementById('reset-filters-btn');
+      const filterButtons = Array.from(document.querySelectorAll('.guides-nav-grid .filter-btn'));
+      const nutritionSections = Array.from(document.querySelectorAll('section.nutrition-section'));
+      const searchFeedback = document.getElementById('search-feedback');
+
+      let currentFilter = 'all';
+      let searchQuery = '';
+
+      function applyNutritionFilters() {
+        const q = searchQuery.trim().toLowerCase();
+        let matchedItems = 0;
+
+        nutritionSections.forEach(sec => {
+          const secId = sec.id || '';
+          const matchesCat = currentFilter === 'all' || secId === currentFilter;
+          const items = Array.from(sec.querySelectorAll('.nutrition-card, .faq-item'));
+
+          if (!matchesCat) {
+            sec.style.display = 'none';
+            return;
+          }
+
+          if (!q) {
+            sec.style.display = '';
+            items.forEach(el => { el.style.display = ''; });
+            matchedItems += items.length || 1;
+            return;
+          }
+
+          let secVisible = 0;
+          if (items.length > 0) {
+            items.forEach(el => {
+              const hit = el.textContent.toLowerCase().includes(q);
+              el.style.display = hit ? '' : 'none';
+              if (hit) {
+                secVisible++;
+                matchedItems++;
+              }
+            });
+            sec.style.display = secVisible > 0 ? '' : 'none';
+          } else {
+            const hit = sec.textContent.toLowerCase().includes(q);
+            sec.style.display = hit ? '' : 'none';
+            if (hit) matchedItems++;
+          }
+        });
+
+        if (searchFeedback) {
+          if (q || currentFilter !== 'all') {
+            searchFeedback.style.display = 'block';
+            searchFeedback.textContent =
+              matchedItems === 0
+                ? `No nutrition topics found matching "${q || currentFilter}". Try a different keyword or reset filters.`
+                : `Showing ${matchedItems} matching nutrition item${matchedItems === 1 ? '' : 's'}.`;
+          } else {
+            searchFeedback.style.display = 'none';
+            searchFeedback.textContent = '';
+          }
+        }
+
+        if (clearBtn) {
+          clearBtn.style.display = q ? 'block' : 'none';
+        }
+
+        if (resetBtn) {
+          resetBtn.classList.toggle('has-filters', Boolean(q) || currentFilter !== 'all');
+        }
+      }
+
+      function resetNutritionFilters() {
+        currentFilter = 'all';
+        searchQuery = '';
+        if (searchBox) searchBox.value = '';
+        filterButtons.forEach(btn => {
+          const isAll = btn.getAttribute('data-filter') === 'all';
+          btn.classList.toggle('active', isAll);
+          btn.setAttribute('aria-pressed', String(isAll));
+        });
+        nutritionSections.forEach(sec => {
+          sec.style.display = '';
+          sec.querySelectorAll('.nutrition-card, .faq-item').forEach(el => {
+            el.style.display = '';
+          });
+        });
+        applyNutritionFilters();
+      }
+
+      if (searchBox) {
+        searchBox.addEventListener('input', (e) => {
+          searchQuery = e.target.value;
+          applyNutritionFilters();
+        });
+      }
+
+      if (clearBtn && searchBox) {
+        clearBtn.addEventListener('click', () => {
+          searchBox.value = '';
+          searchQuery = '';
+          applyNutritionFilters();
+          searchBox.focus();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', resetNutritionFilters);
+      }
+
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.getAttribute('data-filter') || 'all';
+          filterButtons.forEach(b => {
+            const isActive = b === btn;
+            b.classList.toggle('active', isActive);
+            b.setAttribute('aria-pressed', String(isActive));
+          });
+          applyNutritionFilters();
+          if (currentFilter !== 'all') {
+            const targetEl = document.getElementById(currentFilter);
             if (targetEl) {
-              e.preventDefault();
               targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
           }
