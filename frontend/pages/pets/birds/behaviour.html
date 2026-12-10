@@ -223,6 +223,17 @@
       color: var(--muted);
     }
 
+    .bird-badge-strip i,
+    #bird-training-hero .hero-note i,
+    #bird-training-hero .floating-card i {
+      color: var(--green);
+    }
+
+    #bird-training-hero .floating-card i {
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
     /* =============================================
        QUICK NAV STRIP (Matches cats/index.html)
        ============================================= */
@@ -267,7 +278,7 @@
 
     .quick-nav-header {
       position: relative; z-index: 1;
-      text-align: center; margin-bottom: 30px;
+      text-align: center; margin-bottom: 24px;
     }
 
     .quick-nav-eyebrow-wrap {
@@ -275,13 +286,15 @@
       gap: 16px; margin-bottom: 14px;
     }
 
-    .quick-nav-line { height: 1px; width: 110px; background: #d6ead9; }
+    .quick-nav-line { height: 1px; flex: 1 1 0; max-width: 110px; min-width: 14px; background: #d6ead9; }
 
     .quick-nav-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 6px 16px;
+      white-space: nowrap;
+      flex-shrink: 0;
       background: #f4faf5;
       border: 1px solid #b7deb8;
       border-radius: 9999px;
@@ -309,12 +322,139 @@
 
     .quick-nav-title span { color: #1e6f43; font-weight: 800; }
 
+    .guides-nav-search-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+
+    .guides-nav-search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .guides-nav-search-bar {
+      flex: 1;
+      min-width: 0;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      background: #fafcf7;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      padding: 6px 18px;
+      box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .guides-nav-search-bar:focus-within {
+      background: #ffffff;
+      border-color: #237847;
+      box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
+    }
+
+    .guides-nav-search-icon {
+      color: #237847;
+      font-size: 1rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .guides-nav-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: 'DM Sans', 'Manrope', sans-serif !important;
+      font-size: 0.95rem;
+      color: #1a251e;
+      padding: 8px 0;
+    }
+
+    .guides-nav-search-input::placeholder {
+      color: #7a8c80;
+    }
+
+    .guides-nav-clear-btn {
+      background: none;
+      border: none;
+      color: #8fa094;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-left: 6px;
+      border-radius: 50%;
+      display: none;
+      transition: color 0.2s ease;
+    }
+
+    .guides-nav-clear-btn:hover {
+      color: #237847;
+    }
+
+    .guides-nav-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 20px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      color: #1e6f43;
+      font-family: 'DM Sans', 'Manrope', sans-serif !important;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .guides-nav-reset-btn:hover {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .guides-nav-reset-btn.has-filters {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+    }
+
+    .guides-nav-reset-btn.has-filters:hover {
+      background: #1a5b35;
+      border-color: #1a5b35;
+    }
+
+    .guides-nav-reset-btn:focus-visible,
+    .guides-nav-clear-btn:focus-visible {
+      outline: 3px solid #b7deb8;
+      outline-offset: 2px;
+    }
+
+    .search-feedback-text {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #246b43;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+    }
+
    .guides-nav-grid {
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
     margin: 0;
     width: 100%;
 }
@@ -323,11 +463,16 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 9px 18px 9px 9px;
+      padding: 8px 16px 8px 8px;
       background: #edf7f0;
-      border: 1px solid #cce4d2;
+      border: 1.5px solid #cce4d2;
       border-radius: 9999px;
       text-decoration: none;
+      font-family: inherit;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      box-sizing: border-box;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
@@ -338,28 +483,38 @@
       box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
     }
 
+    .guide-nav-item.active {
+      background: #237847;
+      border-color: #237847;
+      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
+    }
+
     .guide-nav-icon {
-      width: 42px; height: 42px;
+      width: 40px; height: 40px;
       border-radius: 50%;
       background: #d1ecda;
       color: #1e6f43;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       line-height: 1;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .guide-nav-item:hover .guide-nav-icon { background: #1e6f43; color: #ffffff; }
+    .guide-nav-item:hover:not(.active) .guide-nav-icon { background: #1e6f43; color: #ffffff; }
+
+    .guide-nav-item.active .guide-nav-icon { background: #ffffff; color: #237847; }
 
     .guide-nav-label {
       font-family: 'DM Sans', 'Manrope', sans-serif !important;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: #1c2b20;
       white-space: nowrap;
     }
+
+    .guide-nav-item.active .guide-nav-label { color: #ffffff; }
 
     .guides-nav-strip i,
     .guides-nav-strip [class*="fa-"] {
@@ -816,7 +971,11 @@
       .paw-right-1 { right: 25px; top: 25px;    font-size: 34px; }
       .paw-right-2 { right: 65px; bottom: 14px; font-size: 24px; }
 
-      .guides-nav-strip { padding: 22px 18px; }
+      .guides-nav-strip { padding: 28px 18px 24px; border-radius: 24px; }
+      .guides-nav-search-row { flex-direction: column; align-items: stretch; gap: 10px; }
+      .guides-nav-reset-btn { width: 100%; min-height: 46px; }
+      .quick-nav-line { width: 34px; }
+      .quick-nav-badge { padding: 5px 12px; font-size: 0.68rem; letter-spacing: 0.9px; }
     }
 
     @media (max-width: 600px) {
@@ -850,17 +1009,17 @@
     <!-- HERO -->
     <section class="hero section-wrap" id="bird-training-hero">
         <div class="hero-copy">
-          <div class="bird-badge-strip">🐾 PETSATHI • BIRD BEHAVIOUR GUIDE</div>
+          <div class="bird-badge-strip"><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> PETSATHI &bull; BIRD BEHAVIOUR GUIDE</div>
           <h1>Every Chirp Has a <em>Meaning!</em></h1>
           <p>
             Discover how birds communicate, learn, play and bond.
             Get to know your feathered companion beyond the cage.
           </p>
           <div class="hero-actions">
-            <a class="button" href="#understanding-section">Explore Behaviour ↓</a>
-            <a class="button button-outline" href="../birds/index.html">Birds Home ↗</a>
+            <a class="button" href="#understanding-section">Explore Behaviour <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+            <a class="button button-outline" href="../birds/index.html">Birds Home <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </div>
-          <div class="hero-note">♥ &nbsp; Dedicated to happy wings, healthy habits, and lifelong feathered friendships.</div>
+          <div class="hero-note"><i class="fa-solid fa-heart" aria-hidden="true"></i> &nbsp; Dedicated to happy wings, healthy habits, and lifelong feathered friendships.</div>
         </div>
 
         <div class="hero-visual">
@@ -871,14 +1030,16 @@
             class="hero-photo"
             id="hero-bird-image">
          <div class="floating-card card-top">
+          <i class="fa-solid fa-feather-pointed" aria-hidden="true"></i>
           <span><b>Natural Instincts</b><small>Encourage healthy bird behaviour</small></span></div>
         <div class="floating-card card-bottom">
-          🕊️ <span><b>Trust & Bonding</b><small>Build trust through gentle care</small></span></div>
+          <i class="fa-solid fa-dove" aria-hidden="true"></i>
+          <span><b>Trust &amp; Bonding</b><small>Build trust through gentle care</small></span></div>
         </div>
     </section>
 
-<!-- QUICK NAVIGATION -->
-<div class="guides-nav-strip">
+<!-- QUICK NAVIGATION & FILTER -->
+<div class="guides-nav-strip" id="filter-controls-area">
   <div class="quick-nav-decor decor-top-left" aria-hidden="true">
     <i class="fa-solid fa-feather decor-paw decor-paw-1"></i>
     <i class="fa-solid fa-feather decor-paw decor-paw-2"></i>
@@ -893,78 +1054,115 @@
       <span class="quick-nav-line"></span>
       <div class="quick-nav-badge">
         <i class="fa-regular fa-compass" aria-hidden="true"></i>
-        <span>QUICK NAVIGATION</span>
+        <span>QUICK NAVIGATION &amp; FILTER</span>
       </div>
       <span class="quick-nav-line"></span>
     </div>
     <h3 class="quick-nav-title">Explore Dedicated <span>Behaviour Topics</span></h3>
   </div>
 
-  <div class="guides-nav-grid">
+  <div class="guides-nav-search-wrap">
+    <div class="guides-nav-search-row">
+      <div class="guides-nav-search-bar">
+        <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+        <input
+          type="text"
+          id="quick-behaviour-search"
+          class="guides-nav-search-input"
+          placeholder="Search bird behaviour, body language, stress signs, training..."
+          aria-label="Search Bird Behaviour Guide">
+        <button
+          id="clear-quick-search-btn"
+          class="guides-nav-clear-btn"
+          aria-label="Clear search input"
+          type="button">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <button
+        id="reset-quick-filters-btn"
+        class="guides-nav-reset-btn"
+        type="button"
+        aria-label="Reset search and filters">
+        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+        <span>Reset Filters</span>
+      </button>
+    </div>
+    <div id="quick-search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="guides-nav-grid" role="group" aria-label="Filter bird behaviour sections">
+
+    <button type="button" class="guide-nav-item quick-filter-btn active" data-section="all" aria-pressed="true">
+      <span class="guide-nav-icon">
+        <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+      </span>
+      <span class="guide-nav-label">All Topics</span>
+    </button>
 
     <!-- 1. Understanding Bird Behaviour -->
-    <a href="#understanding-section" class="guide-nav-item">
+    <button type="button" class="guide-nav-item quick-filter-btn" data-section="understanding-section" aria-pressed="false">
       <span class="guide-nav-icon">
         <i class="fa-solid fa-feather" aria-hidden="true"></i>
       </span>
       <span class="guide-nav-label">Understanding Behaviour</span>
-    </a>
+    </button>
 
     <!-- 2. Body Language -->
-    <a href="#body-lang-section" class="guide-nav-item">
+    <button type="button" class="guide-nav-item quick-filter-btn" data-section="body-lang-section" aria-pressed="false">
       <span class="guide-nav-icon">
         <i class="fa-solid fa-eye" aria-hidden="true"></i>
       </span>
       <span class="guide-nav-label">Body Language</span>
-    </a>
+    </button>
 
     <!-- 3. Bird Communication -->
-    <a href="#communication-section" class="guide-nav-item">
+    <button type="button" class="guide-nav-item quick-filter-btn" data-section="communication-section" aria-pressed="false">
       <span class="guide-nav-icon">
         <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
       </span>
       <span class="guide-nav-label">Bird Communication</span>
-    </a>
+    </button>
 
     <!-- 4. Social Behaviour -->
-    <a href="#social-section" class="guide-nav-item">
+    <button type="button" class="guide-nav-item quick-filter-btn" data-section="social-section" aria-pressed="false">
       <span class="guide-nav-icon">
         <i class="fa-solid fa-users" aria-hidden="true"></i>
       </span>
       <span class="guide-nav-label">Social Behaviour</span>
-    </a>
+    </button>
 
     <!-- 5. Common Bird Habits -->
-    <a href="#habits-section" class="guide-nav-item">
+    <button type="button" class="guide-nav-item quick-filter-btn" data-section="habits-section" aria-pressed="false">
       <span class="guide-nav-icon">
         <i class="fa-solid fa-leaf" aria-hidden="true"></i>
       </span>
       <span class="guide-nav-label">Common Bird Habits</span>
-    </a>
+    </button>
 
     <!-- 6. Stress & Anxiety -->
-    <a href="#stress-section" class="guide-nav-item">
+    <button type="button" class="guide-nav-item quick-filter-btn" data-section="stress-section" aria-pressed="false">
       <span class="guide-nav-icon">
         <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
       </span>
       <span class="guide-nav-label">Stress &amp; Anxiety</span>
-    </a>
+    </button>
 
     <!-- 7. Common Behaviour Problems -->
-    <a href="#problems-section" class="guide-nav-item">
+    <button type="button" class="guide-nav-item quick-filter-btn" data-section="problems-section" aria-pressed="false">
       <span class="guide-nav-icon">
         <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
       </span>
       <span class="guide-nav-label">Behaviour Problems</span>
-    </a>
+    </button>
 
     <!-- 8. Training & Enrichment -->
-    <a href="#training-enrichmant-section" class="guide-nav-item">
+    <button type="button" class="guide-nav-item quick-filter-btn" data-section="training-enrichmant-section" aria-pressed="false">
       <span class="guide-nav-icon">
         <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
       </span>
       <span class="guide-nav-label">Training &amp; Enrichment</span>
-    </a>
+    </button>
 
   </div>
 </div>
@@ -1219,6 +1417,9 @@
       </button>
       <button class="filter-btn" data-filter="instinct" aria-pressed="false">
         <i class="fa-solid fa-leaf" aria-hidden="true"></i> Natural Instinct
+      </button>
+      <button type="button" class="filter-btn" id="reset-filter-btn" aria-label="Reset habit filters">
+        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset
       </button>
     </div>
   </div>
@@ -1526,17 +1727,91 @@
   <script src="../../../js/main.js"></script>
 
   <script>
-    // ── Search & Filter Logic ────────────────────────────────────────────────
+    // ── Quick Navigation Search, Section Filter & Reset (matching dogs/food.html) ──
+    const quickSearchInput = document.getElementById('quick-behaviour-search');
+    const clearQuickSearchBtn = document.getElementById('clear-quick-search-btn');
+    const resetQuickFiltersBtn = document.getElementById('reset-quick-filters-btn');
+    const quickFilterBtns = Array.from(document.querySelectorAll('.quick-filter-btn'));
+    const quickSearchFeedback = document.getElementById('quick-search-feedback');
+    const behaviourSections = Array.from(document.querySelectorAll('main > section[id]'));
+
+    // ── Habits Section Search & Filter Logic ──────────────────────────────────────
     const searchInput = document.getElementById('behaviour-search');
-    const filterBtns = document.querySelectorAll('.filter-btn');
+    const filterBtns = Array.from(document.querySelectorAll('.filter-pills-row .filter-btn[data-filter]'));
     const cards = document.querySelectorAll('#behaviour-cards-grid .beh-card');
     const noResultsMsg = document.getElementById('no-results-msg');
     const resetFilterBtn = document.getElementById('reset-filter-btn');
 
+    let activeQuickSection = 'all';
+    let quickQuery = '';
     let activeFilter = 'all';
 
+    function applyQuickNavFilters() {
+      const q = quickQuery.trim().toLowerCase();
+      let matchedItems = 0;
+
+      behaviourSections.forEach(sec => {
+        if (sec.id === 'bird-training-hero') return;
+        const secId = sec.id || '';
+        const matchesSection = activeQuickSection === 'all' || secId === activeQuickSection;
+        const items = Array.from(sec.querySelectorAll('.info-card, .beh-card'));
+
+        if (!matchesSection) {
+          sec.style.display = 'none';
+          return;
+        }
+
+        if (!q) {
+          sec.style.display = '';
+          if (secId !== 'habits-section') {
+            items.forEach(el => { el.style.display = ''; });
+          }
+          matchedItems += items.length || 1;
+          return;
+        }
+
+        let secVisible = 0;
+        if (items.length > 0) {
+          items.forEach(el => {
+            const hit = el.textContent.toLowerCase().includes(q);
+            el.style.display = hit ? '' : 'none';
+            if (hit) {
+              secVisible++;
+              matchedItems++;
+            }
+          });
+          sec.style.display = secVisible > 0 ? '' : 'none';
+        } else {
+          const hit = sec.textContent.toLowerCase().includes(q);
+          sec.style.display = hit ? '' : 'none';
+          if (hit) matchedItems++;
+        }
+      });
+
+      if (quickSearchFeedback) {
+        if (q || activeQuickSection !== 'all') {
+          quickSearchFeedback.style.display = 'block';
+          quickSearchFeedback.textContent =
+            matchedItems === 0
+              ? `No topics found matching "${q || activeQuickSection}". Try a different keyword or reset filters.`
+              : `Showing ${matchedItems} matching behaviour item${matchedItems === 1 ? '' : 's'}.`;
+        } else {
+          quickSearchFeedback.style.display = 'none';
+          quickSearchFeedback.textContent = '';
+        }
+      }
+
+      if (clearQuickSearchBtn) {
+        clearQuickSearchBtn.style.display = q ? 'block' : 'none';
+      }
+
+      if (resetQuickFiltersBtn) {
+        resetQuickFiltersBtn.classList.toggle('has-filters', Boolean(q) || activeQuickSection !== 'all' || Boolean(searchInput && searchInput.value.trim()) || activeFilter !== 'all');
+      }
+    }
+
     function applyFilters() {
-      const query = (searchInput.value || '').trim().toLowerCase();
+      const query = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
       let visibleCount = 0;
 
       cards.forEach(card => {
@@ -1557,6 +1832,77 @@
       if (noResultsMsg) {
         noResultsMsg.style.display = visibleCount === 0 ? 'block' : 'none';
       }
+
+      if (resetQuickFiltersBtn) {
+        resetQuickFiltersBtn.classList.toggle('has-filters', Boolean(quickQuery.trim()) || activeQuickSection !== 'all' || Boolean(query) || activeFilter !== 'all');
+      }
+    }
+
+    function resetAllBehaviourFilters() {
+      activeQuickSection = 'all';
+      quickQuery = '';
+      if (quickSearchInput) quickSearchInput.value = '';
+      quickFilterBtns.forEach(btn => {
+        const isAll = btn.getAttribute('data-section') === 'all';
+        btn.classList.toggle('active', isAll);
+        btn.setAttribute('aria-pressed', String(isAll));
+      });
+
+      if (searchInput) searchInput.value = '';
+      activeFilter = 'all';
+      filterBtns.forEach(b => {
+        const isAll = b.dataset.filter === 'all';
+        b.classList.toggle('active', isAll);
+        b.setAttribute('aria-pressed', String(isAll));
+      });
+
+      behaviourSections.forEach(sec => {
+        sec.style.display = '';
+        sec.querySelectorAll('.info-card, .beh-card').forEach(el => {
+          el.style.display = '';
+        });
+      });
+
+      applyFilters();
+      applyQuickNavFilters();
+    }
+
+    quickFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeQuickSection = btn.getAttribute('data-section') || 'all';
+        quickFilterBtns.forEach(b => {
+          const isActive = b === btn;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-pressed', String(isActive));
+        });
+        applyQuickNavFilters();
+        if (activeQuickSection !== 'all') {
+          const targetSection = document.getElementById(activeQuickSection);
+          if (targetSection) {
+            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+
+    if (quickSearchInput) {
+      quickSearchInput.addEventListener('input', (e) => {
+        quickQuery = e.target.value;
+        applyQuickNavFilters();
+      });
+    }
+
+    if (clearQuickSearchBtn && quickSearchInput) {
+      clearQuickSearchBtn.addEventListener('click', () => {
+        quickSearchInput.value = '';
+        quickQuery = '';
+        applyQuickNavFilters();
+        quickSearchInput.focus();
+      });
+    }
+
+    if (resetQuickFiltersBtn) {
+      resetQuickFiltersBtn.addEventListener('click', resetAllBehaviourFilters);
     }
 
     filterBtns.forEach(btn => {
