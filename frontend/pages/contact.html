@@ -12,332 +12,408 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Core PetSathi Stylesheets -->
+  <!-- Core & Contact Stylesheets -->
   <link rel="stylesheet" href="../css/global.css">
-  <link rel="stylesheet" href="../css/home.css">
   <link rel="stylesheet" href="../css/contact.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
-  <svg class="icon-sprite" aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
-    <symbol id="icon-paw" viewBox="0 0 24 24"><ellipse cx="7" cy="8" rx="2.1" ry="3"/><ellipse cx="12" cy="5.8" rx="2.1" ry="3"/><ellipse cx="17" cy="8" rx="2.1" ry="3"/><path d="M12 10.2c-4.2 0-7.3 3.2-7.3 6.4 0 2.2 1.7 3.4 3.5 3.4 1.2 0 2.4-.8 3.8-.8s2.6.8 3.8.8c1.8 0 3.5-1.2 3.5-3.4 0-3.2-3.1-6.4-7.3-6.4Z"/></symbol>
-    <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="M13.2 2 4.8 13h6l-.9 9 8.3-12h-6Z"/></symbol>
-    <symbol id="icon-dog" viewBox="0 0 24 24"><path d="M8 8V5l3 2h2l3-2v3l3 2v5l-3 5H8l-3-5v-5l3-2Zm2.5 5a1 1 0 1 0 0 .1Zm5 0a1 1 0 1 0 0 .1Zm-5.7 3.5h4.4c-.7 1.4-1.6 2-2.2 2s-1.5-.6-2.2-2Z"/></symbol>
-    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 21S3 15.6 3 8.7A5.1 5.1 0 0 1 12 6.7a5.1 5.1 0 0 1 9 2c0 6.9-9 12.3-9 12.3Z"/></symbol>
-    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4.2 4.2L19 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-    <symbol id="icon-envelope" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-    <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M7 3H3l1 4c1.6 5.9 7.1 11.4 13 13l4 1v-4l-5-2-2 2c-3-1.6-5.4-4-7-7l2-2Z"/></symbol>
-    <symbol id="icon-location" viewBox="0 0 24 24"><path d="M12 22s7-7.2 7-13A7 7 0 0 0 5 9c0 5.8 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5" fill="white"/></symbol>
-    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="icon-warning" viewBox="0 0 24 24"><path d="M12 3 22 20H2L12 3Z"/><path d="M12 8v6" stroke="white" stroke-width="2"/><circle cx="12" cy="17" r="1" fill="white"/></symbol>
-    <symbol id="icon-github" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94A3.86 3.86 0 0 1 6.08 8.5c-.1-.25-.44-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.49c.85 0 1.71.11 2.51.33 1.91-1.29 2.74-1.02 2.74-1.02.55 1.38.21 2.4.1 2.65a3.86 3.86 0 0 1 1.03 2.68c0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
-    <symbol id="icon-x" viewBox="0 0 24 24"><path d="M4 4h4.8l11.2 16h-4.8L4 4Zm2.4 1.8 11 12.4h1.2L7.6 5.8H6.4Z"/></symbol>
-    <symbol id="icon-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1"/></symbol>
-    <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M5 8.5H2V22h3V8.5ZM3.5 3A1.75 1.75 0 1 0 3.5 6.5 1.75 1.75 0 0 0 3.5 3ZM22 14.2c0-4.1-2.2-6-5.1-6-2.3 0-3.4 1.3-4 2.2V8.5H9.8V22h3.1v-7c0-1.8.8-3.2 2.5-3.2 1.6 0 1.8 1.5 1.8 3.1V22H22v-7.8Z"/></symbol>
-  </svg>
-
-  <!-- ========================================================
-       1. PETSATHI HEADER & NAVIGATION
-       ======================================================== -->
+  <!-- Shared PetSathi Header -->
   <div id="header"></div>
 
-  <!-- ========================================================
-       2. BREADCRUMBS
-       ======================================================== -->
-  <nav class="contact-breadcrumb" aria-label="Breadcrumb">
-    <a href="../../index.html">Home</a>
-    <span class="separator">/</span>
-    <span class="current">Contact Us</span>
-  </nav>
-
-  <main>
-    <!-- ========================================================
-         3. CONTACT HERO SECTION
-         ======================================================== -->
-    <section class="contact-hero">
-      <div class="contact-hero-inner">
-        <div class="eyebrow">
-          <svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-paw"></use></svg>
-          <span>PetSathi • GET IN TOUCH</span>
+  <main class="contact-page">
+    <!-- ====================================================================
+         1. HERO SECTION (Eyebrow + Black/Green H1 + Circle Backdrop Visual)
+         ==================================================================== -->
+    <section class="contact-hero section-wrap" aria-labelledby="contactHeroHeading">
+      <div class="hero-copy">
+        <div class="contact-hero-eyebrow">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+          <span>PETSATHI &bull; COMMUNITY SUPPORT</span>
         </div>
 
-        <h1>We're here for you and your <em>furry friends.</em></h1>
+        <h1 id="contactHeroHeading">Get in Touch <em>with PetSathi.</em></h1>
 
-        <p>
-          Have questions about pet care, want to learn more about walking companions, or wish to share feedback about the platform? Reach out anytime—our friendly community team is always excited to assist you and your pets.
+        <p class="contact-hero-lead">
+          Have questions about daily pet care, finding a trusted walking companion, or contributing to our open-source pet community? Send us a message or connect directly—we are always glad to help you and your furry friends.
         </p>
 
-        <!-- Key Highlights -->
-        <div class="contact-hero-pills">
-          <div class="contact-pill">
-            <svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-bolt"></use></svg>
-            <span>Quick Replies (Within 24 Hours)</span>
-          </div>
-          <div class="contact-pill">
-            <svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-dog"></use></svg>
-            <span>Dedicated Pet Care Support</span>
-          </div>
-          <div class="contact-pill">
-            <svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-heart"></use></svg>
-            <span>100% Free &amp; Open Source</span>
-          </div>
+        <div class="contact-hero-actions">
+          <a href="#contact-form-section" class="button">
+            <span>Send a Message</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <a href="faq.html" class="button button-outline">
+            <span>Browse FAQs</span>
+          </a>
+        </div>
+
+        <p class="contact-hero-note">
+          <i class="fa-solid fa-heart" aria-hidden="true"></i>
+          <span>Dedicated to happy paws and caring community support.</span>
+        </p>
+      </div>
+
+      <div class="contact-visual">
+        <div class="contact-visual-circle" aria-hidden="true"></div>
+        <img
+          src="../assets/images/cats/cat-purring.jpg"
+          alt="Happy cat relaxing comfortably—PetSathi community support"
+          class="contact-photo"
+        >
+
+        <div class="contact-floating-card contact-card-top">
+          <span class="floating-icon sun" aria-hidden="true">
+            <i class="fa-solid fa-bolt"></i>
+          </span>
+          <span>
+            <b>Quick Replies</b>
+            <small>Within 12–24 hours</small>
+          </span>
+        </div>
+
+        <div class="contact-floating-card contact-card-bottom">
+          <span class="floating-icon paw" aria-hidden="true">
+            <i class="fa-solid fa-paw"></i>
+          </span>
+          <span>
+            <b>Care. Connect. Support.</b>
+            <small>100% free &amp; open source</small>
+          </span>
         </div>
       </div>
     </section>
 
-    <!-- ========================================================
-         4. MAIN CONTACT CONTENT (FORM + INFO GRID)
-         ======================================================== -->
-    <section class="section-wrap contact-section">
-      <div class="contact-grid">
+    <!-- ====================================================================
+         2. DIRECT CONTACT CHANNELS SECTION
+         ==================================================================== -->
+    <section class="contact-channels-section" aria-labelledby="contactCardsHeading">
+      <div class="section-wrap">
+        <div class="contact-section-header">
+          <svg class="wave-decor wave-tl" viewBox="0 0 240 130" fill="none" aria-hidden="true">
+            <path d="M0 0 H240 C175 26 125 42 88 48 C50 54 22 86 6 108 C2 118 0 124 0 130 Z" fill="#f7fbf4" />
+          </svg>
+          <svg class="wave-decor wave-br" viewBox="0 0 240 130" fill="none" aria-hidden="true">
+            <path d="M240 130 H0 C65 104 115 88 152 82 C190 76 218 44 234 22 C238 12 240 6 240 0 Z" fill="#f7fbf4" />
+          </svg>
 
-        <!-- ====================================================
-             LEFT COLUMN: CONTACT FORM CARD
-             ==================================================== -->
-        <article class="contact-form-card">
-          <div class="contact-card-header">
-            <span class="card-tag">SEND US A MESSAGE</span>
-            <h2>How can we help today?</h2>
-            <p>
-              Fill out the details below and we will get back to you promptly. All fields marked with <span style="color: var(--contact-error);">*</span> are required.
+          <div class="header-paw paw-l1" aria-hidden="true"><i class="fa-solid fa-paw"></i></div>
+          <div class="header-paw paw-l2" aria-hidden="true"><i class="fa-solid fa-paw"></i></div>
+          <div class="header-paw paw-r1" aria-hidden="true"><i class="fa-solid fa-paw"></i></div>
+          <div class="header-paw paw-r2" aria-hidden="true"><i class="fa-solid fa-paw"></i></div>
+
+          <div class="header-stack">
+            <span class="header-pill">
+              <i class="fa-solid fa-paw" aria-hidden="true"></i>
+              <span>DIRECT CHANNELS</span>
+            </span>
+
+            <h2 id="contactCardsHeading" class="header-title">
+              <svg class="heading-rays" viewBox="0 0 22 28" fill="none" aria-hidden="true">
+                <line x1="18" y1="5" x2="6" y2="2" stroke="#5c946e" stroke-width="2" stroke-linecap="round" />
+                <line x1="18" y1="14" x2="4" y2="14" stroke="#5c946e" stroke-width="2" stroke-linecap="round" />
+                <line x1="18" y1="23" x2="6" y2="26" stroke="#5c946e" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <span>Reach Out to Our <em>Team</em></span>
+              <svg class="heading-rays" viewBox="0 0 22 28" fill="none" aria-hidden="true">
+                <line x1="4" y1="5" x2="16" y2="2" stroke="#5c946e" stroke-width="2" stroke-linecap="round" />
+                <line x1="4" y1="14" x2="18" y2="14" stroke="#5c946e" stroke-width="2" stroke-linecap="round" />
+                <line x1="4" y1="23" x2="16" y2="26" stroke="#5c946e" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </h2>
+
+            <p class="header-subtitle">
+              Choose the channel that works best for you—whether by email, helpline, or our open-source community hub.
             </p>
           </div>
+        </div>
 
-          <!-- Dynamic Success Message Banner (Visible after valid submission) -->
-          <div class="contact-success-banner" id="contactSuccessBanner" role="status" aria-live="polite">
-            <div class="contact-success-icon" aria-hidden="true"><svg class="inline-icon" viewBox="0 0 24 24"><use href="#icon-check"></use></svg></div>
-            <h3>Message Sent Successfully!</h3>
-            <p id="successDetails">
-              Thank you for reaching out to PetSathi! We have received your message and will reply to your email address within 24 hours.
-            </p>
-            <button type="button" class="button button-small" id="sendAnotherBtn">
-              Send Another Note <svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-paw"></use></svg>
-            </button>
-          </div>
-
-          <!-- The Contact Form -->
-          <form class="contact-form" id="contactForm" novalidate>
-
-            <!-- Full Name -->
-            <div class="form-group" id="groupFullName">
-              <label for="fullName">
-                <span>Full Name <span class="required-star">*</span></span>
-                <span class="label-hint">First &amp; last name</span>
-              </label>
-              <input
-                type="text"
-                id="fullName"
-                name="fullName"
-                class="form-control"
-                placeholder="e.g. Ananya Sharma"
-                autocomplete="name"
-                required
-                aria-describedby="nameError"
-              >
-              <span class="field-error" id="nameError" role="alert"></span>
-            </div>
-
-            <!-- Email Address -->
-            <div class="form-group" id="groupEmail">
-              <label for="email">
-                <span>Email Address <span class="required-star">*</span></span>
-                <span class="label-hint">We'll reply here</span>
-              </label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                class="form-control"
-                placeholder="e.g. ananya@example.com"
-                autocomplete="email"
-                required
-                aria-describedby="emailError"
-              >
-              <span class="field-error" id="emailError" role="alert"></span>
-            </div>
-
-            <!-- Subject -->
-            <div class="form-group" id="groupSubject">
-              <label for="subject">
-                <span>Subject <span class="required-star">*</span></span>
-                <span class="label-hint">Topic of inquiry</span>
-              </label>
-              <select
-                id="subject"
-                name="subject"
-                class="form-control"
-                required
-                aria-describedby="subjectError"
-              >
-                <option value="" disabled selected>Select a topic...</option>
-                <option value="General Inquiry">General Question about PetSathi</option>
-                <option value="Find a Walker">Finding a Pet Walker or Caregiver</option>
-                <option value="Care Advice">Pet Care, Nutrition &amp; Behaviour</option>
-                <option value="Volunteer">Volunteer or Contributor Inquiry</option>
-                <option value="Feedback">Platform Feedback or Feature Idea</option>
-                <option value="Other">Other Inquiries</option>
-              </select>
-              <span class="field-error" id="subjectError" role="alert"></span>
-            </div>
-
-            <!-- Message -->
-            <div class="form-group" id="groupMessage">
-              <label for="message">
-                <span>Your Message <span class="required-star">*</span></span>
-                <span class="label-hint">Tell us how we can help</span>
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                class="form-control"
-                rows="5"
-                placeholder="Share your pet questions, thoughts, or suggestions..."
-                required
-                aria-describedby="messageError"
-              ></textarea>
-              <div class="char-counter-wrap">
-                <span><span id="charCount">0</span> / 1000 characters</span>
-              </div>
-              <span class="field-error" id="messageError" role="alert"></span>
-            </div>
-
-            <!-- Submit Button Action -->
-            <div class="form-action">
-              <button type="submit" class="contact-submit-btn" id="submitBtn">
-                <span>Send Message <svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-paw"></use></svg> <svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
-              </button>
-
-              <div class="form-disclaimer">
-                <span><svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-lock"></use></svg> Your contact details are kept private and never shared.</span>
-              </div>
-            </div>
-
-          </form>
-        </article>
-
-        <!-- ====================================================
-             RIGHT COLUMN: CONTACT DETAILS & CHANNELS
-             ==================================================== -->
-        <div class="contact-info-column">
-
-          <!-- Direct Contact Channels -->
+        <div class="contact-cards-grid">
           <article class="contact-info-card">
-            <h3>Contact Information</h3>
-            <p>Prefer direct communication? Reach our team through any of the channels below:</p>
-
-            <div class="contact-items-list">
-              <!-- Email -->
-              <div class="contact-item">
-                <div class="contact-item-icon" aria-hidden="true"><svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-envelope"></use></svg></div>
-                <div class="contact-item-details">
-                  <span class="contact-item-label">Email Support</span>
-                  <a href="mailto:support@petsathi.org" class="contact-item-value">support@petsathi.org</a>
-                  <span class="contact-item-hint">Typical reply within 12–24 hours</span>
-                </div>
-              </div>
-
-              <!-- Phone / WhatsApp -->
-              <div class="contact-item">
-                <div class="contact-item-icon" aria-hidden="true"><svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-phone"></use></svg></div>
-                <div class="contact-item-details">
-                  <span class="contact-item-label">Helpline &amp; WhatsApp</span>
-                  <a href="tel:+919876543210" class="contact-item-value">+91 98765 43210</a>
-                  <span class="contact-item-hint">Available Mon – Sat, 9:00 AM – 7:00 PM IST</span>
-                </div>
-              </div>
-
-              <!-- Location -->
-              <div class="contact-item">
-                <div class="contact-item-icon" aria-hidden="true"><svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-location"></use></svg></div>
-                <div class="contact-item-details">
-                  <span class="contact-item-label">Community Hub</span>
-                  <span class="contact-item-value">Maharashtra, India</span>
-                  <span class="contact-item-hint">Open Source Initiative • NSoC Winter Edition</span>
-                </div>
-              </div>
-
-              <!-- Operating Hours -->
-              <div class="contact-item">
-                <div class="contact-item-icon" aria-hidden="true"><svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg></div>
-                <div class="contact-item-details">
-                  <span class="contact-item-label">Operating Hours</span>
-                  <span class="contact-item-value">Mon – Sat: 9:00 AM – 7:00 PM</span>
-                  <span class="contact-item-hint">Sunday: Volunteer emergency responses only</span>
-                </div>
-              </div>
+            <div class="contact-card-icon" aria-hidden="true">
+              <i class="fa-solid fa-envelope"></i>
             </div>
+            <h3>Email Support</h3>
+            <p class="contact-card-desc">For general questions, pet care inquiries, and platform feedback.</p>
+            <a href="mailto:support@petsathi.org" class="contact-card-link">support@petsathi.org</a>
+            <span class="contact-card-meta">Typical reply within 12–24 hours</span>
           </article>
 
-          <!-- Social Media Channels -->
-          <article class="contact-social-card">
-            <h3>Follow &amp; Connect</h3>
-            <p>Join the PetSathi online community for pet care tips, adorable stories, and open-source updates:</p>
-
-            <div class="social-links-grid">
-              <a href="https://github.com/Riya-Kharade/PetSathi" target="_blank" rel="noopener noreferrer" class="social-button" aria-label="PetSathi GitHub repository">
-                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-github"></use></svg>
-                <span>GitHub</span>
-              </a>
-
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-button" aria-label="PetSathi Twitter page">
-                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-x"></use></svg>
-                <span>Twitter / X</span>
-              </a>
-
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-button" aria-label="PetSathi Instagram page">
-                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-instagram"></use></svg>
-                <span>Instagram</span>
-              </a>
-
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-button" aria-label="PetSathi LinkedIn page">
-                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-linkedin"></use></svg>
-                <span>LinkedIn</span>
-              </a>
+          <article class="contact-info-card">
+            <div class="contact-card-icon" aria-hidden="true">
+              <i class="fa-solid fa-phone"></i>
             </div>
+            <h3>Helpline &amp; WhatsApp</h3>
+            <p class="contact-card-desc">Connect directly with our community coordinators for assistance.</p>
+            <a href="tel:+919876543210" class="contact-card-link">+91 98765 43210</a>
+            <span class="contact-card-meta">Direct voice &amp; WhatsApp support</span>
           </article>
 
-          <!-- Emergency Veterinary Notice -->
-          <aside class="emergency-card" role="note">
-            <div class="emergency-icon" aria-hidden="true"><svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-warning"></use></svg></div>
-            <div>
-              <h4>Medical Emergency Notice</h4>
+          <article class="contact-info-card">
+            <div class="contact-card-icon" aria-hidden="true">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <h3>Community Hub</h3>
+            <p class="contact-card-desc">Built openly with pet lovers and contributors across the region.</p>
+            <span class="contact-card-value">Maharashtra, India</span>
+            <span class="contact-card-meta">Open Source Initiative &bull; NSoC</span>
+          </article>
+
+          <article class="contact-info-card">
+            <div class="contact-card-icon" aria-hidden="true">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <h3>Support Availability</h3>
+            <p class="contact-card-desc">Our volunteer team monitors messages during regular hours.</p>
+            <span class="contact-card-value">Mon – Sat: 9:00 AM – 7:00 PM</span>
+            <span class="contact-card-meta">IST &bull; Limited Sunday coverage</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. MESSAGE FORM & COMMUNITY SIDEBAR SECTION
+         ==================================================================== -->
+    <section class="contact-workspace-section" id="contact-form-section" aria-labelledby="contactFormHeading">
+      <div class="section-wrap">
+        <div class="contact-section-header">
+          <svg class="wave-decor wave-tl" viewBox="0 0 240 130" fill="none" aria-hidden="true">
+            <path d="M0 0 H240 C175 26 125 42 88 48 C50 54 22 86 6 108 C2 118 0 124 0 130 Z" fill="#f7fbf4" />
+          </svg>
+          <svg class="wave-decor wave-br" viewBox="0 0 240 130" fill="none" aria-hidden="true">
+            <path d="M240 130 H0 C65 104 115 88 152 82 C190 76 218 44 234 22 C238 12 240 6 240 0 Z" fill="#f7fbf4" />
+          </svg>
+
+          <div class="header-paw paw-l1" aria-hidden="true"><i class="fa-solid fa-paw"></i></div>
+          <div class="header-paw paw-l2" aria-hidden="true"><i class="fa-solid fa-paw"></i></div>
+          <div class="header-paw paw-r1" aria-hidden="true"><i class="fa-solid fa-paw"></i></div>
+          <div class="header-paw paw-r2" aria-hidden="true"><i class="fa-solid fa-paw"></i></div>
+
+          <div class="header-stack">
+            <span class="header-pill">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+              <span>SEND US A MESSAGE</span>
+            </span>
+
+            <h2 id="contactFormHeading" class="header-title">
+              <svg class="heading-rays" viewBox="0 0 22 28" fill="none" aria-hidden="true">
+                <line x1="18" y1="5" x2="6" y2="2" stroke="#5c946e" stroke-width="2" stroke-linecap="round" />
+                <line x1="18" y1="14" x2="4" y2="14" stroke="#5c946e" stroke-width="2" stroke-linecap="round" />
+                <line x1="18" y1="23" x2="6" y2="26" stroke="#5c946e" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <span>How Can We <em>Help Today?</em></span>
+              <svg class="heading-rays" viewBox="0 0 22 28" fill="none" aria-hidden="true">
+                <line x1="4" y1="5" x2="16" y2="2" stroke="#5c946e" stroke-width="2" stroke-linecap="round" />
+                <line x1="4" y1="14" x2="18" y2="14" stroke="#5c946e" stroke-width="2" stroke-linecap="round" />
+                <line x1="4" y1="23" x2="16" y2="26" stroke="#5c946e" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </h2>
+
+            <p class="header-subtitle">
+              Fill out the details below and our community team will get back to you promptly.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left Column: Contact Form Card -->
+          <article class="contact-form-card">
+            <div class="contact-card-header">
+              <span class="card-tag">Message Form</span>
+              <h3>Write to Our Team</h3>
               <p>
-                PetSathi provides general care guidance and walking connections. In case of acute health crises, accidents, or toxic ingestion, please contact a licensed veterinarian or emergency animal hospital immediately.
+                All fields marked with <span class="required-star" aria-hidden="true">*</span> are required.
               </p>
             </div>
+
+            <!-- Dynamic Success Message Banner -->
+            <div class="contact-success-banner" id="contactSuccessBanner" role="status" aria-live="polite">
+              <div class="contact-success-icon" aria-hidden="true">
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <h3>Message Sent Successfully!</h3>
+              <p id="successDetails">
+                Thank you for reaching out to PetSathi! We have received your message and will reply to your email address within 24 hours.
+              </p>
+              <button type="button" class="button button-small" id="sendAnotherBtn">
+                <span>Send Another Note</span>
+                <i class="fa-solid fa-paw" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <!-- Contact Form -->
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-row-two">
+                <div class="form-group" id="groupFullName">
+                  <label for="fullName">
+                    <span>Full Name <span class="required-star">*</span></span>
+                    <span class="label-hint">First &amp; last name</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    class="form-control"
+                    placeholder="e.g. Ananya Sharma"
+                    autocomplete="name"
+                    required
+                    aria-describedby="nameError"
+                  >
+                  <span class="field-error" id="nameError" role="alert"></span>
+                </div>
+
+                <div class="form-group" id="groupEmail">
+                  <label for="email">
+                    <span>Email Address <span class="required-star">*</span></span>
+                    <span class="label-hint">We'll reply here</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form-control"
+                    placeholder="e.g. ananya@example.com"
+                    autocomplete="email"
+                    required
+                    aria-describedby="emailError"
+                  >
+                  <span class="field-error" id="emailError" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-group" id="groupSubject">
+                <label for="subject">
+                  <span>Subject <span class="required-star">*</span></span>
+                  <span class="label-hint">Topic of inquiry</span>
+                </label>
+                <select
+                  id="subject"
+                  name="subject"
+                  class="form-control"
+                  required
+                  aria-describedby="subjectError"
+                >
+                  <option value="" disabled selected>Select a topic...</option>
+                  <option value="General Inquiry">General Question about PetSathi</option>
+                  <option value="Find a Walker">Finding a Pet Walker or Caregiver</option>
+                  <option value="Care Advice">Pet Care, Nutrition &amp; Behaviour</option>
+                  <option value="Volunteer">Volunteer or Contributor Inquiry</option>
+                  <option value="Feedback">Platform Feedback or Feature Idea</option>
+                  <option value="Other">Other Inquiries</option>
+                </select>
+                <span class="field-error" id="subjectError" role="alert"></span>
+              </div>
+
+              <div class="form-group" id="groupMessage">
+                <label for="message">
+                  <span>Your Message <span class="required-star">*</span></span>
+                  <span class="label-hint">Tell us how we can help</span>
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  class="form-control"
+                  rows="5"
+                  maxlength="1000"
+                  placeholder="Share your pet questions, thoughts, or suggestions..."
+                  required
+                  aria-describedby="messageError"
+                ></textarea>
+                <div class="char-counter-wrap">
+                  <span><span id="charCount">0</span> / 1000 characters</span>
+                </div>
+                <span class="field-error" id="messageError" role="alert"></span>
+              </div>
+
+              <div class="form-action">
+                <button type="submit" class="button contact-submit-btn" id="submitBtn">
+                  <span>Send Message</span>
+                  <i class="fa-solid fa-paw" aria-hidden="true"></i>
+                  <span aria-hidden="true">&#8599;</span>
+                </button>
+
+                <p class="form-disclaimer">
+                  <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                  <span>Your contact details are kept private and never shared.</span>
+                </p>
+              </div>
+            </form>
+          </article>
+
+          <!-- Right Column: Social Links & Veterinary Emergency Notice -->
+          <aside class="contact-sidebar" aria-label="Additional contact resources">
+            <article class="contact-social-card">
+              <h3>Follow &amp; Connect</h3>
+              <p>Join the PetSathi online community for pet care tips, adorable stories, and open-source updates:</p>
+
+              <div class="social-links-grid">
+                <a href="https://github.com/Riya-Kharade/PetSathi" target="_blank" rel="noopener noreferrer" class="social-button" aria-label="PetSathi GitHub repository">
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  <span>GitHub</span>
+                </a>
+
+                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-button" aria-label="PetSathi Twitter page">
+                  <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+                  <span>Twitter / X</span>
+                </a>
+
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-button" aria-label="PetSathi Instagram page">
+                  <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                  <span>Instagram</span>
+                </a>
+
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-button" aria-label="PetSathi LinkedIn page">
+                  <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+            </article>
+
+            <div class="emergency-card" role="note">
+              <div class="emergency-icon" aria-hidden="true">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+              </div>
+              <div>
+                <h4>Medical Emergency Notice</h4>
+                <p>
+                  PetSathi provides general care guidance and walking connections. In case of acute health crises, accidents, or toxic ingestion, please contact a licensed veterinarian or emergency animal hospital immediately.
+                </p>
+              </div>
+            </div>
           </aside>
-
         </div>
-
       </div>
     </section>
 
-    <!-- Quick Helpful Links CTA -->
-    <section class="cta section-wrap">
-      <div>
-        <div class="eyebrow">PET CARE &amp; COMMUNITY</div>
-        <h2>Looking for <em>instant answers?</em></h2>
-        <p>
-          Check out our pet care guides or explore our community story to find tips for dogs, cats, birds, rabbits, and aquarium fish.
-        </p>
-      </div>
-      <div class="cta-actions">
-        <a href="pets/index.html" class="button button-light">
-          Explore Pet Care
-        </a>
-        <a href="about.html" class="button button-outline">
-          About PetSathi
-        </a>
+    <!-- ====================================================================
+         4. CTA SECTION (Matches Reference: Two-Tone H2 + White & Outlined Buttons)
+         ==================================================================== -->
+    <section class="contact-cta-section" aria-labelledby="faqHelpHeading">
+      <div class="section-wrap">
+        <div class="contact-cta-box">
+          <div class="contact-cta-copy">
+            <span class="cta-kicker">NEED QUICK ANSWERS?</span>
+            <h2 id="faqHelpHeading">Looking for Quick <em>Answers?</em></h2>
+            <p>
+              Before reaching out to support, browse our Frequently Asked Questions or explore our pet care guides for instant tips on daily walks, nutrition, and wellness.
+            </p>
+          </div>
+
+          <div class="contact-cta-actions">
+            <a href="faq.html" class="button button-cta-white">
+              <span>Visit FAQs</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+            <a href="pets/index.html" class="button button-cta-outline">
+              <span>Explore Pet Care</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
-  </main>
-
-  <!-- ========================================================
-       5. PETSATHI FOOTER
-       ======================================================== -->
+  <!-- Shared PetSathi Footer -->
   <div id="footer"></div>
 
   <!-- Scripts -->
