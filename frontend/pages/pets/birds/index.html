@@ -376,7 +376,7 @@
       display: grid;
       place-items: center;
       font-size: 1.4rem;
-      margin-bottom: 18px;
+      margin: 0 auto 18px;
     }
 
     .quick-info-icon-wrap i {
@@ -398,9 +398,15 @@
     }
 
     .quick-info-card h3 {
+      font-family: "Times New Roman", Times, serif;
       font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -1px;
       margin: 0 0 12px;
       color: var(--ink);
+      text-align: center;
+      white-space: nowrap;
     }
 
     .quick-info-card p {
@@ -408,6 +414,7 @@
       line-height: 1.65;
       margin: 0 0 16px;
       color: var(--muted);
+      text-align: center;
     }
 
     .quick-info-list {
@@ -1129,17 +1136,6 @@
       }
     }
 
-    /* Keep the longer first card title on a single line at desktop widths so
-         it aligns with the titles of the other two cards */
-    @media (min-width: 1200px) {
-      #info-companionship h3 {
-        font-size: 1.07rem;
-        /* keep the same line box height as the other card titles */
-        line-height: calc(1.25rem * 1.16);
-        letter-spacing: -0.01em;
-      }
-    }
-
     /* Specific adjustments for 6-card grid */
     .bird-card-media {
       height: 200px;
@@ -1547,7 +1543,7 @@
             <div class="quick-info-icon-wrap">
               <i class="fa-solid fa-dove" aria-hidden="true"></i>
             </div>
-            <h3>Why Birds Make Wonderful Companions</h3>
+            <h3>Joyful Bird Companions</h3>
             <p>
               Birds offer melodious charm, sharp intelligence, and deep social
               bonding in the home.
@@ -1580,7 +1576,7 @@
             <div class="quick-info-icon-wrap">
               <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
             </div>
-            <h3>Daily Avian Care Checklist</h3>
+            <h3>Daily Avian Checklist</h3>
             <p>
               Daily observation and dedicated maintenance ensure your bird
               stays healthy, alert, and active.
@@ -1614,7 +1610,7 @@
             <div class="quick-info-icon-wrap">
               <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
             </div>
-            <h3>Creating a Safe Home Environment</h3>
+            <h3>Safe Bird Home Setup</h3>
             <p>
               Birds have delicate respiratory systems and require a
               well-protected living space free of airborne toxins.
