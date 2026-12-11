@@ -1,0 +1,1931 @@
+/* ==========================================================================
+   PetSathi - Walker Profile Page Stylesheet (frontend/css/walker-profile.css)
+   ========================================================================== */
+
+:root {
+  --wp-green: #286849;
+  --wp-dark: #1f2e25;
+  --wp-ink: #26372e;
+  --wp-muted: #5d6e65;
+  --wp-cream: #fcfaf5;
+  --wp-line: #e2e8dd;
+  --wp-soft: #f2f6ee;
+  --wp-peach: #f8e5d8;
+  --wp-error: #c93434;
+  --wp-error-bg: #fdf3f3;
+  --wp-shadow: 0 14px 36px rgba(35, 57, 43, 0.08);
+  --wp-radius: 20px;
+}
+
+html,
+body,
+main.walker-profile-page {
+  background: #ffffff !important;
+  overflow-x: hidden;
+}
+
+main.walker-profile-page [hidden],
+.wp-modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   1. HERO SECTION (Matches PetSathi Homepage & Walker Directory)
+   -------------------------------------------------------------------------- */
+main.walker-profile-page section.wp-hero {
+  background: #ffffff !important;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding-block: 55px 75px;
+  min-height: 540px;
+}
+
+main.walker-profile-page section.wp-hero .hero-copy,
+main.walker-profile-page section.wp-hero .wp-hero-actions,
+main.walker-profile-page section.wp-hero .wp-hero-visual,
+main.walker-profile-page .section-wrap {
+  background: transparent !important;
+}
+
+main.walker-profile-page .wp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  margin-bottom: 16px;
+  background: #eaf2e9 !important;
+  color: var(--wp-green);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.wp-hero h1 {
+  max-width: 600px;
+  margin: 0 0 20px;
+  color: var(--wp-dark);
+}
+
+.wp-hero h1 em {
+  color: var(--wp-green);
+  font-style: normal;
+}
+
+.wp-hero-lead {
+  max-width: 550px;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--wp-muted);
+}
+
+.wp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 27px;
+}
+
+.wp-hero-actions .button-outline {
+  background: #ffffff;
+}
+
+.wp-hero-note {
+  margin: 22px 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--wp-muted);
+}
+
+.wp-hero-note i {
+  color: #e06d7d;
+}
+
+.wp-hero-visual {
+  min-height: 430px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+main.walker-profile-page .wp-hero-blob {
+  position: absolute;
+  width: 85%;
+  height: 88%;
+  background: #e8f0e4 !important;
+  border-radius: 48% 52% 42% 58%;
+}
+
+.wp-hero-photo {
+  position: relative;
+  width: 78%;
+  height: 375px;
+  object-fit: cover;
+  border-radius: 48% 48% 24px 24px;
+  box-shadow: var(--wp-shadow);
+}
+
+main.walker-profile-page .wp-floating-card {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: #ffffff !important;
+  border: 1px solid #e4ece2;
+  padding: 13px 17px;
+  border-radius: 15px;
+  box-shadow: 0 12px 28px rgba(35, 57, 43, 0.1);
+}
+
+.wp-float-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.wp-float-icon.sun {
+  background: #fff3d6;
+  color: #d99013;
+}
+
+.wp-float-icon.paw {
+  background: #eaf4ec;
+  color: var(--wp-green);
+}
+
+.wp-floating-card span {
+  display: grid;
+}
+
+.wp-floating-card b {
+  font-size: 0.84rem;
+  color: var(--wp-ink);
+}
+
+.wp-floating-card small {
+  font-size: 0.72rem;
+  color: var(--wp-muted);
+}
+
+.wp-card-top {
+  top: 42px;
+  right: 0;
+}
+
+.wp-card-bottom {
+  bottom: 28px;
+  left: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. QUICK NAVIGATION BAR
+   -------------------------------------------------------------------------- */
+.wp-quick-nav {
+  position: sticky;
+  top: 0;
+  z-index: 95;
+  background: #ffffff;
+  border-top: 1px solid #e7efe7;
+  border-bottom: 1px solid #e1ebe2;
+  padding: 13px 24px;
+  box-shadow: 0 4px 16px rgba(35, 75, 45, 0.05);
+}
+
+.wp-quick-nav-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wp-quick-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #3f5547;
+  background: #f4f8f4;
+  border: 1px solid #d6e7d8;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.wp-quick-tab i {
+  color: var(--wp-green);
+  font-size: 0.9rem;
+}
+
+.wp-quick-tab:hover {
+  background: #e6f2e8;
+  color: var(--wp-dark);
+  border-color: var(--wp-green);
+  transform: translateY(-1px);
+}
+
+.wp-quick-tab.active {
+  background: var(--wp-green);
+  color: #ffffff;
+  border-color: var(--wp-green);
+  box-shadow: 0 4px 12px rgba(40, 104, 73, 0.22);
+}
+
+.wp-quick-tab.active i {
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   3. QUICK NAVIGATION & FILTER CARD (Matches Rabbit Reference Image)
+   -------------------------------------------------------------------------- */
+.wp-filter-section {
+  padding: 48px 0 24px;
+}
+
+main.walker-profile-page .wp-discovery-card {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 36px;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(40, 104, 73, 0.08) 0%, transparent 22%),
+    radial-gradient(circle at 100% 100%, rgba(40, 104, 73, 0.08) 0%, transparent 22%),
+    #ffffff !important;
+  border: 1px solid #e3ece4;
+  border-radius: 28px;
+  box-shadow: 0 12px 34px rgba(35, 75, 45, 0.06);
+  text-align: center;
+  overflow: hidden;
+}
+
+.wp-corner-paws {
+  position: absolute;
+  pointer-events: none;
+  color: rgba(40, 104, 73, 0.13);
+  line-height: 1;
+  z-index: 0;
+}
+
+.wp-corner-paws i {
+  color: inherit;
+  display: inline-block;
+}
+
+.wp-paws-tl {
+  top: 14px;
+  left: 16px;
+  transform: rotate(-22deg);
+}
+
+.wp-paws-tl .paw-lg {
+  font-size: 24px;
+}
+
+.wp-paws-tl .paw-sm {
+  font-size: 16px;
+  margin-left: 3px;
+  vertical-align: top;
+}
+
+.wp-paws-br {
+  bottom: 14px;
+  right: 18px;
+  transform: rotate(-18deg);
+}
+
+.wp-paws-br .paw-sm {
+  font-size: 16px;
+  margin-right: 3px;
+  vertical-align: bottom;
+}
+
+.wp-paws-br .paw-lg {
+  font-size: 25px;
+}
+
+.wp-eyebrow-line-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 14px;
+  background: transparent !important;
+}
+
+.wp-line {
+  width: 92px;
+  height: 1px;
+  background: #d5e5d7;
+  flex-shrink: 0;
+}
+
+main.walker-profile-page .wp-box-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #f3f9f4 !important;
+  border: 1px solid #d4e6d7;
+  color: #246644;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+main.walker-profile-page .wp-discovery-card h2 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 10px;
+  color: var(--wp-dark);
+  background: transparent !important;
+}
+
+main.walker-profile-page .wp-discovery-card h2 em {
+  color: var(--wp-green);
+  font-style: normal;
+}
+
+main.walker-profile-page .wp-box-subtitle {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+  margin: 0 auto;
+  font-size: 0.98rem;
+  color: var(--wp-muted);
+  background: transparent !important;
+}
+
+main.walker-profile-page .wp-filter-panel {
+  position: relative;
+  z-index: 1;
+  margin-top: 24px;
+  background: transparent !important;
+}
+
+/* Search Input + Reset Filters Pill Button (Exact Reference Design) */
+.wp-search-row {
+  max-width: 760px;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+main.walker-profile-page .wp-search-box {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 0 20px;
+  background: #ffffff !important;
+  border: 1.5px solid #d7e5d9;
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(35, 75, 45, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+main.walker-profile-page .wp-search-box:focus-within {
+  border-color: var(--wp-green);
+  box-shadow: 0 0 0 4px rgba(40, 104, 73, 0.1);
+}
+
+.wp-search-box i {
+  color: var(--wp-green);
+  font-size: 0.98rem;
+}
+
+.wp-search-box input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font-size: 0.95rem;
+  color: var(--wp-ink);
+  outline: none;
+}
+
+main.walker-profile-page .wp-reset-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: #eef7f0 !important;
+  border: 1.5px solid #cfe4d3;
+  color: var(--wp-green);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+main.walker-profile-page .wp-reset-pill-btn i {
+  color: var(--wp-green);
+  font-size: 0.88rem;
+  transition: transform 0.25s ease, color 0.2s ease;
+}
+
+main.walker-profile-page .wp-reset-pill-btn:hover {
+  background: var(--wp-green) !important;
+  border-color: var(--wp-green);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+main.walker-profile-page .wp-reset-pill-btn:hover i {
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+/* Circular-Icon Category Pills */
+.wp-category-pills {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+main.walker-profile-page .wp-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 20px 8px 9px;
+  border-radius: 999px;
+  background: #eff7f1 !important;
+  border: 1px solid #d5e7d8;
+  color: #1e3326;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+main.walker-profile-page .wp-cat-pill:hover {
+  background: #e4f2e7 !important;
+  border-color: #b5d3bc;
+  transform: translateY(-2px);
+}
+
+.wp-cat-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #d5e9da;
+  color: #226443;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+main.walker-profile-page .wp-cat-pill.is-active {
+  background: #226443 !important;
+  border-color: #226443;
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px rgba(34, 100, 67, 0.24);
+}
+
+main.walker-profile-page .wp-cat-pill.is-active .wp-cat-circle {
+  background: #ffffff;
+  color: #226443;
+}
+
+/* Secondary Filter Dropdown Row */
+.wp-filter-selects {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid #ebf1eb;
+  text-align: left;
+}
+
+.wp-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: transparent !important;
+}
+
+.wp-filter-field label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--wp-muted);
+}
+
+.wp-filter-field select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 32px 8px 12px;
+  background-color: #fafcf9;
+  border: 1px solid #d5e2d6;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  color: var(--wp-ink);
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23286849' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   4. SECTION HEADING BANNERS (Matches PetSathi Site Sage-Green Headers)
+   -------------------------------------------------------------------------- */
+main.walker-profile-page .wp-section-banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  margin: 0 auto 32px;
+  padding: 42px 28px;
+  border-radius: 26px;
+  border: 1px solid #e1ece0;
+  background: #eef5e8 !important;
+  background-color: #eef5e8 !important;
+}
+
+.wave-decor {
+  position: absolute;
+  width: 240px;
+  height: 130px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wave-tl {
+  top: 0;
+  left: 0;
+}
+
+.wave-br {
+  bottom: 0;
+  right: 0;
+}
+
+.banner-paw {
+  position: absolute;
+  color: rgba(115, 173, 91, 0.28);
+  pointer-events: none;
+  z-index: 1;
+  line-height: 1;
+}
+
+.paw-l1 {
+  top: 38px;
+  left: 112px;
+  font-size: 46px;
+  transform: rotate(18deg);
+}
+
+.paw-l2 {
+  bottom: 22px;
+  left: 86px;
+  font-size: 32px;
+  transform: rotate(-16deg);
+}
+
+.paw-r1 {
+  top: 38px;
+  right: 112px;
+  font-size: 46px;
+  transform: rotate(-18deg);
+}
+
+.paw-r2 {
+  bottom: 22px;
+  right: 86px;
+  font-size: 32px;
+  transform: rotate(16deg);
+}
+
+main.walker-profile-page .wp-banner-stack {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: transparent !important;
+}
+
+main.walker-profile-page .wp-banner-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background: #f8fbf6 !important;
+  color: var(--wp-green);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+main.walker-profile-page .wp-banner-title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 0 10px;
+  color: var(--wp-dark) !important;
+  background: transparent !important;
+}
+
+main.walker-profile-page .wp-banner-title em {
+  color: var(--wp-green) !important;
+  font-style: normal;
+}
+
+.heading-rays {
+  width: 20px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+main.walker-profile-page .wp-banner-subtitle {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--wp-muted);
+  background: transparent !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. SAMPLE WALKER PROFILES DIRECTORY (3 Cards Per Row)
+   -------------------------------------------------------------------------- */
+.wp-directory-section {
+  padding: 28px 0 44px;
+}
+
+main.walker-profile-page .wp-demo-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  margin-bottom: 22px;
+  background: #eef6f0 !important;
+  border: 1px solid #cde0d2;
+  border-radius: 14px;
+  font-size: 0.92rem;
+  color: var(--wp-dark);
+}
+
+main.walker-profile-page .wp-demo-notice i {
+  color: var(--wp-green);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.wp-results-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 0.92rem;
+  color: var(--wp-muted);
+}
+
+#walkerResultCount {
+  margin: 0;
+  font-weight: 700;
+  color: var(--wp-ink);
+}
+
+main.walker-profile-page .wp-sample-legend {
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: #f8e5d8 !important;
+  color: #6b4327;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.wp-profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+main.walker-profile-page .wp-walker-card {
+  background: #ffffff !important;
+  border: 1px solid var(--wp-line);
+  border-radius: var(--wp-radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 8px 24px rgba(35, 57, 43, 0.04);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+main.walker-profile-page .wp-walker-card:hover {
+  transform: translateY(-4px);
+  border-color: #b8cfbb;
+  box-shadow: 0 12px 28px rgba(35, 57, 43, 0.09);
+}
+
+.wp-card-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.wp-card-avatar {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #dce7da;
+  flex-shrink: 0;
+}
+
+main.walker-profile-page .wp-card-avatar-fallback {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: var(--wp-soft) !important;
+  border: 2px solid #dce7da;
+  color: var(--wp-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  flex-shrink: 0;
+}
+
+.wp-card-identity {
+  min-width: 0;
+}
+
+main.walker-profile-page .wp-card-demo-tag {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #eef6f0 !important;
+  color: var(--wp-green);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.wp-card-identity h3,
+.wp-card-identity h4 {
+  margin: 0 0 3px;
+  font-size: 1.22rem;
+  letter-spacing: -0.3px;
+  color: var(--wp-ink);
+}
+
+.wp-card-loc {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--wp-muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.wp-card-loc i {
+  color: var(--wp-green);
+}
+
+.wp-card-rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #f8faf6 !important;
+  border: 1px solid #e9eee4;
+  font-size: 0.84rem;
+}
+
+.wp-rating-score {
+  font-weight: 700;
+  color: var(--wp-ink);
+}
+
+.wp-rating-score i {
+  color: #d99013;
+}
+
+.wp-exp-pill {
+  font-weight: 700;
+  color: var(--wp-green);
+}
+
+.wp-card-bio {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--wp-muted);
+}
+
+.wp-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--wp-ink);
+}
+
+.wp-card-meta span {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.wp-card-meta i {
+  color: var(--wp-green);
+  margin-top: 3px;
+  width: 14px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.wp-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+main.walker-profile-page .wp-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--wp-soft) !important;
+  border: 1px solid #dce6d9;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--wp-dark);
+}
+
+.wp-view-btn {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  cursor: pointer;
+}
+
+main.walker-profile-page .wp-empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  background: #f7faf4 !important;
+  border: 1px solid var(--wp-line);
+  border-radius: var(--wp-radius);
+}
+
+.wp-empty-state i {
+  font-size: 2rem;
+  color: var(--wp-green);
+  margin-bottom: 10px;
+}
+
+.wp-empty-state h3 {
+  margin: 0 0 8px;
+}
+
+.wp-empty-state p {
+  margin: 0 0 18px;
+  color: var(--wp-muted);
+}
+
+/* --------------------------------------------------------------------------
+   6. BECOME A WALKER – COMPACT SIDE-BY-SIDE UNIFIED FORM
+   -------------------------------------------------------------------------- */
+.wp-register-section {
+  padding: 36px 0 44px;
+}
+
+.req {
+  color: var(--wp-error);
+  font-weight: 700;
+}
+
+main.walker-profile-page .wp-unified-form-card {
+  width: 100%;
+  background: #ffffff !important;
+  border: 1px solid #dce6d9;
+  border-radius: 26px;
+  padding: 32px;
+  box-shadow: var(--wp-shadow);
+}
+
+main.walker-profile-page .wp-demo-banner {
+  padding: 24px 20px;
+  margin-bottom: 24px;
+  background: #eef6f0 !important;
+  border: 1.5px solid rgba(40, 104, 73, 0.3);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.wp-demo-banner-icon {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background: var(--wp-green);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+main.walker-profile-page .wp-demo-pill {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #ffffff !important;
+  border: 1px solid #c6dcd0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--wp-dark);
+}
+
+.wp-demo-banner h3 {
+  margin: 0 0 8px;
+  font-size: 1.38rem;
+}
+
+.wp-demo-banner p {
+  max-width: 540px;
+  margin: 0 auto 16px;
+  font-size: 0.94rem;
+}
+
+.wp-demo-banner-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* 2-Column Split Inside Unified Form: Profile Left (330px), Fields Right (1fr) */
+.wp-reg-split-form {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+/* Left Side: Profile Photo + Live Card Preview */
+main.walker-profile-page .wp-reg-left-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px;
+  background: #f6faf3 !important;
+  border: 1px solid #dce8da;
+  border-radius: 20px;
+}
+
+main.walker-profile-page .wp-reg-left-panel.has-error {
+  border-color: var(--wp-error);
+  background: var(--wp-error-bg) !important;
+}
+
+.wp-profile-panel-header {
+  background: transparent !important;
+}
+
+main.walker-profile-page .wp-preview-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  background: #ffffff !important;
+  border: 1px solid #d5e5d6;
+  color: var(--wp-green);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.wp-profile-panel-header h3 {
+  margin: 0 0 4px;
+  font-size: 1.24rem;
+  color: var(--wp-dark);
+}
+
+.wp-profile-panel-header p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--wp-muted);
+}
+
+.wp-preview-card {
+  padding: 18px !important;
+  gap: 12px !important;
+}
+
+/* Compact Photo Uploader inside Left Profile Panel */
+main.walker-profile-page .wp-photo-dropzone {
+  margin-top: auto;
+  padding: 16px;
+  background: #ffffff !important;
+  border: 1.5px dashed #bfd2be;
+  border-radius: 16px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+main.walker-profile-page .wp-photo-dropzone.is-dragover {
+  border-color: var(--wp-green);
+  background: #ecf5ea !important;
+}
+
+.wp-photo-dropzone-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.wp-mini-thumb-wrap {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.wp-mini-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--wp-green);
+}
+
+main.walker-profile-page .wp-mini-thumb-placeholder {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--wp-soft) !important;
+  border: 1.5px solid #d4e1d3;
+  color: var(--wp-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.wp-photo-dropzone-copy {
+  min-width: 0;
+}
+
+.wp-upload-title {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--wp-ink);
+  margin-bottom: 2px;
+}
+
+.wp-optional-tag {
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: var(--wp-muted);
+}
+
+.wp-file-name {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--wp-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wp-upload-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wp-upload-buttons .button {
+  flex: 1;
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+/* Right Side: Grouped Multi-Column Form Fields */
+.wp-reg-right-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+main.walker-profile-page .wp-form-section-block {
+  padding: 16px 20px;
+  background: #fbfdfb !important;
+  border: 1px solid #e4ede3;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wp-form-section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e8efe7;
+}
+
+main.walker-profile-page .wp-step-pill {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--wp-green) !important;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wp-form-section-head h4 {
+  margin: 0;
+  font-size: 0.98rem;
+  letter-spacing: -0.2px;
+  color: var(--wp-dark);
+}
+
+.wp-required-legend {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--wp-muted);
+}
+
+.wp-form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wp-form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wp-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.wp-form-group > label,
+.wp-group-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--wp-ink);
+}
+
+.wp-label-hint {
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: var(--wp-muted);
+}
+
+.wp-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  color: var(--wp-ink);
+  background: #ffffff;
+  border: 1.5px solid #d5e0d3;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wp-input:focus {
+  border-color: var(--wp-green);
+  box-shadow: 0 0 0 3px rgba(40, 104, 73, 0.11);
+}
+
+select.wp-input {
+  appearance: none;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23286849' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 14px;
+  cursor: pointer;
+}
+
+textarea.wp-input {
+  min-height: 66px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.wp-checkbox-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.wp-check-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #d5e1d4;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--wp-ink);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.wp-check-pill:hover {
+  background: #eaf3e8;
+  border-color: #b7ceb7;
+}
+
+.wp-check-pill input {
+  accent-color: var(--wp-green);
+  cursor: pointer;
+}
+
+.wp-form-group.has-error .wp-input {
+  border-color: var(--wp-error);
+  background: var(--wp-error-bg);
+}
+
+.wp-field-error {
+  display: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--wp-error);
+}
+
+.wp-form-group.has-error .wp-field-error,
+.wp-reg-left-panel.has-error .wp-field-error {
+  display: block;
+}
+
+.wp-form-submit-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 2px;
+}
+
+.wp-storage-note {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--wp-muted);
+  max-width: 460px;
+}
+
+.wp-storage-note i {
+  color: var(--wp-green);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.wp-submit-btn {
+  min-height: 48px;
+  padding: 0 28px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   7. UNIFORM 3-COLUMN CARDS (How It Works & Safety & Trust)
+      Each card: 3 centered elements -> Icon, Title, Description
+   -------------------------------------------------------------------------- */
+.wp-steps-section,
+.wp-safety-section {
+  padding: 36px 0 44px;
+}
+
+main.walker-profile-page .wp-safety-disclaimer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  margin-bottom: 24px;
+  background: #fffbf0 !important;
+  border: 1px solid #efd394;
+  border-radius: 14px;
+  font-size: 0.92rem;
+  color: #6b4c16;
+}
+
+.wp-safety-disclaimer i {
+  color: #b47408;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.wp-uniform-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+main.walker-profile-page .wp-uniform-card {
+  background: #ffffff !important;
+  border: 1px solid var(--wp-line);
+  border-radius: 20px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  gap: 14px;
+  box-shadow: 0 8px 24px rgba(35, 57, 43, 0.04);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+main.walker-profile-page .wp-uniform-card:hover {
+  transform: translateY(-4px);
+  border-color: #b8cfbb;
+  box-shadow: 0 14px 30px rgba(35, 57, 43, 0.09);
+}
+
+main.walker-profile-page .wp-uniform-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: #eef6f0 !important;
+  border: 1px solid #d6e6d8;
+  color: var(--wp-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+main.walker-profile-page .wp-uniform-card:hover .wp-uniform-icon {
+  background: var(--wp-green) !important;
+  color: #ffffff;
+}
+
+.wp-uniform-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  letter-spacing: -0.3px;
+  color: var(--wp-dark);
+}
+
+.wp-uniform-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--wp-muted);
+}
+
+/* --------------------------------------------------------------------------
+   8. FAQs ACCORDION
+   -------------------------------------------------------------------------- */
+.wp-faq-section {
+  padding: 36px 0 40px;
+}
+
+.wp-accordion {
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+main.walker-profile-page .wp-accordion-item {
+  background: #ffffff !important;
+  border: 1px solid var(--wp-line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.wp-accordion-trigger {
+  width: 100%;
+  padding: 18px 22px;
+  background: transparent;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--wp-ink);
+  cursor: pointer;
+}
+
+.wp-accordion-trigger i {
+  color: var(--wp-green);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.wp-accordion-item.is-open .wp-accordion-trigger i {
+  transform: rotate(180deg);
+}
+
+.wp-accordion-panel {
+  padding: 0 22px 18px;
+}
+
+.wp-accordion-panel p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--wp-muted);
+}
+
+/* --------------------------------------------------------------------------
+   9. LAST SECTION CTA (Matches PetSathi Site Layout, Keeps Existing Theme)
+   -------------------------------------------------------------------------- */
+.wp-cta-section {
+  padding: 24px 0 76px;
+}
+
+main.walker-profile-page .wp-cta-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  padding: 46px 52px;
+  background: #f3eadc !important;
+  background-color: #f3eadc !important;
+  border: 1px solid #e5dac8;
+  border-radius: 24px;
+}
+
+.wp-cta-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.wp-cta-kicker {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--wp-green);
+}
+
+.wp-cta-copy h2 {
+  margin: 0 0 12px;
+  color: var(--wp-dark) !important;
+}
+
+.wp-cta-copy h2 em {
+  color: var(--wp-green) !important;
+  font-style: normal;
+}
+
+.wp-cta-copy p {
+  max-width: 580px;
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: #4f5952;
+}
+
+.wp-cta-actions {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+main.walker-profile-page .button-cta-white {
+  background: #ffffff !important;
+  color: var(--wp-dark) !important;
+  border: 1px solid #ffffff !important;
+  box-shadow: 0 4px 14px rgba(31, 46, 37, 0.06);
+}
+
+main.walker-profile-page .button-cta-white:hover {
+  background: var(--wp-green) !important;
+  color: #ffffff !important;
+  border-color: var(--wp-green) !important;
+}
+
+main.walker-profile-page .button-cta-outline {
+  background: transparent !important;
+  color: var(--wp-dark) !important;
+  border: 1.5px solid #8e978f !important;
+}
+
+main.walker-profile-page .button-cta-outline:hover {
+  background: var(--wp-dark) !important;
+  color: #ffffff !important;
+  border-color: var(--wp-dark) !important;
+}
+
+/* --------------------------------------------------------------------------
+   10. INDIVIDUAL WALKER PROFILE MODAL
+   -------------------------------------------------------------------------- */
+.wp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(20, 36, 27, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.wp-modal-dialog {
+  position: relative;
+  width: min(780px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 24px 60px rgba(15, 32, 23, 0.28);
+}
+
+.wp-modal-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--wp-line);
+  background: #ffffff;
+  color: var(--wp-ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+}
+
+.wp-modal-close:hover {
+  background: var(--wp-soft);
+  color: var(--wp-green);
+}
+
+.wp-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.wp-modal-avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #dce7da;
+  flex-shrink: 0;
+}
+
+.wp-modal-header h2 {
+  margin: 4px 0;
+  font-size: 1.75rem;
+  letter-spacing: -0.4px;
+}
+
+.wp-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.wp-modal-fact {
+  padding: 13px 15px;
+  background: var(--wp-soft);
+  border-radius: 14px;
+}
+
+.wp-modal-fact strong {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--wp-green);
+  margin-bottom: 3px;
+}
+
+.wp-modal-fact span {
+  font-size: 0.93rem;
+  color: var(--wp-ink);
+}
+
+.wp-modal-section {
+  margin-top: 20px;
+}
+
+.wp-modal-section h3 {
+  margin: 0 0 10px;
+  font-size: 1.18rem;
+  letter-spacing: -0.2px;
+}
+
+.wp-testimonial-card {
+  padding: 14px 16px;
+  background: #fbfcf9;
+  border: 1px solid var(--wp-line);
+  border-radius: 14px;
+  margin-bottom: 10px;
+}
+
+.wp-testimonial-card p {
+  margin: 0 0 6px;
+  font-size: 0.92rem;
+  font-style: italic;
+}
+
+.wp-testimonial-card small {
+  color: var(--wp-muted);
+  font-weight: 700;
+}
+
+.wp-enquiry-box {
+  margin-top: 22px;
+  padding: 20px;
+  background: #f5f9f2;
+  border: 1px solid #d5e4d2;
+  border-radius: 16px;
+}
+
+.wp-enquiry-box h3 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+}
+
+.wp-enquiry-box > p {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  color: var(--wp-muted);
+}
+
+.wp-enquiry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wp-enquiry-feedback {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #bfd7c4;
+  font-size: 0.9rem;
+  color: var(--wp-dark);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1040px) {
+  main.walker-profile-page section.wp-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    min-height: 0;
+  }
+
+  .wp-hero h1,
+  .wp-hero-lead {
+    margin-inline: auto;
+  }
+
+  .wp-hero-actions,
+  .wp-hero-note {
+    justify-content: center;
+  }
+
+  .paw-l1,
+  .paw-l2 {
+    left: 24px;
+  }
+
+  .paw-r1,
+  .paw-r2 {
+    right: 24px;
+  }
+
+  .wp-filter-selects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .wp-profiles-grid,
+  .wp-uniform-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wp-reg-split-form {
+    grid-template-columns: 1fr;
+  }
+
+  .wp-form-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  main.walker-profile-page .wp-cta-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 36px 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  main.walker-profile-page section.wp-hero {
+    padding: 36px 0 42px;
+  }
+
+  main.walker-profile-page .wp-discovery-card,
+  main.walker-profile-page .wp-section-banner {
+    padding: 28px 18px;
+    border-radius: 20px;
+  }
+
+  .banner-paw,
+  .heading-rays {
+    display: none;
+  }
+
+  .wp-line {
+    width: 34px;
+  }
+
+  .wp-search-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .wp-quick-nav {
+    padding: 10px 14px;
+    overflow-x: auto;
+  }
+
+  .wp-quick-nav-inner {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+
+  .wp-hero-visual {
+    min-height: 340px;
+  }
+
+  .wp-hero-photo {
+    height: 300px;
+  }
+
+  .wp-floating-card {
+    padding: 9px 13px;
+  }
+
+  .wp-card-top {
+    top: 22px;
+  }
+
+  .wp-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .wp-filter-selects,
+  .wp-profiles-grid,
+  .wp-uniform-grid-3,
+  .wp-form-grid-3,
+  .wp-form-grid-2,
+  .wp-modal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  main.walker-profile-page .wp-unified-form-card {
+    padding: 20px 16px;
+  }
+
+  .wp-form-submit-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .wp-submit-btn {
+    width: 100%;
+  }
+
+  .wp-modal-dialog {
+    padding: 22px 18px;
+  }
+
+  .wp-modal-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  main.walker-profile-page .wp-cta-card {
+    padding: 28px 20px;
+    border-radius: 20px;
+  }
+
+  .wp-cta-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .wp-cta-actions .button {
+    width: 100%;
+  }
+}
