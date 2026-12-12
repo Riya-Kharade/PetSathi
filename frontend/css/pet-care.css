@@ -26,26 +26,8 @@ body {
 }
 
 /* ==========================================================================
-   1. Full-Width Hero Section (100% Laptop Screen Width)
+   1. Hero Section (Uses global.css & home.css for typography, layout & visual)
    ========================================================================== */
-.pc-hero-band {
-  width: 100%;
-  background: var(--pc-cream);
-  padding: 40px 0 52px;
-}
-
-.pc-hero {
-  width: 100%;
-  max-width: 1380px;
-  margin: 0 auto;
-  padding: 0 clamp(24px, 4vw, 64px);
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  align-items: center;
-  gap: 48px;
-  box-sizing: border-box;
-}
-
 .pc-badge-strip {
   display: inline-flex;
   align-items: center;
@@ -61,96 +43,15 @@ body {
   margin-bottom: 16px;
 }
 
-.pc-hero-copy h1 {
-  font-size: clamp(2.1rem, 3.8vw, 3.2rem);
-  line-height: 1.15;
-  color: var(--pc-ink);
-  margin: 0 0 16px;
-}
-
-.pc-hero-copy h1 span {
-  color: var(--pc-green);
-}
-
-.pc-hero-copy p {
-  font-size: 1.05rem;
-  line-height: 1.72;
-  color: var(--pc-muted);
-  margin: 0 0 26px;
-  max-width: 580px;
-}
-
-.pc-hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 20px;
-}
-
-.pc-hero-note {
+.hero-note {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--pc-green-dark);
+  color: var(--muted);
 }
 
-.pc-hero-note i {
-  color: var(--pc-green);
-}
-
-.pc-hero-visual {
-  position: relative;
-  min-height: 410px;
-  display: grid;
-  place-items: center;
-}
-
-.pc-hero-blob {
-  position: absolute;
-  width: 86%;
-  height: 88%;
-  background: #e8f0e4;
-  border-radius: 48% 52% 42% 58%;
-  z-index: 0;
-}
-
-.pc-hero-photo {
-  position: relative;
-  z-index: 1;
-  width: 80%;
-  max-width: 470px;
-  height: 360px;
-  object-fit: cover;
-  border-radius: 48% 48% 24px 24px;
-  border: 5px solid #ffffff;
-  box-shadow: 0 18px 44px rgba(35, 57, 43, 0.14);
-}
-
-/* Aligned floating badges matching PetSathi reference */
-.pc-floating-card {
-  position: absolute;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: #ffffff;
-  padding: 12px 16px;
-  border-radius: 16px;
-  border: 1px solid var(--pc-line);
-  box-shadow: 0 12px 28px rgba(35, 57, 43, 0.12);
-}
-
-.pc-floating-card.card-top {
-  top: 32px;
-  right: 8px;
-}
-
-.pc-floating-card.card-bottom {
-  bottom: 26px;
-  left: 8px;
+.hero-note i {
+  color: var(--green);
 }
 
 .pc-floating-icon {
@@ -159,7 +60,7 @@ body {
   border-radius: 11px;
   background: var(--pc-green-light);
   color: var(--pc-green);
-  display: inline-flex;
+  display: inline-flex !important;
   align-items: center;
   justify-content: center;
   font-size: 1rem;
@@ -167,7 +68,7 @@ body {
 }
 
 .pc-floating-text {
-  display: flex;
+  display: flex !important;
   flex-direction: column;
   text-align: left;
   line-height: 1.25;
@@ -399,38 +300,67 @@ body {
 .guide-nav-item {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 10px;
-  padding: 12px 14px;
-  border-radius: 16px;
-  background: #f8fcf9;
-  border: 1px solid #d8eadc;
-  color: var(--pc-ink);
+  width: 100%;
+  padding: 8px 14px 8px 8px;
+  border-radius: 9999px;
+  background: #edf7f0;
+  border: 1px solid #cce4d2;
+  color: #1c2b20;
+  text-align: left;
   text-decoration: none;
-  font-size: 0.92rem;
+  font-family: "DM Sans", "Manrope", sans-serif;
+  font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;
+  box-sizing: border-box;
   transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.guide-nav-item:hover,
-.guide-nav-item.active {
+.guide-nav-item span:last-child {
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.guide-nav-item:hover {
   transform: translateY(-2px);
-  background: #eaf5ed;
-  border-color: var(--pc-green);
-  box-shadow: 0 8px 18px rgba(40, 104, 73, 0.1);
+  background: #e4f4e8;
+  border-color: #237847;
+  box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
+}
+
+.guide-nav-item.active {
+  background: #237847;
+  border-color: #237847;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
 }
 
 .guide-nav-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: #e2f1e6;
-  color: var(--pc-green);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #d1ecda;
+  color: #1e6f43;
+  display: grid;
+  place-items: center;
+  font-size: 0.98rem;
+  line-height: 1;
   flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.guide-nav-item:hover .guide-nav-icon {
+  background: #1e6f43;
+  color: #ffffff;
+}
+
+.guide-nav-item.active .guide-nav-icon {
+  background: #ffffff;
+  color: #237847;
 }
 
 /* ==========================================================================
@@ -492,11 +422,63 @@ body {
   font-size: clamp(1.6rem, 2.8vw, 2.2rem);
   color: var(--pc-ink);
   margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-.dog-topics-heading h2 span {
+.dog-topics-heading h2 > span:not(.heading-burst) {
   color: var(--pc-green);
 }
+
+.heading-burst {
+  display: inline-block;
+  position: relative;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.heading-burst span {
+  position: absolute;
+  display: block;
+  background: #60a872;
+  border-radius: 9999px;
+}
+
+.heading-burst.left span {
+  right: 0;
+  transform-origin: right center;
+}
+
+.heading-burst.left span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+.heading-burst.left span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+.heading-burst.left span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+
+.heading-burst.right span {
+  left: 0;
+  transform-origin: left center;
+}
+
+.heading-burst.right span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+.heading-burst.right span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+.heading-burst.right span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+
+/* Decorative two-paw accents on left & right */
+.paw {
+  position: absolute;
+  color: rgba(115, 173, 91, 0.28);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.paw-left-1 { top: 66px; left: 108px; font-size: 58px; transform: rotate(20deg); }
+.paw-left-2 { bottom: 24px; left: 82px; font-size: 38px; transform: rotate(-15deg); }
+.paw-right-1 { top: 60px; right: 75px; font-size: 56px; transform: rotate(18deg); }
+.paw-right-2 { bottom: 35px; right: 140px; font-size: 38px; transform: rotate(-15deg); }
 
 .dog-topics-heading p {
   font-size: 0.98rem;
@@ -663,53 +645,7 @@ body {
 }
 
 /* ==========================================================================
-   6. Species Care Quick Links Strip
-   ========================================================================== */
-.pc-species-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 30px;
-}
-
-.pc-species-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 8px;
-  padding: 18px 12px;
-  border-radius: 20px;
-  background: #ffffff;
-  border: 1px solid var(--pc-line);
-  color: var(--pc-ink);
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 0.9rem;
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-}
-
-.pc-species-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--pc-green);
-  background: #f4faf5;
-}
-
-.pc-species-card i {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--pc-green-light);
-  color: var(--pc-green);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.05rem;
-}
-
-/* ==========================================================================
-   7. Why Choose PetSathi (3 Cards Per Row, Centered)
+   6. Why Choose PetSathi (3 Cards Per Row, Centered)
    ========================================================================== */
 .pc-benefit-card {
   display: flex;
@@ -800,11 +736,17 @@ body {
 #pet-care-cta .cta-copy {
   flex: 1;
   min-width: 0;
+  text-align: left !important;
+}
+
+#pet-care-cta .eyebrow {
+  text-align: left !important;
 }
 
 #pet-care-cta h2 {
   margin: 8px 0 10px;
   color: var(--pc-ink) !important;
+  text-align: left !important;
 }
 
 #pet-care-cta h2 span {
@@ -815,6 +757,7 @@ body {
   margin: 0;
   color: var(--pc-muted) !important;
   max-width: 580px;
+  text-align: left !important;
 }
 
 #pet-care-cta .cta-actions {
@@ -835,27 +778,8 @@ body {
    9. Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1024px) {
-  .pc-hero {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    text-align: center;
-  }
-
-  .pc-hero-copy p {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .pc-hero-actions {
-    justify-content: center;
-  }
-
   .pc-grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .pc-species-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   #pet-care-cta.cta {
@@ -886,7 +810,7 @@ body {
     justify-content: center;
   }
 
-  .pc-floating-card {
+  .floating-card {
     display: none;
   }
 
@@ -894,22 +818,14 @@ body {
     grid-template-columns: 1fr;
   }
 
-  .pc-species-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .paw-left-1 { left: 35px; top: 25px; font-size: 34px; }
+  .paw-left-2 { left: 18px; bottom: 14px; font-size: 24px; }
+  .paw-right-1 { right: 25px; top: 20px; font-size: 32px; }
+  .paw-right-2 { right: 40px; bottom: 15px; font-size: 24px; }
 }
 
 @media (max-width: 480px) {
-  .pc-hero-band {
-    padding: 24px 0 34px;
-  }
-
-  .pc-hero-photo {
-    width: 100%;
-    height: 280px;
-  }
-
-  .pc-hero-actions .button {
+  .hero-actions .button {
     width: 100%;
     justify-content: center;
   }
@@ -917,6 +833,11 @@ body {
   .dog-topics-heading {
     padding: 28px 18px 24px;
     border-radius: 22px;
+  }
+
+  .heading-burst {
+    width: 16px;
+    height: 18px;
   }
 
   #pet-care-cta.cta {
