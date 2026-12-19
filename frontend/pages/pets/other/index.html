@@ -762,7 +762,7 @@
         </p>
         <div class="hero-actions">
           <a class="button" href="#pet-categories" id="hero-cta-categories">Explore Categories <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
-          <a class="button button-outline" href="fish.html" id="hero-cta-fish">Aquarium Fish Guide <i class="fa-solid fa-fish-fins" aria-hidden="true"></i></a>
+          <a class="button button-outline" href="fish.html" id="hero-cta-fish">Aquarium Fish Guide</a>
         </div>
         <div class="hero-note"><i class="fa-solid fa-heart" aria-hidden="true"></i> &nbsp; Dedicated to compassionate care for every companion animal.</div>
       </div>
@@ -807,6 +807,44 @@
           </div>
           <h2 class="quick-nav-title">Explore <span>Other Companion Guides</span></h2>
         </div>
+
+        <div class="other-search-filter-wrap">
+          <div class="other-search-filter-row">
+            <div class="other-search-bar">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input
+                type="text"
+                id="otherSearchInput"
+                placeholder="Search small pets, fish, reptiles, general care..."
+                aria-label="Search other pet categories"
+              />
+              <button
+                type="button"
+                id="clearOtherSearchBtn"
+                class="other-search-clear-btn"
+                aria-label="Clear search input"
+              >
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button
+              class="other-filter-btn"
+              id="resetOtherFilterBtn"
+              type="button"
+              aria-label="Reset search"
+            >
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset</span>
+            </button>
+          </div>
+          <div
+            id="otherSearchFeedback"
+            class="other-search-feedback"
+            role="status"
+            aria-live="polite"
+          ></div>
+        </div>
+
         <nav class="guides-nav-grid" aria-label="Page sections">
           <a href="#pet-categories" class="guide-nav-item"><span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span><span class="guide-nav-label">Pet Categories</span></a>
           <a href="#small-pets-overview" class="guide-nav-item"><span class="guide-nav-icon"><i class="fa-solid fa-otter" aria-hidden="true"></i></span><span class="guide-nav-label">Small Pets</span></a>
@@ -816,30 +854,6 @@
         </nav>
       </div>
     </section>
-
-    <!-- ========================================================
-         4. QUICK HIGHLIGHTS STRIP
-         ======================================================== -->
-    <div class="stats-strip">
-      <div class="section-wrap stats-grid">
-        <div class="stat-card">
-          <b>4 Care Domains</b>
-          <span>Small Pets, Fish, Reptiles & Care</span>
-        </div>
-        <div class="stat-card">
-          <b>100% Verified Info</b>
-          <span>Science-backed animal husbandry</span>
-        </div>
-        <div class="stat-card">
-          <b>Habitat Standards</b>
-          <span>Cages, Aquariums & Terrariums</span>
-        </div>
-        <div class="stat-card">
-          <b>Nutritional Needs</b>
-          <span>Species-specific balanced diets</span>
-        </div>
-      </div>
-    </div>
 
     <!-- ========================================================
          5. THE FOUR CORE CATEGORY CARDS
@@ -852,43 +866,6 @@
           Select a category below to discover species profiles, environmental requirements, feeding guidelines,
           and preventative healthcare tailored to your pet.
         </p>
-      </div>
-
-      <div class="other-search-filter-wrap">
-        <div class="other-search-filter-row">
-          <div class="other-search-bar">
-            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-            <input
-              type="text"
-              id="otherSearchInput"
-              placeholder="Search small pets, fish, reptiles, general care..."
-              aria-label="Search other pet categories"
-            />
-            <button
-              type="button"
-              id="clearOtherSearchBtn"
-              class="other-search-clear-btn"
-              aria-label="Clear search input"
-            >
-              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-            </button>
-          </div>
-          <button
-            class="other-filter-btn"
-            id="resetOtherFilterBtn"
-            type="button"
-            aria-label="Reset search"
-          >
-            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
-            <span>Reset</span>
-          </button>
-        </div>
-        <div
-          id="otherSearchFeedback"
-          class="other-search-feedback"
-          role="status"
-          aria-live="polite"
-        ></div>
       </div>
 
       <div class="categories-grid">
