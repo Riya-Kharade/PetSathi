@@ -137,6 +137,103 @@
       line-height: 1.7;
     }
 
+    /* Quick Navigation Search & Reset (aligned with cats/index.html) */
+    .other-search-filter-wrap {
+      margin: 0 auto 28px;
+      max-width: 720px;
+    }
+
+    .other-search-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .other-search-bar {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px 8px 18px;
+      box-shadow: 0 4px 14px rgba(35, 57, 43, 0.04);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .other-search-bar:focus-within {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(40, 104, 73, 0.12);
+    }
+
+    .other-search-bar > i {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .other-search-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .other-search-clear-btn,
+    .other-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .other-search-clear-btn {
+      background: var(--soft);
+      border: none;
+      color: var(--muted);
+      width: 26px;
+      height: 26px;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .other-search-clear-btn:hover {
+      background: #dce5da;
+      color: var(--ink);
+    }
+
+    .other-filter-btn {
+      background: #ffffff;
+      color: var(--dark);
+      border: 1.5px solid var(--line);
+      padding: 10px 18px;
+    }
+
+    .other-filter-btn:hover,
+    .other-filter-btn.has-filters {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+
+    .other-search-feedback {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      text-align: center;
+      min-height: 1.2em;
+    }
+
     /* Four Main Categories Grid */
     .categories-grid {
       display: grid;
@@ -717,6 +814,43 @@
         </p>
       </div>
 
+      <div class="other-search-filter-wrap">
+        <div class="other-search-filter-row">
+          <div class="other-search-bar">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input
+              type="text"
+              id="otherSearchInput"
+              placeholder="Search small pets, fish, reptiles, general care..."
+              aria-label="Search other pet categories"
+            />
+            <button
+              type="button"
+              id="clearOtherSearchBtn"
+              class="other-search-clear-btn"
+              aria-label="Clear search input"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <button
+            class="other-filter-btn"
+            id="resetOtherFilterBtn"
+            type="button"
+            aria-label="Reset search"
+          >
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Reset</span>
+          </button>
+        </div>
+        <div
+          id="otherSearchFeedback"
+          class="other-search-feedback"
+          role="status"
+          aria-live="polite"
+        ></div>
+      </div>
+
       <div class="categories-grid">
         <!-- 1. Small Pets Card -->
         <article class="category-card" id="card-small-pets">
@@ -1239,6 +1373,62 @@
           }
         });
       });
+      // Quick Navigation Search & Reset
+      const otherSearchInput = document.getElementById('otherSearchInput');
+      const clearOtherSearchBtn = document.getElementById('clearOtherSearchBtn');
+      const resetOtherFilterBtn = document.getElementById('resetOtherFilterBtn');
+      const otherSearchFeedback = document.getElementById('otherSearchFeedback');
+      const categoryCards = document.querySelectorAll('.categories-grid .category-card');
+
+      function filterOtherCards() {
+        if (!otherSearchInput) return;
+        const query = otherSearchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        categoryCards.forEach((card) => {
+          const text = card.textContent.toLowerCase();
+          const match = !query || text.includes(query);
+          card.style.display = match ? '' : 'none';
+          if (match) visibleCount++;
+        });
+
+        if (resetOtherFilterBtn) {
+          resetOtherFilterBtn.classList.toggle('has-filters', Boolean(query));
+        }
+
+        if (otherSearchFeedback) {
+          if (query && visibleCount === 0) {
+            otherSearchFeedback.textContent = `No categories found matching "${otherSearchInput.value.trim()}". Try another keyword or click Reset.`;
+          } else if (query) {
+            otherSearchFeedback.textContent = `Showing ${visibleCount} of ${categoryCards.length} categories.`;
+          } else {
+            otherSearchFeedback.textContent = '';
+          }
+        }
+      }
+
+      if (otherSearchInput) {
+        otherSearchInput.addEventListener('input', filterOtherCards);
+      }
+
+      if (clearOtherSearchBtn) {
+        clearOtherSearchBtn.addEventListener('click', () => {
+          if (otherSearchInput) {
+            otherSearchInput.value = '';
+            otherSearchInput.focus();
+            filterOtherCards();
+          }
+        });
+      }
+
+      if (resetOtherFilterBtn) {
+        resetOtherFilterBtn.addEventListener('click', () => {
+          if (otherSearchInput) {
+            otherSearchInput.value = '';
+            filterOtherCards();
+          }
+        });
+      }
     });
   </script>
 </body>
