@@ -20,7 +20,7 @@
 
   <style>
     .owner-reviews-page main {
-      padding-bottom: 10px;
+      padding-bottom: 0;
     }
 
     /* Hero matching PetSathi homepage layout */
@@ -48,33 +48,46 @@
     .hero-stats-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
+      align-items: stretch;
       margin-top: 22px;
-      max-width: 560px;
+      max-width: 580px;
     }
 
     .hero-stat-pill {
       background: #ffffff;
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px 14px;
-      box-shadow: 0 8px 24px rgba(35, 57, 43, 0.04);
+      border-radius: 16px;
+      padding: 16px 14px;
+      box-shadow: 0 8px 24px rgba(35, 57, 43, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      height: 100%;
+      min-height: 94px;
     }
 
     .hero-stat-pill small {
       display: block;
       font-family: "DM Sans", sans-serif;
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       font-weight: 600;
+      line-height: 1.3;
       color: var(--muted);
-      margin-bottom: 2px;
+      margin: 0;
     }
 
     .hero-stat-pill strong {
+      display: block;
       font-family: "Manrope", sans-serif;
-      font-size: 1.25rem;
+      font-size: 1.32rem;
       font-weight: 800;
+      line-height: 1.15;
       color: var(--dark);
+      margin: 0;
     }
 
     .floating-icon-wrap {
@@ -89,98 +102,61 @@
       flex-shrink: 0;
     }
 
-    /* Quick Nav & Portal Links */
-    .quick-nav-section {
-      padding-block: 10px 28px;
+    /* Quick Nav reusing global.css .guides-nav-strip */
+    .quick-nav-band {
+      padding-block: 8px 24px;
     }
 
-    .quick-nav-card {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 22px 24px;
-      box-shadow: 0 12px 32px rgba(35, 57, 43, 0.05);
-      display: grid;
-      gap: 16px;
-    }
-
-    .owner-portal-links {
+    .owner-portal-strip {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 8px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid #e4efe5;
+      position: relative;
+      z-index: 1;
     }
 
-    .portal-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 13px;
-      border-radius: 999px;
-      background: var(--soft);
-      color: var(--ink);
-      font-family: "DM Sans", sans-serif;
-      font-size: 0.84rem;
-      font-weight: 600;
-      transition: 0.2s ease;
-    }
-
-    .portal-link:hover {
-      background: #e1ece0;
-      color: var(--dark);
-    }
-
-    .portal-link.is-active {
-      background: var(--green);
-      color: #ffffff;
-    }
-
-    .quick-anchor-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .quick-anchor-label {
-      font-family: "Manrope", sans-serif;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-right: 4px;
-    }
-
-    .quick-pill {
+    .owner-portal-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
-      border: 1px solid #d9e2d8;
-      background: #fcfaf5;
-      color: var(--ink);
+      background: #f4faf5;
+      border: 1px solid #cde4d3;
+      color: #1a2e22;
       font-family: "DM Sans", sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       transition: 0.2s ease;
     }
 
-    .quick-pill:hover {
+    .owner-portal-link:hover {
+      background: #eaf5ed;
       border-color: var(--green);
-      background: #eaf2e9;
       color: var(--green);
     }
 
-    /* Filter Bar */
+    .owner-portal-link.is-active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    /* Filter Bar inside Quick Nav */
     .filter-grid {
       display: grid;
-      grid-template-columns: 1.5fr repeat(3, 1fr) auto;
+      grid-template-columns: 1.4fr repeat(3, 1fr) auto;
       gap: 12px;
       align-items: end;
-      padding-top: 6px;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid #e4efe5;
+      position: relative;
+      z-index: 1;
     }
 
     .filter-field {
@@ -222,12 +198,33 @@
       font-family: "DM Sans", sans-serif;
       font-size: 0.86rem;
       color: var(--muted);
-      margin: 0;
+      margin: 12px 0 0;
+      text-align: center;
+      position: relative;
+      z-index: 1;
     }
 
-    /* Section Headers */
-    .reviews-section {
-      padding-block: 28px;
+    /* Alternating PetSathi Section Backgrounds */
+    .section-band-soft {
+      background: var(--soft);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding-block: 52px;
+    }
+
+    .section-band-cream {
+      background: var(--cream);
+      padding-block: 52px;
+    }
+
+    .cta-band {
+      background: var(--cream);
+      padding-block: 40px 44px;
+    }
+
+    html body main .cta-band section.cta {
+      margin: 0 auto !important;
+      padding: 40px 48px !important;
     }
 
     .section-head-row {
@@ -236,7 +233,7 @@
       align-items: flex-end;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
     .section-head-row h2 {
@@ -256,7 +253,8 @@
       gap: 6px;
       padding: 7px 14px;
       border-radius: 999px;
-      background: #eaf2e9;
+      background: #ffffff;
+      border: 1px solid #d5e2d5;
       color: var(--green);
       font-family: "Manrope", sans-serif;
       font-size: 0.84rem;
@@ -722,7 +720,15 @@
         grid-template-columns: 1fr;
       }
 
-      .quick-nav-card,
+      .section-band-soft,
+      .section-band-cream {
+        padding-block: 36px;
+      }
+
+      .cta-band {
+        padding-block: 28px 32px;
+      }
+
       .review-form-card {
         padding: 18px;
       }
@@ -806,24 +812,61 @@
     </section>
 
     <!-- 2. QUICK NAVIGATION & FILTERS -->
-    <section class="section-wrap quick-nav-section" aria-label="Pet owner navigation and review filters">
-      <div class="quick-nav-card">
-        <nav class="owner-portal-links" aria-label="Pet Owner portal pages">
-          <a class="portal-link" href="index.html"><i class="fa-solid fa-gauge"></i> Dashboard</a>
-          <a class="portal-link" href="my-pets.html"><i class="fa-solid fa-paw"></i> My Pets</a>
-          <a class="portal-link" href="find-walker.html"><i class="fa-solid fa-magnifying-glass"></i> Find a Walker</a>
-          <a class="portal-link" href="my-bookings.html"><i class="fa-solid fa-calendar-check"></i> My Bookings</a>
-          <a class="portal-link is-active" href="my-reviews.html" aria-current="page"><i class="fa-solid fa-star"></i> My Reviews</a>
-          <a class="portal-link" href="profile-notifications.html"><i class="fa-solid fa-user-bell"></i> Profile &amp; Notifications</a>
+    <section class="quick-nav-band" id="quick-navigation" aria-label="Quick Navigation and Review Filters">
+      <div class="guides-nav-strip">
+        <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+        </div>
+        <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+        </div>
+
+        <div class="quick-nav-header">
+          <div class="quick-nav-eyebrow-wrap">
+            <span class="quick-nav-line"></span>
+            <div class="quick-nav-badge">
+              <i class="fa-regular fa-compass" aria-hidden="true"></i>
+              <span>QUICK NAVIGATION &amp; FILTERS</span>
+            </div>
+            <span class="quick-nav-line"></span>
+          </div>
+          <h2 class="quick-nav-title">
+            Jump to <span>Reviews &amp; Ratings</span>
+          </h2>
+        </div>
+
+        <nav class="guides-nav-grid" aria-label="Review page sections">
+          <a href="#pending-reviews" class="guide-nav-item active">
+            <span class="guide-nav-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Pending Reviews</span>
+          </a>
+
+          <a href="#write-review" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-pen" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Write a Review</span>
+          </a>
+
+          <a href="#submitted-reviews" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Submitted Reviews</span>
+          </a>
+
+          <a href="#review-policy" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Review Policy</span>
+          </a>
         </nav>
 
-        <div class="quick-anchor-row">
-          <span class="quick-anchor-label">Quick Navigation</span>
-          <a class="quick-pill" href="#pending-reviews"><i class="fa-regular fa-clock"></i> Pending Reviews</a>
-          <a class="quick-pill" href="#write-review"><i class="fa-solid fa-pen"></i> Write a Review</a>
-          <a class="quick-pill" href="#submitted-reviews"><i class="fa-solid fa-list-check"></i> Submitted Reviews</a>
-          <a class="quick-pill" href="#review-policy"><i class="fa-solid fa-circle-info"></i> Review Policy</a>
-        </div>
+        <nav class="owner-portal-strip" aria-label="Pet Owner portal pages">
+          <a class="owner-portal-link" href="index.html"><i class="fa-solid fa-gauge" aria-hidden="true"></i> Dashboard</a>
+          <a class="owner-portal-link" href="my-pets.html"><i class="fa-solid fa-paw" aria-hidden="true"></i> My Pets</a>
+          <a class="owner-portal-link" href="find-walker.html"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Find a Walker</a>
+          <a class="owner-portal-link" href="my-bookings.html"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> My Bookings</a>
+          <a class="owner-portal-link is-active" href="my-reviews.html" aria-current="page"><i class="fa-solid fa-star" aria-hidden="true"></i> My Reviews</a>
+          <a class="owner-portal-link" href="profile-notifications.html"><i class="fa-solid fa-user" aria-hidden="true"></i> Profile &amp; Notifications</a>
+        </nav>
 
         <div class="filter-grid" role="search" aria-label="Filter your reviews">
           <div class="filter-field">
@@ -874,154 +917,157 @@
     </section>
 
     <!-- 3. PENDING REVIEWS SECTION -->
-    <section class="section-wrap reviews-section" id="pending-reviews">
-      <div class="section-head-row">
-        <div>
-          <span class="eyebrow">Awaiting Your Feedback</span>
-          <h2>Pending Reviews</h2>
-          <p>
-            Completed walker bookings eligible for a review. Select any completed walk
-            below to rate your walker.
-          </p>
+    <section class="section-band-soft" id="pending-reviews">
+      <div class="section-wrap">
+        <div class="section-head-row">
+          <div>
+            <span class="eyebrow">Awaiting Your Feedback</span>
+            <h2>Pending Reviews</h2>
+            <p>
+              Completed walker bookings eligible for a review. Select any completed walk
+              below to rate your walker.
+            </p>
+          </div>
+          <span class="count-badge" id="pendingCountBadge">0 pending</span>
         </div>
-        <span class="count-badge" id="pendingCountBadge">0 pending</span>
-      </div>
 
-      <div id="pendingReviewsList" class="pending-grid"></div>
+        <div id="pendingReviewsList" class="pending-grid"></div>
+      </div>
     </section>
 
     <!-- 4. WRITE / EDIT REVIEW SECTION -->
-    <section class="section-wrap reviews-section" id="write-review">
-      <div class="section-head-row">
-        <div>
-          <span class="eyebrow">Share Your Experience</span>
-          <h2 id="formSectionTitle">Write a Review</h2>
-          <p id="formSectionSubtitle">
-            Only completed bookings without an existing review can be submitted.
-          </p>
+    <section class="section-band-cream" id="write-review">
+      <div class="section-wrap">
+        <div class="section-head-row">
+          <div>
+            <span class="eyebrow">Share Your Experience</span>
+            <h2 id="formSectionTitle">Write a Review</h2>
+            <p id="formSectionSubtitle">
+              Only completed bookings without an existing review can be submitted.
+            </p>
+          </div>
         </div>
-      </div>
 
-      <div class="review-form-card">
-        <form id="reviewForm" class="review-form" novalidate>
-          <input type="hidden" id="editingReviewId" value="" />
+        <div class="review-form-card">
+          <form id="reviewForm" class="review-form" novalidate>
+            <input type="hidden" id="editingReviewId" value="" />
 
-          <div class="form-field">
-            <label for="bookingSelect">Completed Booking</label>
-            <select id="bookingSelect" class="form-control" required>
-              <option value="">Select a completed booking to review</option>
-            </select>
-          </div>
-
-          <div class="form-field">
-            <label>Star Rating (1–5)</label>
-            <div class="star-picker" role="radiogroup" aria-label="Select rating from 1 to 5 stars">
-              <button type="button" class="star-btn" data-rating="1" aria-label="1 star"><i class="fa-solid fa-star"></i></button>
-              <button type="button" class="star-btn" data-rating="2" aria-label="2 stars"><i class="fa-solid fa-star"></i></button>
-              <button type="button" class="star-btn" data-rating="3" aria-label="3 stars"><i class="fa-solid fa-star"></i></button>
-              <button type="button" class="star-btn" data-rating="4" aria-label="4 stars"><i class="fa-solid fa-star"></i></button>
-              <button type="button" class="star-btn" data-rating="5" aria-label="5 stars"><i class="fa-solid fa-star"></i></button>
-              <span id="ratingLabelText" class="rating-label-text">Select a rating</span>
+            <div class="form-field">
+              <label for="bookingSelect">Completed Booking</label>
+              <select id="bookingSelect" class="form-control" required>
+                <option value="">Select a completed booking to review</option>
+              </select>
             </div>
-          </div>
 
-          <div class="form-field">
-            <label for="feedbackInput">Written Feedback</label>
-            <textarea
-              id="feedbackInput"
-              class="form-control"
-              rows="4"
-              maxlength="500"
-              placeholder="How was the walk? Mention punctuality, care, communication, and how your pet responded."
-              required></textarea>
-            <div class="char-row">
-              <span>Minimum 10 characters</span>
-              <span id="feedbackCharCount">0 / 500</span>
+            <div class="form-field">
+              <label>Star Rating (1–5)</label>
+              <div class="star-picker" role="radiogroup" aria-label="Select rating from 1 to 5 stars">
+                <button type="button" class="star-btn" data-rating="1" aria-label="1 star"><i class="fa-solid fa-star"></i></button>
+                <button type="button" class="star-btn" data-rating="2" aria-label="2 stars"><i class="fa-solid fa-star"></i></button>
+                <button type="button" class="star-btn" data-rating="3" aria-label="3 stars"><i class="fa-solid fa-star"></i></button>
+                <button type="button" class="star-btn" data-rating="4" aria-label="4 stars"><i class="fa-solid fa-star"></i></button>
+                <button type="button" class="star-btn" data-rating="5" aria-label="5 stars"><i class="fa-solid fa-star"></i></button>
+                <span id="ratingLabelText" class="rating-label-text">Select a rating</span>
+              </div>
             </div>
-          </div>
 
-          <div class="form-field">
-            <label for="additionalCommentsInput">Optional Additional Comments</label>
-            <textarea
-              id="additionalCommentsInput"
-              class="form-control"
-              rows="2"
-              maxlength="250"
-              placeholder="Optional note for other pet parents or walker appreciation (e.g. great with leash reactivity)."></textarea>
-          </div>
+            <div class="form-field">
+              <label for="feedbackInput">Written Feedback</label>
+              <textarea
+                id="feedbackInput"
+                class="form-control"
+                rows="4"
+                maxlength="500"
+                placeholder="How was the walk? Mention punctuality, care, communication, and how your pet responded."
+                required></textarea>
+              <div class="char-row">
+                <span>Minimum 10 characters</span>
+                <span id="feedbackCharCount">0 / 500</span>
+              </div>
+            </div>
 
-          <div class="form-actions">
-            <button type="submit" id="submitReviewBtn" class="button">
-              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
-              <span id="submitBtnLabel">Submit Review</span>
-            </button>
-            <button type="button" id="cancelEditBtn" class="button button-outline" style="display: none;">
-              Cancel Edit
-            </button>
-          </div>
-        </form>
+            <div class="form-field">
+              <label for="additionalCommentsInput">Optional Additional Comments</label>
+              <textarea
+                id="additionalCommentsInput"
+                class="form-control"
+                rows="2"
+                maxlength="250"
+                placeholder="Optional note for other pet parents or walker appreciation (e.g. great with leash reactivity)."></textarea>
+            </div>
 
-        <aside class="policy-sidebar" id="review-policy" aria-label="PetSathi review policy">
-          <span class="eyebrow">Community Standards</span>
-          <h3>PetSathi Review Policy</h3>
-          <ul class="policy-list">
-            <li>
-              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-              <span><strong>Verified Walks Only:</strong> Reviews are limited to completed walker bookings on your account.</span>
-            </li>
-            <li>
-              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-              <span><strong>One Review Per Booking:</strong> Duplicate reviews for the same booking are automatically prevented.</span>
-            </li>
-            <li>
-              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-              <span><strong>Owner-Only Management:</strong> You can edit or delete only the reviews submitted under your owner profile.</span>
-            </li>
-            <li>
-              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-              <span><strong>Respectful &amp; Accurate:</strong> Keep feedback constructive, factual, and focused on pet safety and care.</span>
-            </li>
-          </ul>
-        </aside>
+            <div class="form-actions">
+              <button type="submit" id="submitReviewBtn" class="button">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                <span id="submitBtnLabel">Submit Review</span>
+              </button>
+              <button type="button" id="cancelEditBtn" class="button button-outline" style="display: none;">
+                Cancel Edit
+              </button>
+            </div>
+          </form>
+
+          <aside class="policy-sidebar" id="review-policy" aria-label="PetSathi review policy">
+            <span class="eyebrow">Community Standards</span>
+            <h3>PetSathi Review Policy</h3>
+            <ul class="policy-list">
+              <li>
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <span><strong>Verified Walks Only:</strong> Reviews are limited to completed walker bookings on your account.</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <span><strong>One Review Per Booking:</strong> Duplicate reviews for the same booking are automatically prevented.</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <span><strong>Owner-Only Management:</strong> You can edit or delete only the reviews submitted under your owner profile.</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <span><strong>Respectful &amp; Accurate:</strong> Keep feedback constructive, factual, and focused on pet safety and care.</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
       </div>
     </section>
 
     <!-- 5. SUBMITTED REVIEWS SECTION -->
-    <section class="section-wrap reviews-section" id="submitted-reviews">
-      <div class="section-head-row">
-        <div>
-          <span class="eyebrow">Your Review History</span>
-          <h2>Submitted Reviews</h2>
-          <p>
-            Manage feedback you have shared for past walker bookings. You can update or
-            remove your reviews anytime.
-          </p>
+    <section class="section-band-soft" id="submitted-reviews">
+      <div class="section-wrap">
+        <div class="section-head-row">
+          <div>
+            <span class="eyebrow">Your Review History</span>
+            <h2>Submitted Reviews</h2>
+            <p>
+              Manage feedback you have shared for past walker bookings. You can update or
+              remove your reviews anytime.
+            </p>
+          </div>
+          <span class="count-badge" id="submittedCountBadge">0 reviews</span>
         </div>
-        <span class="count-badge" id="submittedCountBadge">0 reviews</span>
-      </div>
 
-      <div id="submittedReviewsList" class="submitted-grid"></div>
+        <div id="submittedReviewsList" class="submitted-grid"></div>
+      </div>
     </section>
 
     <!-- 6. FINAL CTA SECTION -->
-    <section class="cta section-wrap" id="ownerCta">
-      <div>
-        <span class="eyebrow">Discover Trusted Care</span>
-        <h2>Ready for your pet&rsquo;s next <em>happy walk?</em></h2>
-        <p>
-          Explore verified walkers near you, compare community ratings, and book a
-          safe, tailored walk for your companion.
-        </p>
-      </div>
-      <div class="hero-actions" style="margin-top: 0;">
+    <div class="cta-band">
+      <section class="cta section-wrap" id="ownerCta">
+        <div>
+          <span class="eyebrow">Discover Trusted Care</span>
+          <h2>Ready for your pet&rsquo;s next <em>happy walk?</em></h2>
+          <p>
+            Explore verified walkers near you, compare community ratings, and book a
+            safe, tailored walk for your companion.
+          </p>
+        </div>
         <a class="button" href="find-walker.html">
           Find a Walker <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
-        <a class="button button-outline" href="book-walker.html">
-          Book a Walk
-        </a>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <div id="footer"></div>
