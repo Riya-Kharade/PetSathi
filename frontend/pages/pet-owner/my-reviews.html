@@ -204,22 +204,45 @@
       z-index: 1;
     }
 
-    /* Alternating PetSathi Section Backgrounds */
+    /* Alternating PetSathi Section Backgrounds (matching homepage green bands) */
     .section-band-soft {
-      background: var(--soft);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding-block: 52px;
+      background: var(--dark);
+      color: #ffffff;
+      padding-block: 56px;
+    }
+
+    .section-band-soft .eyebrow {
+      color: #c3ddc8;
+    }
+
+    .section-band-soft .section-head-row h2 {
+      color: #ffffff;
+    }
+
+    .section-band-soft .section-head-row p {
+      color: #d5e4d8;
+    }
+
+    .section-band-soft .count-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+
+    .section-band-soft .pending-card,
+    .section-band-soft .review-card,
+    .section-band-soft .empty-state {
+      color: var(--ink);
     }
 
     .section-band-cream {
       background: var(--cream);
-      padding-block: 52px;
+      padding-block: 56px;
     }
 
     .cta-band {
       background: var(--cream);
-      padding-block: 40px 44px;
+      padding-block: 44px;
     }
 
     html body main .cta-band section.cta {
@@ -234,6 +257,15 @@
       gap: 16px;
       flex-wrap: wrap;
       margin-bottom: 24px;
+    }
+
+    .section-head-row > div:first-child {
+      text-align: left;
+    }
+
+    .section-head-row .eyebrow {
+      justify-content: flex-start;
+      margin-inline: 0;
     }
 
     .section-head-row h2 {
@@ -253,7 +285,7 @@
       gap: 6px;
       padding: 7px 14px;
       border-radius: 999px;
-      background: #ffffff;
+      background: #eaf2e9;
       border: 1px solid #d5e2d5;
       color: var(--green);
       font-family: "Manrope", sans-serif;
@@ -837,6 +869,25 @@
           </h2>
         </div>
 
+        <div class="guides-nav-search-wrap">
+          <div class="guides-nav-search-row">
+            <div class="guides-nav-search-bar">
+              <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+              <input type="text" id="guide-search-box" class="guides-nav-search-input"
+                placeholder="Search walker reviews, pending walks, or sections..."
+                aria-label="Search Reviews and Sections" />
+              <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button id="reset-search-btn" class="guides-nav-reset-btn" type="button" aria-label="Reset search and filters">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset Search</span>
+            </button>
+          </div>
+          <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+        </div>
+
         <nav class="guides-nav-grid" aria-label="Review page sections">
           <a href="#pending-reviews" class="guide-nav-item active">
             <span class="guide-nav-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></span>
@@ -1063,9 +1114,14 @@
             safe, tailored walk for your companion.
           </p>
         </div>
-        <a class="button" href="find-walker.html">
-          Find a Walker <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </a>
+        <div class="cta-actions">
+          <a class="button" href="find-walker.html">
+            Find a Walker <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="button button-outline" href="book-walker.html">
+            Book a Walk
+          </a>
+        </div>
       </section>
     </div>
   </main>
@@ -1741,7 +1797,91 @@
         showToast("Thank you! Your review has been published.");
       });
 
-      [walkerSearchInput, ratingFilterSelect, dateFilterSelect, petFilterSelect].forEach(
+      // Quick Navigation Search & Reset Search
+      const quickSearchBox = document.getElementById("guide-search-box");
+      const quickClearBtn = document.getElementById("clear-search-btn");
+      const quickResetBtn = document.getElementById("reset-search-btn");
+      const quickSearchFeedback = document.getElementById("search-feedback");
+      const quickNavItems = Array.from(document.querySelectorAll(".guides-nav-grid .guide-nav-item"));
+
+      quickNavItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          quickNavItems.forEach((nav) => nav.classList.remove("active"));
+          item.classList.add("active");
+        });
+      });
+
+      function syncQuickSearch(fromFilterInput = false) {
+        if (!quickSearchBox) return;
+        const raw = (fromFilterInput ? walkerSearchInput.value : quickSearchBox.value).trim();
+        if (fromFilterInput) {
+          quickSearchBox.value = walkerSearchInput.value;
+        } else {
+          walkerSearchInput.value = quickSearchBox.value;
+        }
+
+        const query = raw.toLowerCase();
+        if (quickClearBtn) {
+          quickClearBtn.style.display = query ? "block" : "none";
+        }
+        if (quickResetBtn) {
+          quickResetBtn.classList.toggle("has-filters", Boolean(query));
+        }
+
+        quickNavItems.forEach((item) => {
+          if (!query) {
+            item.style.display = "";
+          } else {
+            item.style.display = item.textContent.toLowerCase().includes(query) ? "inline-flex" : "none";
+          }
+        });
+
+        renderPendingReviews();
+        renderSubmittedReviews();
+
+        if (quickSearchFeedback) {
+          if (!query) {
+            quickSearchFeedback.style.display = "none";
+            quickSearchFeedback.textContent = "";
+          } else {
+            const totalVisible =
+              pendingReviewsList.querySelectorAll(".pending-card").length +
+              submittedReviewsList.querySelectorAll(".review-card").length;
+            quickSearchFeedback.style.display = "block";
+            quickSearchFeedback.textContent =
+              totalVisible === 0
+                ? `No pending or submitted reviews matching "${raw}". Click Reset Search to show all.`
+                : `Showing ${totalVisible} matching review item${totalVisible === 1 ? "" : "s"} for "${raw}".`;
+          }
+        }
+      }
+
+      if (quickSearchBox) {
+        quickSearchBox.addEventListener("input", () => syncQuickSearch(false));
+      }
+      if (quickClearBtn && quickSearchBox) {
+        quickClearBtn.addEventListener("click", () => {
+          quickSearchBox.value = "";
+          syncQuickSearch(false);
+          quickSearchBox.focus();
+        });
+      }
+      if (quickResetBtn && quickSearchBox) {
+        quickResetBtn.addEventListener("click", () => {
+          quickSearchBox.value = "";
+          walkerSearchInput.value = "";
+          ratingFilterSelect.value = "all";
+          dateFilterSelect.value = "all";
+          petFilterSelect.value = "all";
+          quickNavItems.forEach((nav, idx) => nav.classList.toggle("active", idx === 0));
+          syncQuickSearch(false);
+          quickSearchBox.focus();
+        });
+      }
+
+      walkerSearchInput.addEventListener("input", () => syncQuickSearch(true));
+
+      [ratingFilterSelect, dateFilterSelect, petFilterSelect].forEach(
         (el) => {
           el.addEventListener("input", () => {
             renderPendingReviews();
@@ -1756,11 +1896,12 @@
 
       resetFiltersBtn.addEventListener("click", () => {
         walkerSearchInput.value = "";
+        if (quickSearchBox) quickSearchBox.value = "";
         ratingFilterSelect.value = "all";
         dateFilterSelect.value = "all";
         petFilterSelect.value = "all";
-        renderPendingReviews();
-        renderSubmittedReviews();
+        quickNavItems.forEach((nav, idx) => nav.classList.toggle("active", idx === 0));
+        syncQuickSearch(false);
       });
 
       function renderAll() {
