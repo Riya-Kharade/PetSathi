@@ -464,12 +464,10 @@
       color: var(--muted);
     }
 
-    /* Review Request / Summary Card below input cards on left */
+    /* Review Request / Summary Card spanning full width below the 2-col input cards */
     .summary-card {
       position: static;
       width: 100%;
-      max-width: 680px;
-      justify-self: start;
       background: #ffffff;
       border: 1px solid var(--line);
       border-radius: 24px;
@@ -739,6 +737,25 @@
           <h2 class="quick-nav-title">
             Jump to <span>Booking Steps</span>
           </h2>
+        </div>
+
+        <div class="guides-nav-search-wrap">
+          <div class="guides-nav-search-row">
+            <div class="guides-nav-search-bar">
+              <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+              <input type="text" id="guide-search-box" class="guides-nav-search-input"
+                placeholder="Search booking steps, pet care, date, or summary..."
+                aria-label="Search Booking Steps" />
+              <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button id="reset-filters-btn" class="guides-nav-reset-btn" type="button" aria-label="Reset search">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset Search</span>
+            </button>
+          </div>
+          <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
         </div>
 
         <nav class="guides-nav-grid" aria-label="Booking steps navigation">
@@ -1409,6 +1426,82 @@
         instructionsCharCount.textContent = `${instructionsInput.value.length} / 400`;
         renderSummary();
       });
+
+      // Quick Navigation Search & Reset Search
+      const quickSearchBox = document.getElementById("guide-search-box");
+      const quickClearBtn = document.getElementById("clear-search-btn");
+      const quickResetBtn = document.getElementById("reset-filters-btn");
+      const quickSearchFeedback = document.getElementById("search-feedback");
+      const quickNavItems = Array.from(document.querySelectorAll(".guides-nav-grid .guide-nav-item"));
+      const stepCards = Array.from(document.querySelectorAll(".booking-steps-col .step-card"));
+
+      quickNavItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          quickNavItems.forEach((nav) => nav.classList.remove("active"));
+          item.classList.add("active");
+        });
+      });
+
+      function applyQuickSearch() {
+        if (!quickSearchBox) return;
+        const raw = quickSearchBox.value.trim();
+        const query = raw.toLowerCase();
+
+        if (quickClearBtn) {
+          quickClearBtn.style.display = query ? "block" : "none";
+        }
+        if (quickResetBtn) {
+          quickResetBtn.classList.toggle("has-filters", Boolean(query));
+        }
+
+        if (!query) {
+          quickNavItems.forEach((item) => { item.style.display = ""; });
+          stepCards.forEach((card) => { card.style.display = ""; });
+          if (quickSearchFeedback) {
+            quickSearchFeedback.style.display = "none";
+            quickSearchFeedback.textContent = "";
+          }
+          return;
+        }
+
+        quickNavItems.forEach((item) => {
+          item.style.display = item.textContent.toLowerCase().includes(query) ? "inline-flex" : "none";
+        });
+
+        let matches = 0;
+        stepCards.forEach((card) => {
+          const isMatch = card.textContent.toLowerCase().includes(query);
+          card.style.display = isMatch ? "" : "none";
+          if (isMatch) matches += 1;
+        });
+
+        if (quickSearchFeedback) {
+          quickSearchFeedback.style.display = "block";
+          quickSearchFeedback.textContent =
+            matches === 0
+              ? `No booking steps matching "${raw}". Click Reset Search to show all steps.`
+              : `Showing ${matches} matching booking step${matches === 1 ? "" : "s"}.`;
+        }
+      }
+
+      if (quickSearchBox) {
+        quickSearchBox.addEventListener("input", applyQuickSearch);
+      }
+      if (quickClearBtn && quickSearchBox) {
+        quickClearBtn.addEventListener("click", () => {
+          quickSearchBox.value = "";
+          applyQuickSearch();
+          quickSearchBox.focus();
+        });
+      }
+      if (quickResetBtn && quickSearchBox) {
+        quickResetBtn.addEventListener("click", () => {
+          quickSearchBox.value = "";
+          quickNavItems.forEach((nav, idx) => nav.classList.toggle("active", idx === 0));
+          applyQuickSearch();
+          quickSearchBox.focus();
+        });
+      }
 
       bookingForm.addEventListener("submit", (event) => {
         event.preventDefault();
