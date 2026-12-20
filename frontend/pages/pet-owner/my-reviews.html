@@ -204,13 +204,22 @@
       z-index: 1;
     }
 
-    /* Alternating PetSathi Section Backgrounds (matching reviews.css) */
-    html body main section.section-band-soft {
-      background: #fafcf7 !important;
-      color: #26372e !important;
-      border-top: 1px solid #e8ebe4 !important;
-      border-bottom: 1px solid #e8ebe4 !important;
-      padding-block: 56px;
+    /* Unified PetSathi Page Background (matching book-walker.html & global.css) */
+    html body.owner-reviews-page,
+    html body.owner-reviews-page main,
+    html body main section.quick-nav-band,
+    html body main section.section-band-soft,
+    html body main section.section-band-cream,
+    html body main .cta-band {
+      background: var(--cream) !important;
+      color: var(--ink) !important;
+      border-top: none !important;
+      border-bottom: none !important;
+    }
+
+    html body main section.section-band-soft,
+    html body main section.section-band-cream {
+      padding-block: 44px;
       width: 100%;
     }
 
@@ -256,15 +265,7 @@
       padding: 0 !important;
     }
 
-    html body main section.section-band-cream {
-      background: #ffffff !important;
-      color: #26372e !important;
-      padding-block: 56px;
-      width: 100%;
-    }
-
     .cta-band {
-      background: #ffffff;
       padding-block: 36px 44px;
     }
 
