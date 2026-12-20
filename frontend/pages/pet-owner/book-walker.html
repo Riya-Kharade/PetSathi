@@ -116,103 +116,64 @@
       flex-shrink: 0;
     }
 
-    /* Quick Nav */
-    .quick-nav-section {
-      padding-block: 10px 28px;
+    /* Quick Nav adjustments reusing global.css .guides-nav-strip */
+    .quick-nav-band {
+      padding-block: 8px 18px;
     }
 
-    .quick-nav-card {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 20px 24px;
-      box-shadow: 0 12px 32px rgba(35, 57, 43, 0.05);
-      display: grid;
-      gap: 14px;
-    }
-
-    .owner-portal-links {
+    .owner-portal-strip {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 8px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #e4efe5;
+      position: relative;
+      z-index: 1;
     }
 
-    .portal-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 13px;
-      border-radius: 999px;
-      background: var(--soft);
-      color: var(--ink);
-      font-family: "DM Sans", sans-serif;
-      font-size: 0.84rem;
-      font-weight: 600;
-      transition: 0.2s ease;
-    }
-
-    .portal-link:hover {
-      background: #e1ece0;
-      color: var(--dark);
-    }
-
-    .portal-link.is-active {
-      background: var(--green);
-      color: #ffffff;
-    }
-
-    .quick-anchor-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .quick-anchor-label {
-      font-family: "Manrope", sans-serif;
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-right: 4px;
-    }
-
-    .quick-pill {
+    .owner-portal-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
-      border: 1px solid #d9e2d8;
-      background: #fcfaf5;
-      color: var(--ink);
+      background: #f4faf5;
+      border: 1px solid #cde4d3;
+      color: #1a2e22;
       font-family: "DM Sans", sans-serif;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       transition: 0.2s ease;
     }
 
-    .quick-pill:hover {
+    .owner-portal-link:hover {
+      background: #eaf5ed;
       border-color: var(--green);
-      background: #eaf2e9;
       color: var(--green);
     }
 
-    /* Main Booking Workspace */
+    .owner-portal-link.is-active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    /* Main Booking Workspace: 2-column input cards + Review Request below on left */
     .booking-workspace {
       padding-block: 16px 56px;
       display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 26px;
+      grid-template-columns: 1fr;
+      gap: 28px;
       align-items: start;
     }
 
     .booking-steps-col {
       display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
+      align-items: stretch;
     }
 
     .step-card {
@@ -221,8 +182,10 @@
       border-radius: 22px;
       padding: 26px;
       box-shadow: 0 12px 30px rgba(35, 57, 43, 0.05);
-      display: grid;
+      display: flex;
+      flex-direction: column;
       gap: 16px;
+      height: 100%;
     }
 
     .step-head {
@@ -501,14 +464,16 @@
       color: var(--muted);
     }
 
-    /* Sticky Summary Card */
+    /* Review Request / Summary Card below input cards on left */
     .summary-card {
-      position: sticky;
-      top: 96px;
+      position: static;
+      width: 100%;
+      max-width: 680px;
+      justify-self: start;
       background: #ffffff;
       border: 1px solid var(--line);
       border-radius: 24px;
-      padding: 26px;
+      padding: 28px;
       box-shadow: var(--shadow);
       display: grid;
       gap: 18px;
@@ -646,12 +611,12 @@
         grid-template-columns: 1fr;
       }
 
-      .booking-workspace {
+      .booking-steps-col {
         grid-template-columns: 1fr;
       }
 
       .summary-card {
-        position: static;
+        max-width: none;
       }
 
       .datetime-row {
@@ -666,8 +631,7 @@
       }
 
       .step-card,
-      .summary-card,
-      .quick-nav-card {
+      .summary-card {
         padding: 18px;
       }
     }
@@ -752,26 +716,67 @@
     </section>
 
     <!-- 2. QUICK NAVIGATION -->
-    <section class="section-wrap quick-nav-section" aria-label="Pet Owner navigation and booking steps">
-      <div class="quick-nav-card">
-        <nav class="owner-portal-links" aria-label="Pet Owner portal pages">
-          <a class="portal-link" href="index.html"><i class="fa-solid fa-gauge"></i> Dashboard</a>
-          <a class="portal-link" href="my-pets.html"><i class="fa-solid fa-paw"></i> My Pets</a>
-          <a class="portal-link" href="find-walker.html"><i class="fa-solid fa-magnifying-glass"></i> Find a Walker</a>
-          <a class="portal-link is-active" href="book-walker.html" aria-current="page"><i class="fa-solid fa-calendar-plus"></i> Book a Walker</a>
-          <a class="portal-link" href="my-bookings.html"><i class="fa-solid fa-calendar-check"></i> My Bookings</a>
-          <a class="portal-link" href="my-reviews.html"><i class="fa-solid fa-star"></i> My Reviews</a>
-          <a class="portal-link" href="profile-notifications.html"><i class="fa-solid fa-user-bell"></i> Profile &amp; Notifications</a>
+    <section class="quick-nav-band" id="quick-navigation" aria-label="Quick Navigation">
+      <div class="guides-nav-strip">
+        <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+        </div>
+        <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+        </div>
+
+        <div class="quick-nav-header">
+          <div class="quick-nav-eyebrow-wrap">
+            <span class="quick-nav-line"></span>
+            <div class="quick-nav-badge">
+              <i class="fa-regular fa-compass" aria-hidden="true"></i>
+              <span>QUICK NAVIGATION</span>
+            </div>
+            <span class="quick-nav-line"></span>
+          </div>
+          <h2 class="quick-nav-title">
+            Jump to <span>Booking Steps</span>
+          </h2>
+        </div>
+
+        <nav class="guides-nav-grid" aria-label="Booking steps navigation">
+          <a href="#select-pet" class="guide-nav-item active">
+            <span class="guide-nav-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">1. Select Pet</span>
+          </a>
+
+          <a href="#choose-service" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-person-walking-with-cane" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">2. Choose Service</span>
+          </a>
+
+          <a href="#select-datetime" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">3. Select Date &amp; Time</span>
+          </a>
+
+          <a href="#booking-details" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">4. Booking Details</span>
+          </a>
+
+          <a href="#confirm-booking" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">5. Confirm Booking</span>
+          </a>
         </nav>
 
-        <div class="quick-anchor-row">
-          <span class="quick-anchor-label">Quick Navigation</span>
-          <a class="quick-pill" href="#select-pet"><i class="fa-solid fa-1"></i> Select Pet</a>
-          <a class="quick-pill" href="#choose-service"><i class="fa-solid fa-2"></i> Choose Service</a>
-          <a class="quick-pill" href="#select-datetime"><i class="fa-solid fa-3"></i> Select Date &amp; Time</a>
-          <a class="quick-pill" href="#booking-details"><i class="fa-solid fa-4"></i> Booking Details</a>
-          <a class="quick-pill" href="#confirm-booking"><i class="fa-solid fa-5"></i> Confirm Booking</a>
-        </div>
+        <nav class="owner-portal-strip" aria-label="Pet Owner portal pages">
+          <a class="owner-portal-link" href="index.html"><i class="fa-solid fa-gauge" aria-hidden="true"></i> Dashboard</a>
+          <a class="owner-portal-link" href="my-pets.html"><i class="fa-solid fa-paw" aria-hidden="true"></i> My Pets</a>
+          <a class="owner-portal-link" href="find-walker.html"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Find a Walker</a>
+          <a class="owner-portal-link is-active" href="book-walker.html" aria-current="page"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i> Book a Walker</a>
+          <a class="owner-portal-link" href="my-bookings.html"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> My Bookings</a>
+          <a class="owner-portal-link" href="my-reviews.html"><i class="fa-solid fa-star" aria-hidden="true"></i> My Reviews</a>
+          <a class="owner-portal-link" href="profile-notifications.html"><i class="fa-solid fa-user" aria-hidden="true"></i> Profile &amp; Notifications</a>
+        </nav>
       </div>
     </section>
 
@@ -914,14 +919,9 @@
           and track every booking effortlessly from your owner dashboard.
         </p>
       </div>
-      <div class="hero-actions" style="margin-top: 0;">
-        <a class="button" href="find-walker.html">
-          Browse More Walkers <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </a>
-        <a class="button button-outline" href="my-pets.html">
-          Manage My Pets
-        </a>
-      </div>
+      <a class="button" href="find-walker.html">
+        Browse More Walkers <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
     </section>
   </main>
 
