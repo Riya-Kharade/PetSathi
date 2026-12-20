@@ -139,143 +139,19 @@
       color: var(--green);
     }
 
-    /* 2. Quick Navigation, Search & Reset */
-    .quick-nav-section {
-      padding: 12px 0 42px;
+    html body main section.article-hero .hero-blob {
+      background-color: #e8f0e4 !important;
     }
 
-    .quick-nav-card {
-      background: #f5f9f2;
-      border: 1px solid #dce8db;
-      border-radius: 26px;
-      padding: 32px 34px;
+    /* Preserve .dog-topics-heading soft green banner over global.css white rule */
+    html body main .dog-topics-heading {
+      background: #f4faf5 !important;
+      border: 1px solid #dceade !important;
     }
 
-    .quick-nav-header {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .quick-nav-header h2 {
-      margin: 0 0 6px;
-      font-size: clamp(1.5rem, 2.5vw, 2rem);
-      color: #1a2e22;
-    }
-
-    .quick-nav-header p {
-      margin: 0;
-      font-size: 0.96rem;
-      color: #506256;
-    }
-
-    .quick-search-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      max-width: 760px;
-      margin: 0 auto 22px;
-    }
-
-    .quick-search-box {
-      flex: 1 1 320px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 16px;
-      background: #ffffff;
-      border: 1px solid #cfe0d0;
-      border-radius: 999px;
-    }
-
-    .quick-search-box:focus-within {
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(40, 104, 73, 0.12);
-    }
-
-    .quick-search-box i {
-      color: var(--green);
-    }
-
-    .quick-search-box input {
-      flex: 1;
-      border: none;
-      background: transparent;
-      font-family: inherit;
-      font-size: 0.95rem;
-      color: #1a2e22;
-      outline: none;
-    }
-
-    .quick-reset-btn {
-      padding: 11px 20px;
-      border-radius: 999px;
-      border: 1px solid #c9decb;
-      background: #ffffff;
-      color: var(--green);
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .quick-reset-btn:hover {
-      background: #eaf5ed;
-      border-color: var(--green);
-    }
-
-    .quick-search-feedback {
-      text-align: center;
-      margin: 0 0 16px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--green);
-    }
-
-    .quick-nav-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .quick-nav-pill {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: #ffffff;
-      border: 1px solid #d5e6d8;
-      color: #1c2b20;
-      font-size: 0.88rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .quick-nav-pill:hover {
-      transform: translateY(-2px);
-      background: #eaf5ed;
-      border-color: var(--green);
-      box-shadow: 0 8px 18px rgba(40, 104, 73, 0.1);
-    }
-
-    .quick-nav-pill i {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: #eaf5ed;
-      color: var(--green);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-size: 0.85rem;
+    /* 2. Quick Navigation (matching global.css .guides-nav-strip) */
+    .quick-nav-band {
+      padding: 0 0 24px;
     }
 
     /* 3. Main Article Content (Clean Editorial Layout) */
@@ -382,45 +258,28 @@
 
     /* 4. Daily Bonding Tips Section */
     .bonding-tips-section {
-      background: #f4f8f2;
-      padding: 64px 0;
-    }
-
-    .section-heading-center {
-      text-align: center;
-      max-width: 720px;
-      margin: 0 auto 38px;
-    }
-
-    .section-heading-center .eyebrow {
-      margin-bottom: 10px;
-    }
-
-    .section-heading-center h2 {
-      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
-      color: #1a2e22;
-      margin: 0 0 12px;
-    }
-
-    .section-heading-center p {
-      margin: 0;
-      font-size: 1rem;
-      line-height: 1.7;
-      color: #506256;
+      background: #ffffff;
+      padding: 48px 0 56px;
     }
 
     .tips-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      gap: 22px;
+      align-items: stretch;
     }
 
     .tip-card {
       background: #ffffff;
       border: 1px solid #dce8db;
       border-radius: 20px;
-      padding: 24px;
+      padding: 28px 24px;
       box-shadow: 0 6px 20px rgba(26, 46, 34, 0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      height: 100%;
       transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
@@ -430,21 +289,23 @@
     }
 
     .tip-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
       background: #eaf5ed;
       color: var(--green);
       display: grid;
       place-items: center;
-      font-size: 1.15rem;
-      margin-bottom: 14px;
+      font-size: 1.25rem;
+      margin: 0 auto 16px;
+      flex-shrink: 0;
     }
 
     .tip-card h3 {
-      margin: 0 0 8px;
-      font-size: 1.12rem;
+      margin: 0 0 10px;
+      font-size: 1.15rem;
       color: #1a2e22;
+      text-align: center;
     }
 
     .tip-card p {
@@ -452,17 +313,19 @@
       font-size: 0.93rem;
       line-height: 1.65;
       color: #4d6253;
+      text-align: center;
     }
 
     /* 5. Related Articles Section */
     .related-section {
-      padding: 64px 0 46px;
+      padding: 48px 0 46px;
     }
 
     .related-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
+      align-items: stretch;
     }
 
     .related-card {
@@ -472,6 +335,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      height: 100%;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
@@ -487,15 +351,17 @@
     }
 
     .related-card-body {
-      padding: 22px;
+      padding: 24px 22px;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      text-align: center;
       flex: 1;
     }
 
     .related-tag {
       display: inline-block;
-      align-self: flex-start;
+      align-self: center;
       padding: 4px 10px;
       border-radius: 999px;
       background: #eaf5ed;
@@ -552,10 +418,6 @@
 
     /* Responsive Breakpoints */
     @media (max-width: 960px) {
-      .quick-nav-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
       .article-chapter.with-media {
         grid-template-columns: 1fr;
       }
@@ -567,11 +429,6 @@
     }
 
     @media (max-width: 640px) {
-      .quick-nav-card {
-        padding: 20px 18px;
-      }
-
-      .quick-nav-grid,
       .chapter-points,
       .tips-grid,
       .related-grid {
@@ -636,61 +493,86 @@
     </section>
 
     <!-- 2. Quick Navigation -->
-    <section class="quick-nav-section section-wrap" id="quick-nav" aria-label="Article Quick Navigation">
-      <div class="quick-nav-card">
+    <section class="quick-nav-band" id="quick-nav" aria-label="Article Quick Navigation">
+      <div class="guides-nav-strip">
+        <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+        </div>
+        <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+        </div>
+
         <div class="quick-nav-header">
-          <h2>Quick Navigation &amp; Article Search</h2>
-          <p>Search topics inside this guide or jump directly to any chapter below.</p>
-        </div>
-
-        <div class="quick-search-row">
-          <div class="quick-search-box">
-            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-            <input
-              type="search"
-              id="articleSearchInput"
-              placeholder="Search topics (e.g., trust, routine, dogs, cats, playtime)..."
-              aria-label="Search article topics"
-            />
+          <div class="quick-nav-eyebrow-wrap">
+            <span class="quick-nav-line"></span>
+            <div class="quick-nav-badge">
+              <i class="fa-regular fa-compass" aria-hidden="true"></i>
+              <span>QUICK NAVIGATION &amp; FILTER</span>
+            </div>
+            <span class="quick-nav-line"></span>
           </div>
-          <button type="button" class="quick-reset-btn" id="articleResetBtn">
-            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset
-          </button>
+          <h2 class="quick-nav-title">
+            Jump to <span>Article Chapters</span>
+          </h2>
         </div>
-        <p class="quick-search-feedback" id="articleSearchFeedback" hidden aria-live="polite"></p>
 
-        <nav class="quick-nav-grid" aria-label="Jump to article sections">
-          <a class="quick-nav-pill" href="#understanding-the-bond">
-            <i class="fa-solid fa-handshake" aria-hidden="true"></i>
-            <span>Understanding the Bond</span>
+        <div class="guides-nav-search-wrap">
+          <div class="guides-nav-search-row">
+            <div class="guides-nav-search-bar">
+              <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+              <input
+                type="text"
+                id="articleSearchInput"
+                class="guides-nav-search-input"
+                placeholder="Search topics (e.g., trust, routine, dogs, cats, playtime)..."
+                aria-label="Search article topics"
+              />
+              <button id="clearSearchBtn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button type="button" class="guides-nav-reset-btn" id="articleResetBtn">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset Filters</span>
+            </button>
+          </div>
+          <div class="search-feedback-text" id="articleSearchFeedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <nav class="guides-nav-grid" aria-label="Jump to article sections">
+          <a class="guide-nav-item active" href="#understanding-the-bond">
+            <span class="guide-nav-icon"><i class="fa-solid fa-handshake" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Understanding the Bond</span>
           </a>
-          <a class="quick-nav-pill" href="#spending-quality-time">
-            <i class="fa-solid fa-clock" aria-hidden="true"></i>
-            <span>Spending Quality Time</span>
+          <a class="guide-nav-item" href="#spending-quality-time">
+            <span class="guide-nav-icon"><i class="fa-solid fa-clock" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Spending Quality Time</span>
           </a>
-          <a class="quick-nav-pill" href="#understanding-pet-needs">
-            <i class="fa-solid fa-ear-listen" aria-hidden="true"></i>
-            <span>Understanding Your Pet&apos;s Needs</span>
+          <a class="guide-nav-item" href="#understanding-pet-needs">
+            <span class="guide-nav-icon"><i class="fa-solid fa-ear-listen" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Understanding Your Pet&apos;s Needs</span>
           </a>
-          <a class="quick-nav-pill" href="#positive-reinforcement">
-            <i class="fa-solid fa-star" aria-hidden="true"></i>
-            <span>Positive Reinforcement</span>
+          <a class="guide-nav-item" href="#positive-reinforcement">
+            <span class="guide-nav-icon"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Positive Reinforcement</span>
           </a>
-          <a class="quick-nav-pill" href="#playtime-and-activities">
-            <i class="fa-solid fa-baseball" aria-hidden="true"></i>
-            <span>Playtime and Activities</span>
+          <a class="guide-nav-item" href="#playtime-and-activities">
+            <span class="guide-nav-icon"><i class="fa-solid fa-baseball" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Playtime and Activities</span>
           </a>
-          <a class="quick-nav-pill" href="#building-a-routine">
-            <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
-            <span>Building a Routine</span>
+          <a class="guide-nav-item" href="#building-a-routine">
+            <span class="guide-nav-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Building a Routine</span>
           </a>
-          <a class="quick-nav-pill" href="#respecting-personal-space">
-            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-            <span>Respecting Personal Space</span>
+          <a class="guide-nav-item" href="#respecting-personal-space">
+            <span class="guide-nav-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Respecting Personal Space</span>
           </a>
-          <a class="quick-nav-pill" href="#signs-of-trust">
-            <i class="fa-solid fa-face-smile" aria-hidden="true"></i>
-            <span>Signs of Trust and Comfort</span>
+          <a class="guide-nav-item" href="#signs-of-trust">
+            <span class="guide-nav-icon"><i class="fa-solid fa-face-smile" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Signs of Trust and Comfort</span>
           </a>
         </nav>
       </div>
@@ -873,10 +755,32 @@
     <!-- 4. Bonding Tips Section -->
     <section class="bonding-tips-section" id="bonding-tips" aria-labelledby="bonding-tips-title">
       <div class="section-wrap">
-        <div class="section-heading-center">
-          <div class="eyebrow">SIMPLE DAILY HABITS</div>
-          <h2 id="bonding-tips-title">6 Everyday Bonding Activities to Try Today</h2>
-          <p>Small, joyful rituals practiced for just a few minutes each day create lifelong closeness.</p>
+        <div class="dog-topics-heading">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+
+          <div class="heading-content">
+            <span class="heading-label">
+              <i class="fa-solid fa-heart" aria-hidden="true"></i>
+              SIMPLE DAILY HABITS
+            </span>
+            <h2 id="bonding-tips-title">
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              6 Everyday Bonding <span>Activities to Try Today</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
+            <p>Small, joyful rituals practiced for just a few minutes each day create lifelong closeness.</p>
+          </div>
         </div>
 
         <div class="tips-grid">
@@ -921,10 +825,32 @@
 
     <!-- 5. Related Articles -->
     <section class="related-section section-wrap" aria-labelledby="related-articles-title">
-      <div class="section-heading-center">
-        <div class="eyebrow">KEEP EXPLORING</div>
-        <h2 id="related-articles-title">Related Training &amp; Pet Care Guides</h2>
-        <p>Continue learning positive behaviour, daily exercise, and species-specific care across PetSathi.</p>
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+
+        <div class="heading-content">
+          <span class="heading-label">
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+            KEEP EXPLORING
+          </span>
+          <h2 id="related-articles-title">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Related Training &amp; <span>Pet Care Guides</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Continue learning positive behaviour, daily exercise, and species-specific care across PetSathi.</p>
+        </div>
       </div>
 
       <div class="related-grid">
@@ -1003,15 +929,35 @@
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       const searchInput = document.getElementById("articleSearchInput");
+      const clearBtn = document.getElementById("clearSearchBtn");
       const resetBtn = document.getElementById("articleResetBtn");
       const feedbackEl = document.getElementById("articleSearchFeedback");
       const emptyEl = document.getElementById("articleEmptyState");
       const chapters = Array.from(document.querySelectorAll(".article-chapter"));
+      const navItems = Array.from(document.querySelectorAll(".guides-nav-grid .guide-nav-item"));
+
+      navItems.forEach(function (item) {
+        item.addEventListener("click", function () {
+          navItems.forEach(function (nav) { nav.classList.remove("active"); });
+          item.classList.add("active");
+        });
+      });
 
       function filterArticle() {
         const raw = searchInput ? searchInput.value.trim() : "";
         const query = raw.toLowerCase();
         let visibleCount = 0;
+
+        if (clearBtn) {
+          clearBtn.style.display = query ? "block" : "none";
+        }
+        if (resetBtn) {
+          resetBtn.classList.toggle("has-filters", Boolean(query));
+        }
+
+        navItems.forEach(function (item) {
+          item.style.display = !query || item.textContent.toLowerCase().indexOf(query) !== -1 ? "inline-flex" : "none";
+        });
 
         chapters.forEach(function (chapter) {
           const matches = !query || chapter.textContent.toLowerCase().indexOf(query) !== -1;
@@ -1025,10 +971,10 @@
 
         if (feedbackEl) {
           if (!query) {
-            feedbackEl.hidden = true;
+            feedbackEl.style.display = "none";
             feedbackEl.textContent = "";
           } else {
-            feedbackEl.hidden = false;
+            feedbackEl.style.display = "block";
             feedbackEl.textContent =
               visibleCount === 1
                 ? 'Showing 1 matching section for "' + raw + '"'
@@ -1041,12 +987,23 @@
         searchInput.addEventListener("input", filterArticle);
       }
 
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          if (searchInput) {
+            searchInput.value = "";
+            searchInput.focus();
+          }
+          filterArticle();
+        });
+      }
+
       if (resetBtn) {
         resetBtn.addEventListener("click", function () {
           if (searchInput) {
             searchInput.value = "";
             searchInput.focus();
           }
+          navItems.forEach(function (nav, idx) { nav.classList.toggle("active", idx === 0); });
           filterArticle();
         });
       }
