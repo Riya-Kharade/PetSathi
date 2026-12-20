@@ -205,39 +205,43 @@
     }
 
     /* Alternating PetSathi Section Backgrounds (matching homepage green bands) */
-    .section-band-soft {
-      background: var(--dark);
-      color: #ffffff;
+    html body main section.section-band-soft {
+      background: #1d5039 !important;
+      color: #ffffff !important;
       padding-block: 56px;
+      width: 100%;
     }
 
-    .section-band-soft .eyebrow {
-      color: #c3ddc8;
+    html body main section.section-band-soft .eyebrow {
+      color: #c3ddc8 !important;
     }
 
-    .section-band-soft .section-head-row h2 {
-      color: #ffffff;
+    html body main section.section-band-soft .section-head-row h2 {
+      color: #ffffff !important;
+      text-align: left !important;
     }
 
-    .section-band-soft .section-head-row p {
-      color: #d5e4d8;
+    html body main section.section-band-soft .section-head-row p {
+      color: #d5e4d8 !important;
+      text-align: left !important;
     }
 
-    .section-band-soft .count-badge {
+    html body main section.section-band-soft .count-badge {
       background: rgba(255, 255, 255, 0.14);
       border-color: rgba(255, 255, 255, 0.28);
       color: #ffffff;
     }
 
-    .section-band-soft .pending-card,
-    .section-band-soft .review-card,
-    .section-band-soft .empty-state {
+    html body main section.section-band-soft .pending-card,
+    html body main section.section-band-soft .review-card,
+    html body main section.section-band-soft .empty-state {
       color: var(--ink);
     }
 
-    .section-band-cream {
-      background: var(--cream);
+    html body main section.section-band-cream {
+      background: var(--cream) !important;
       padding-block: 56px;
+      width: 100%;
     }
 
     .cta-band {
@@ -259,12 +263,13 @@
       gap: 16px;
       flex-wrap: wrap;
       margin-bottom: 24px;
+      text-align: left !important;
     }
 
     .section-head-row > div:first-child {
       flex: 1;
       min-width: 0;
-      text-align: left;
+      text-align: left !important;
     }
 
     .section-head-row .eyebrow,
@@ -279,9 +284,14 @@
       text-align: left !important;
     }
 
-    .section-head-row h2 {
+    html body main section .section-head-row h2 {
       margin: 6px 0 6px;
       font-size: clamp(1.7rem, 3vw, 2.25rem);
+      text-align: left !important;
+    }
+
+    html body main section .section-head-row p {
+      text-align: left !important;
     }
 
     .section-head-row p {
