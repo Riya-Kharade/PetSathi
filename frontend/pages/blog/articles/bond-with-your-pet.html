@@ -143,11 +143,116 @@
       background-color: #e8f0e4 !important;
     }
 
-    /* Preserve .dog-topics-heading soft green banner over global.css white rule */
+    /* PetSathi .dog-topics-heading banner (from reviews.css) */
     html body main .dog-topics-heading {
+      position: relative;
+      width: 100%;
+      margin: 0 auto 38px;
+      padding: 42px 35px 36px;
+      overflow: hidden;
+      text-align: center;
+      border-radius: 35px;
+      border: 1px solid #dcebc9 !important;
       background: #f4faf5 !important;
-      border: 1px solid #dceade !important;
+      box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
     }
+
+    .corner-wave {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wave-tl { top: 0; left: 0; width: 220px; height: 130px; }
+    .wave-br { bottom: 0; right: 0; width: 220px; height: 130px; }
+
+    .heading-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .heading-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 20px;
+      margin-bottom: 16px;
+      border-radius: 50px;
+      background: #edf6df;
+      border: 1px solid #dcebc9;
+      color: #246b43;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .heading-label i {
+      font-size: 14px;
+      color: #246b43;
+    }
+
+    .dog-topics-heading h2 {
+      color: #263b30;
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 700;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dog-topics-heading h2 span {
+      color: #28764a;
+    }
+
+    .heading-burst {
+      display: inline-block;
+      position: relative;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .heading-burst span {
+      position: absolute;
+      background: #60a872;
+      border-radius: 9999px;
+    }
+
+    .heading-burst.left span { right: 0; transform-origin: right center; }
+    .heading-burst.left span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+    .heading-burst.left span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.left span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+
+    .heading-burst.right span { left: 0; transform-origin: left center; }
+    .heading-burst.right span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+    .heading-burst.right span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.right span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+
+    .dog-topics-heading p {
+      max-width: 700px;
+      margin: 0 auto;
+      color: #64736a;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .paw {
+      position: absolute;
+      color: rgba(115, 173, 91, 0.28);
+      z-index: 1;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .paw-left-1 { top: 64px; left: 96px; font-size: 56px; transform: rotate(20deg); }
+    .paw-left-2 { bottom: 22px; left: 74px; font-size: 36px; transform: rotate(-15deg); }
+    .paw-right-1 { top: 58px; right: 74px; font-size: 54px; transform: rotate(18deg); }
+    .paw-right-2 { bottom: 30px; right: 132px; font-size: 36px; transform: rotate(-15deg); }
 
     /* 2. Quick Navigation (matching global.css .guides-nav-strip) */
     .quick-nav-band {
