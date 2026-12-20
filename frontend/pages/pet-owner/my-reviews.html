@@ -1,0 +1,2011 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Rate completed walker bookings, submit reviews, and manage your PetSathi owner feedback in one place." />
+  <title>My Reviews &amp; Ratings | PetSathi</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../../css/global.css" />
+  <link rel="stylesheet" href="../../css/home.css" />
+  <link rel="stylesheet" href="../../css/inner.css" />
+
+  <style>
+    .owner-reviews-page main {
+      padding-bottom: 0;
+    }
+
+    /* Hero matching PetSathi homepage layout */
+    .owner-hero {
+      min-height: calc(100vh - 76px);
+      padding-block: 44px 56px;
+    }
+
+    .owner-badge-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #eaf2e9;
+      color: var(--green);
+      font-family: "Manrope", "DM Sans", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+      margin-top: 22px;
+      max-width: 580px;
+    }
+
+    .hero-stat-pill {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 14px;
+      box-shadow: 0 8px 24px rgba(35, 57, 43, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      height: 100%;
+      min-height: 94px;
+    }
+
+    .hero-stat-pill small {
+      display: block;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .hero-stat-pill strong {
+      display: block;
+      font-family: "Manrope", sans-serif;
+      font-size: 1.32rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--dark);
+      margin: 0;
+    }
+
+    .floating-icon-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #eaf2e9;
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* Quick Nav reusing global.css .guides-nav-strip */
+    .quick-nav-band {
+      padding-block: 8px 24px;
+    }
+
+    .owner-portal-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid #e4efe5;
+      position: relative;
+      z-index: 1;
+    }
+
+    .owner-portal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #f4faf5;
+      border: 1px solid #cde4d3;
+      color: #1a2e22;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .owner-portal-link:hover {
+      background: #eaf5ed;
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .owner-portal-link.is-active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    /* Filter Bar inside Quick Nav */
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(3, 1fr) auto;
+      gap: 12px;
+      align-items: end;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid #e4efe5;
+      position: relative;
+      z-index: 1;
+    }
+
+    .filter-field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .filter-field label {
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .filter-input,
+    .filter-select,
+    .form-control {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid #d5ddd4;
+      background: #fcfaf5;
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.92rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .filter-input:focus,
+    .filter-select:focus,
+    .form-control:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(40, 104, 73, 0.14);
+      background: #ffffff;
+    }
+
+    .filter-summary {
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 12px 0 0;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Unified PetSathi White Canvas (matching global.css lines 1044-1060) */
+    html body.owner-reviews-page,
+    html body.owner-reviews-page main,
+    html body main section.owner-hero,
+    html body main section.owner-hero .hero-copy,
+    html body main section.owner-hero .hero-stats-grid,
+    html body main section.owner-hero .hero-actions,
+    html body main section.quick-nav-band,
+    html body main section.section-band-soft,
+    html body main section.section-band-cream,
+    html body main .cta-band {
+      background: #ffffff !important;
+      background-color: #ffffff !important;
+      color: var(--ink) !important;
+      border-top: none !important;
+      border-bottom: none !important;
+    }
+
+    html body main section.owner-hero .hero-blob {
+      background-color: #e8f0e4 !important;
+    }
+
+    html body main section.section-band-soft,
+    html body main section.section-band-cream {
+      padding-block: 44px;
+      width: 100%;
+    }
+
+    html body main section.section-band-soft .eyebrow,
+    html body main section.section-band-cream .eyebrow {
+      color: #1e6f43 !important;
+    }
+
+    html body main section.section-band-soft .section-head-row h2,
+    html body main section.section-band-cream .section-head-row h2 {
+      color: #1a2e22 !important;
+      text-align: left !important;
+    }
+
+    html body main section.section-band-soft .section-head-row p,
+    html body main section.section-band-cream .section-head-row p {
+      color: #55665c !important;
+      text-align: left !important;
+    }
+
+    html body main section.section-band-soft .count-badge,
+    html body main section.section-band-cream .count-badge {
+      background: #edf7f0;
+      border: 1px solid #b7deb8;
+      color: #1e6f43;
+    }
+
+    html body main section.section-band-soft > .section-wrap,
+    html body main section.section-band-cream > .section-wrap,
+    html body main section.section-band-soft .section-head-row,
+    html body main section.section-band-cream .section-head-row,
+    html body main section.section-band-soft .section-head-row > div,
+    html body main section.section-band-cream .section-head-row > div,
+    html body main section.section-band-soft .pending-grid,
+    html body main section.section-band-soft .submitted-grid {
+      background: transparent !important;
+      box-shadow: none !important;
+      border: none !important;
+    }
+
+    html body main section.section-band-soft > .section-wrap,
+    html body main section.section-band-cream > .section-wrap {
+      padding: 0 !important;
+    }
+
+    .cta-band {
+      padding-block: 36px 44px;
+    }
+
+    html body main .cta-band section.cta {
+      width: min(1160px, calc(100% - 48px)) !important;
+      max-width: 1160px !important;
+      margin: 0 auto !important;
+      padding: 40px 48px !important;
+    }
+
+    .section-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      text-align: left !important;
+    }
+
+    .section-head-row > div:first-child {
+      flex: 1;
+      min-width: 0;
+      text-align: left !important;
+    }
+
+    .section-head-row .eyebrow,
+    .policy-sidebar .eyebrow {
+      display: inline-block !important;
+      margin: 0 0 8px 0 !important;
+      padding: 0 !important;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      text-align: left !important;
+    }
+
+    html body main section .section-head-row h2 {
+      margin: 6px 0 6px;
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      text-align: left !important;
+    }
+
+    html body main section .section-head-row p {
+      text-align: left !important;
+    }
+
+    .section-head-row p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #eaf2e9;
+      border: 1px solid #d5e2d5;
+      color: var(--green);
+      font-family: "Manrope", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    #resetFiltersBtn {
+      min-height: 42px;
+      padding: 0 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    /* Pending Reviews Grid */
+    .pending-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .pending-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 28px rgba(35, 57, 43, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pending-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .pending-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .walker-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      object-fit: cover;
+      background: #eaf2e9;
+      border: 2px solid #dce8dc;
+      flex-shrink: 0;
+    }
+
+    .pending-top h3 {
+      margin: 0 0 2px;
+      font-size: 1.15rem;
+      letter-spacing: -0.3px;
+    }
+
+    .pending-top small {
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .pending-meta {
+      display: grid;
+      gap: 7px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--soft);
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+
+    .pending-meta div {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pending-meta i {
+      color: var(--green);
+      width: 16px;
+      text-align: center;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #eaf2e9;
+      color: var(--green);
+      width: fit-content;
+    }
+
+    /* Write Review Card */
+    .review-form-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 14px 36px rgba(35, 57, 43, 0.06);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .review-form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .form-field label {
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .star-picker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .star-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid #d5ddd4;
+      background: #fcfaf5;
+      color: #b7c2b9;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: 0.18s ease;
+    }
+
+    .star-btn:hover,
+    .star-btn.is-active {
+      border-color: #e2ad3f;
+      background: #fff8e8;
+      color: #d99b1e;
+      transform: translateY(-1px);
+    }
+
+    .rating-label-text {
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+
+    .char-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .policy-sidebar {
+      background: var(--soft);
+      border: 1px solid #dce6da;
+      border-radius: 18px;
+      padding: 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .policy-sidebar h3 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .policy-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .policy-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.5;
+    }
+
+    .policy-list i {
+      color: var(--green);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    /* Submitted Reviews Grid */
+    .submitted-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .review-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 10px 28px rgba(35, 57, 43, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .review-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .review-walker-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .review-walker-info h3 {
+      margin: 0 0 2px;
+      font-size: 1.15rem;
+      letter-spacing: -0.3px;
+    }
+
+    .review-walker-info small {
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .review-stars-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fff8e8;
+      border: 1px solid #f0dfb2;
+      color: #b57b0d;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .review-stars-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #e2ad3f;
+      font-size: 0.95rem;
+    }
+
+    .review-stars-row .star-muted {
+      color: #d8dfd8;
+    }
+
+    .review-feedback-text {
+      margin: 0;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .review-extra-note {
+      margin: 0;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: var(--soft);
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+
+    .review-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .review-meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fcfaf5;
+      border: 1px solid var(--line);
+    }
+
+    .review-card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .action-btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #d5ddd4;
+      background: #ffffff;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s ease;
+    }
+
+    .btn-sm:hover {
+      border-color: var(--green);
+      color: var(--green);
+      background: #eaf2e9;
+    }
+
+    .btn-sm.btn-danger:hover {
+      border-color: #c94a4a;
+      color: #a62b2b;
+      background: #fdecec;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: #ffffff;
+      border: 1px dashed #c8d5c7;
+      border-radius: 20px;
+      padding: 36px 24px;
+      text-align: center;
+      display: grid;
+      gap: 10px;
+      justify-items: center;
+    }
+
+    .empty-state-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: #eaf2e9;
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+    }
+
+    .empty-state h3 {
+      margin: 4px 0 0;
+      font-size: 1.25rem;
+    }
+
+    .empty-state p {
+      margin: 0;
+      max-width: 460px;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Toast */
+    .owner-toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 999;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: var(--dark);
+      color: #ffffff;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 14px 32px rgba(20, 40, 30, 0.22);
+      display: none;
+      align-items: center;
+      gap: 9px;
+      max-width: 380px;
+    }
+
+    .owner-toast.is-visible {
+      display: inline-flex;
+    }
+
+    .owner-toast.is-error {
+      background: #9f2d2d;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .owner-hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+      }
+
+      .filter-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .pending-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .review-form-card {
+        grid-template-columns: 1fr;
+      }
+
+      .submitted-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-grid,
+      .pending-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-band-soft,
+      .section-band-cream {
+        padding-block: 36px;
+      }
+
+      .cta-band {
+        padding-block: 28px 32px;
+      }
+
+      html body main .cta-band section.cta .cta-actions {
+        flex-wrap: wrap !important;
+        justify-content: flex-start !important;
+      }
+
+      .review-form-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body class="owner-reviews-page">
+  <div id="header"></div>
+
+  <main>
+    <!-- 1. MAIN / HERO SECTION -->
+    <section class="hero section-wrap owner-hero" id="reviews-overview">
+      <div class="hero-copy">
+        <div class="owner-badge-strip">
+          <i class="fa-solid fa-star" aria-hidden="true"></i>
+          Pet Owner Portal &bull; Verified Feedback
+        </div>
+
+        <h1>My Reviews &amp; <em>Ratings</em></h1>
+
+        <p>
+          Share honest ratings for completed walker bookings and keep track of your
+          submitted feedback. Every verified review helps fellow pet parents choose
+          trusted walkers across the PetSathi community.
+        </p>
+
+        <div class="hero-stats-grid" aria-label="Review summary metrics">
+          <div class="hero-stat-pill">
+            <small>Submitted Reviews</small>
+            <strong id="heroSubmittedCount">0</strong>
+          </div>
+          <div class="hero-stat-pill">
+            <small>Pending Reviews</small>
+            <strong id="heroPendingCount">0</strong>
+          </div>
+          <div class="hero-stat-pill">
+            <small>Average Rating Given</small>
+            <strong id="heroAverageRating">N/A</strong>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="button" href="#write-review">
+            Write a Review <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+          </a>
+          <a class="button button-outline" href="#pending-reviews">
+            Pending Reviews
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-blob" aria-hidden="true"></div>
+        <img
+          src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=80"
+          alt="Happy dog enjoying a walk with a trusted PetSathi walker"
+          class="hero-photo"
+          loading="eager" />
+
+        <div class="floating-card card-top" aria-hidden="true">
+          <div class="floating-icon-wrap">
+            <i class="fa-solid fa-award"></i>
+          </div>
+          <span>
+            <b id="floatingAvgText">No ratings yet</b>
+            <small>Your average walker rating</small>
+          </span>
+        </div>
+
+        <div class="floating-card card-bottom" aria-hidden="true">
+          <div class="floating-icon-wrap">
+            <i class="fa-solid fa-shield-heart"></i>
+          </div>
+          <span>
+            <b>Completed Bookings Only</b>
+            <small>1 verified review per walk</small>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUICK NAVIGATION & FILTERS -->
+    <section class="quick-nav-band" id="quick-navigation" aria-label="Quick Navigation and Review Filters">
+      <div class="guides-nav-strip">
+        <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+        </div>
+        <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+        </div>
+
+        <div class="quick-nav-header">
+          <div class="quick-nav-eyebrow-wrap">
+            <span class="quick-nav-line"></span>
+            <div class="quick-nav-badge">
+              <i class="fa-regular fa-compass" aria-hidden="true"></i>
+              <span>QUICK NAVIGATION &amp; FILTERS</span>
+            </div>
+            <span class="quick-nav-line"></span>
+          </div>
+          <h2 class="quick-nav-title">
+            Jump to <span>Reviews &amp; Ratings</span>
+          </h2>
+        </div>
+
+        <div class="guides-nav-search-wrap">
+          <div class="guides-nav-search-row">
+            <div class="guides-nav-search-bar">
+              <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+              <input type="text" id="guide-search-box" class="guides-nav-search-input"
+                placeholder="Search walker reviews, pending walks, or sections..."
+                aria-label="Search Reviews and Sections" />
+              <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button id="reset-search-btn" class="guides-nav-reset-btn" type="button" aria-label="Reset search and filters">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset Search</span>
+            </button>
+          </div>
+          <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+        </div>
+
+        <nav class="guides-nav-grid" aria-label="Review page sections">
+          <a href="#pending-reviews" class="guide-nav-item active">
+            <span class="guide-nav-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Pending Reviews</span>
+          </a>
+
+          <a href="#write-review" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-pen" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Write a Review</span>
+          </a>
+
+          <a href="#submitted-reviews" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Submitted Reviews</span>
+          </a>
+
+          <a href="#review-policy" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Review Policy</span>
+          </a>
+        </nav>
+
+        <nav class="owner-portal-strip" aria-label="Pet Owner portal pages">
+          <a class="owner-portal-link" href="index.html"><i class="fa-solid fa-gauge" aria-hidden="true"></i> Dashboard</a>
+          <a class="owner-portal-link" href="my-pets.html"><i class="fa-solid fa-paw" aria-hidden="true"></i> My Pets</a>
+          <a class="owner-portal-link" href="find-walker.html"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Find a Walker</a>
+          <a class="owner-portal-link" href="my-bookings.html"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> My Bookings</a>
+          <a class="owner-portal-link is-active" href="my-reviews.html" aria-current="page"><i class="fa-solid fa-star" aria-hidden="true"></i> My Reviews</a>
+          <a class="owner-portal-link" href="profile-notifications.html"><i class="fa-solid fa-user" aria-hidden="true"></i> Profile &amp; Notifications</a>
+        </nav>
+
+        <div class="filter-grid" role="search" aria-label="Filter your reviews">
+          <div class="filter-field">
+            <label for="walkerSearchInput">Search by Walker Name</label>
+            <input
+              type="search"
+              id="walkerSearchInput"
+              class="filter-input"
+              placeholder="e.g. Aarav, Meera, Rohan..." />
+          </div>
+
+          <div class="filter-field">
+            <label for="ratingFilterSelect">Filter by Rating</label>
+            <select id="ratingFilterSelect" class="filter-select">
+              <option value="all">All Ratings</option>
+              <option value="5">5 Stars Only</option>
+              <option value="4">4 Stars &amp; Above</option>
+              <option value="3">3 Stars &amp; Above</option>
+              <option value="2">2 Stars &amp; Above</option>
+              <option value="1">1 Star Only</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="dateFilterSelect">Filter by Review Date</label>
+            <select id="dateFilterSelect" class="filter-select">
+              <option value="all">All Dates</option>
+              <option value="7">Last 7 Days</option>
+              <option value="30">Last 30 Days</option>
+              <option value="90">Last 3 Months</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="petFilterSelect">Filter by Pet</label>
+            <select id="petFilterSelect" class="filter-select">
+              <option value="all">All Pets</option>
+            </select>
+          </div>
+
+          <button type="button" id="resetFiltersBtn" class="button button-outline">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset Filters
+          </button>
+        </div>
+
+        <p id="filterSummary" class="filter-summary">Showing all reviews.</p>
+      </div>
+    </section>
+
+    <!-- 3. PENDING REVIEWS SECTION -->
+    <section class="section-band-soft" id="pending-reviews">
+      <div class="section-wrap">
+        <div class="section-head-row">
+          <div>
+            <span class="eyebrow">Awaiting Your Feedback</span>
+            <h2>Pending Reviews</h2>
+            <p>
+              Completed walker bookings eligible for a review. Select any completed walk
+              below to rate your walker.
+            </p>
+          </div>
+          <span class="count-badge" id="pendingCountBadge">0 pending</span>
+        </div>
+
+        <div id="pendingReviewsList" class="pending-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. WRITE / EDIT REVIEW SECTION -->
+    <section class="section-band-cream" id="write-review">
+      <div class="section-wrap">
+        <div class="section-head-row">
+          <div>
+            <span class="eyebrow">Share Your Experience</span>
+            <h2 id="formSectionTitle">Write a Review</h2>
+            <p id="formSectionSubtitle">
+              Only completed bookings without an existing review can be submitted.
+            </p>
+          </div>
+        </div>
+
+        <div class="review-form-card">
+          <form id="reviewForm" class="review-form" novalidate>
+            <input type="hidden" id="editingReviewId" value="" />
+
+            <div class="form-field">
+              <label for="bookingSelect">Completed Booking</label>
+              <select id="bookingSelect" class="form-control" required>
+                <option value="">Select a completed booking to review</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label>Star Rating (1–5)</label>
+              <div class="star-picker" role="radiogroup" aria-label="Select rating from 1 to 5 stars">
+                <button type="button" class="star-btn" data-rating="1" aria-label="1 star"><i class="fa-solid fa-star"></i></button>
+                <button type="button" class="star-btn" data-rating="2" aria-label="2 stars"><i class="fa-solid fa-star"></i></button>
+                <button type="button" class="star-btn" data-rating="3" aria-label="3 stars"><i class="fa-solid fa-star"></i></button>
+                <button type="button" class="star-btn" data-rating="4" aria-label="4 stars"><i class="fa-solid fa-star"></i></button>
+                <button type="button" class="star-btn" data-rating="5" aria-label="5 stars"><i class="fa-solid fa-star"></i></button>
+                <span id="ratingLabelText" class="rating-label-text">Select a rating</span>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="feedbackInput">Written Feedback</label>
+              <textarea
+                id="feedbackInput"
+                class="form-control"
+                rows="4"
+                maxlength="500"
+                placeholder="How was the walk? Mention punctuality, care, communication, and how your pet responded."
+                required></textarea>
+              <div class="char-row">
+                <span>Minimum 10 characters</span>
+                <span id="feedbackCharCount">0 / 500</span>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="additionalCommentsInput">Optional Additional Comments</label>
+              <textarea
+                id="additionalCommentsInput"
+                class="form-control"
+                rows="2"
+                maxlength="250"
+                placeholder="Optional note for other pet parents or walker appreciation (e.g. great with leash reactivity)."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="submitReviewBtn" class="button">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                <span id="submitBtnLabel">Submit Review</span>
+              </button>
+              <button type="button" id="cancelEditBtn" class="button button-outline" style="display: none;">
+                Cancel Edit
+              </button>
+            </div>
+          </form>
+
+          <aside class="policy-sidebar" id="review-policy" aria-label="PetSathi review policy">
+            <span class="eyebrow">Community Standards</span>
+            <h3>PetSathi Review Policy</h3>
+            <ul class="policy-list">
+              <li>
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <span><strong>Verified Walks Only:</strong> Reviews are limited to completed walker bookings on your account.</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <span><strong>One Review Per Booking:</strong> Duplicate reviews for the same booking are automatically prevented.</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <span><strong>Owner-Only Management:</strong> You can edit or delete only the reviews submitted under your owner profile.</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <span><strong>Respectful &amp; Accurate:</strong> Keep feedback constructive, factual, and focused on pet safety and care.</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SUBMITTED REVIEWS SECTION -->
+    <section class="section-band-soft" id="submitted-reviews">
+      <div class="section-wrap">
+        <div class="section-head-row">
+          <div>
+            <span class="eyebrow">Your Review History</span>
+            <h2>Submitted Reviews</h2>
+            <p>
+              Manage feedback you have shared for past walker bookings. You can update or
+              remove your reviews anytime.
+            </p>
+          </div>
+          <span class="count-badge" id="submittedCountBadge">0 reviews</span>
+        </div>
+
+        <div id="submittedReviewsList" class="submitted-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. FINAL CTA SECTION -->
+    <div class="cta-band">
+      <section class="cta section-wrap" id="ownerCta">
+        <div>
+          <span class="eyebrow">Discover Trusted Care</span>
+          <h2>Ready for your pet&rsquo;s next <em>happy walk?</em></h2>
+          <p>
+            Explore verified walkers near you, compare community ratings, and book a
+            safe, tailored walk for your companion.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a class="button" href="find-walker.html">
+            Find a Walker <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="button button-outline" href="book-walker.html">
+            Book a Walk
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <div id="ownerToast" class="owner-toast" role="status" aria-live="polite"></div>
+
+  <script src="../../js/main.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const BOOKINGS_STORAGE_KEY = "petsathi_owner_bookings_v1";
+      const REVIEWS_STORAGE_KEY = "petsathi_owner_reviews_v1";
+
+      function getCurrentOwner() {
+        try {
+          const rawUser = localStorage.getItem("petsathi_current_user");
+          if (rawUser) {
+            const parsed = JSON.parse(rawUser);
+            if (parsed && (parsed.id || parsed.email)) {
+              return {
+                id: parsed.id || parsed.email,
+                name: parsed.name || "Pet Parent"
+              };
+            }
+          }
+          const rawProfile = localStorage.getItem("petsathi_owner_profile");
+          if (rawProfile) {
+            const parsed = JSON.parse(rawProfile);
+            if (parsed && (parsed.id || parsed.email)) {
+              return {
+                id: parsed.id || parsed.email,
+                name: parsed.fullName || parsed.name || "Pet Parent"
+              };
+            }
+          }
+        } catch (err) {
+          // Fallback to default owner session
+        }
+        return { id: "owner_demo_1", name: "Ananya Sharma" };
+      }
+
+      const currentOwner = getCurrentOwner();
+
+      const DEFAULT_BOOKINGS = [
+        {
+          id: "BK-2041",
+          ownerId: currentOwner.id,
+          walkerName: "Aarav Mehta",
+          walkerImage: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=240&q=80",
+          petName: "Bruno",
+          serviceType: "60-Min Evening Walk",
+          bookingDate: "2026-12-16",
+          status: "completed"
+        },
+        {
+          id: "BK-2038",
+          ownerId: currentOwner.id,
+          walkerName: "Meera Nair",
+          walkerImage: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=240&q=80",
+          petName: "Milo",
+          serviceType: "45-Min Morning Walk",
+          bookingDate: "2026-12-12",
+          status: "completed"
+        },
+        {
+          id: "BK-2032",
+          ownerId: currentOwner.id,
+          walkerName: "Rohan Kapoor",
+          walkerImage: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&q=80",
+          petName: "Bruno",
+          serviceType: "30-Min Park Walk",
+          bookingDate: "2026-12-05",
+          status: "completed"
+        },
+        {
+          id: "BK-2025",
+          ownerId: currentOwner.id,
+          walkerName: "Priya Deshmukh",
+          walkerImage: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=240&q=80",
+          petName: "Coco",
+          serviceType: "60-Min Enrichment Walk",
+          bookingDate: "2026-11-22",
+          status: "completed"
+        },
+        {
+          id: "BK-2045",
+          ownerId: currentOwner.id,
+          walkerName: "Kabir Verma",
+          walkerImage: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=240&q=80",
+          petName: "Milo",
+          serviceType: "45-Min Morning Walk",
+          bookingDate: "2026-12-22",
+          status: "upcoming"
+        }
+      ];
+
+      const DEFAULT_REVIEWS = [
+        {
+          id: "REV-101",
+          ownerId: currentOwner.id,
+          bookingId: "BK-2032",
+          walkerName: "Rohan Kapoor",
+          walkerImage: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&q=80",
+          petName: "Bruno",
+          bookingDate: "2026-12-05",
+          rating: 5,
+          feedback: "Rohan arrived right on time, kept Bruno calm around other dogs, and shared photo updates after the walk.",
+          comments: "Highly recommended for energetic Golden Retrievers.",
+          reviewDate: "2026-12-06",
+          updatedAt: null
+        },
+        {
+          id: "REV-102",
+          ownerId: currentOwner.id,
+          bookingId: "BK-2025",
+          walkerName: "Priya Deshmukh",
+          walkerImage: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=240&q=80",
+          petName: "Coco",
+          bookingDate: "2026-11-22",
+          rating: 4,
+          feedback: "Priya was very gentle with Coco and followed our hydration instructions carefully throughout the walk.",
+          comments: "",
+          reviewDate: "2026-11-23",
+          updatedAt: null
+        }
+      ];
+
+      function loadOrSeed(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) {
+            localStorage.setItem(key, JSON.stringify(fallback));
+            return fallback.slice();
+          }
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : fallback.slice();
+        } catch (err) {
+          return fallback.slice();
+        }
+      }
+
+      function loadOrSeedBookings() {
+        try {
+          const raw = localStorage.getItem(BOOKINGS_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(parsed) || parsed.length === 0) {
+            localStorage.setItem(BOOKINGS_STORAGE_KEY, JSON.stringify(DEFAULT_BOOKINGS));
+            return DEFAULT_BOOKINGS.slice();
+          }
+          const hasCompleted = parsed.some(
+            (b) => b.ownerId === currentOwner.id && b.status === "completed"
+          );
+          if (!hasCompleted) {
+            const existingIds = new Set(parsed.map((b) => b.id));
+            const merged = parsed.concat(
+              DEFAULT_BOOKINGS.filter((b) => !existingIds.has(b.id))
+            );
+            localStorage.setItem(BOOKINGS_STORAGE_KEY, JSON.stringify(merged));
+            return merged;
+          }
+          return parsed;
+        } catch (err) {
+          return DEFAULT_BOOKINGS.slice();
+        }
+      }
+
+      let bookings = loadOrSeedBookings();
+      let reviews = loadOrSeed(REVIEWS_STORAGE_KEY, DEFAULT_REVIEWS);
+
+      function saveReviews() {
+        try {
+          localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(reviews));
+        } catch (err) {
+          // Ignore storage quota errors in private browsing
+        }
+      }
+
+      // DOM elements
+      const heroSubmittedCount = document.getElementById("heroSubmittedCount");
+      const heroPendingCount = document.getElementById("heroPendingCount");
+      const heroAverageRating = document.getElementById("heroAverageRating");
+      const floatingAvgText = document.getElementById("floatingAvgText");
+
+      const walkerSearchInput = document.getElementById("walkerSearchInput");
+      const ratingFilterSelect = document.getElementById("ratingFilterSelect");
+      const dateFilterSelect = document.getElementById("dateFilterSelect");
+      const petFilterSelect = document.getElementById("petFilterSelect");
+      const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+      const filterSummary = document.getElementById("filterSummary");
+
+      const pendingCountBadge = document.getElementById("pendingCountBadge");
+      const pendingReviewsList = document.getElementById("pendingReviewsList");
+      const submittedCountBadge = document.getElementById("submittedCountBadge");
+      const submittedReviewsList = document.getElementById("submittedReviewsList");
+
+      const reviewForm = document.getElementById("reviewForm");
+      const editingReviewIdInput = document.getElementById("editingReviewId");
+      const formSectionTitle = document.getElementById("formSectionTitle");
+      const formSectionSubtitle = document.getElementById("formSectionSubtitle");
+      const bookingSelect = document.getElementById("bookingSelect");
+      const starButtons = Array.from(document.querySelectorAll(".star-btn"));
+      const ratingLabelText = document.getElementById("ratingLabelText");
+      const feedbackInput = document.getElementById("feedbackInput");
+      const feedbackCharCount = document.getElementById("feedbackCharCount");
+      const additionalCommentsInput = document.getElementById("additionalCommentsInput");
+      const submitBtnLabel = document.getElementById("submitBtnLabel");
+      const cancelEditBtn = document.getElementById("cancelEditBtn");
+      const ownerToast = document.getElementById("ownerToast");
+
+      let selectedRating = 0;
+      let toastTimer = null;
+
+      const STAR_LABELS = {
+        1: "1 / 5 — Needs improvement",
+        2: "2 / 5 — Fair experience",
+        3: "3 / 5 — Good walk",
+        4: "4 / 5 — Very good care",
+        5: "5 / 5 — Excellent walker"
+      };
+
+      function showToast(message, isError = false) {
+        if (!ownerToast) return;
+        ownerToast.className = "owner-toast is-visible" + (isError ? " is-error" : "");
+        ownerToast.innerHTML = `<i class="fa-solid ${isError ? "fa-circle-exclamation" : "fa-circle-check"}" aria-hidden="true"></i><span>${escapeHtml(message)}</span>`;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          ownerToast.classList.remove("is-visible");
+        }, 3600);
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatDate(dateStr) {
+        if (!dateStr) return "N/A";
+        const date = new Date(dateStr + "T00:00:00");
+        if (Number.isNaN(date.getTime())) return dateStr;
+        return date.toLocaleDateString("en-IN", {
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        });
+      }
+
+      function getOwnerBookings() {
+        return bookings.filter((b) => b.ownerId === currentOwner.id);
+      }
+
+      function getOwnerReviews() {
+        return reviews.filter((r) => r.ownerId === currentOwner.id);
+      }
+
+      function getEligiblePendingBookings() {
+        const reviewedIds = new Set(getOwnerReviews().map((r) => r.bookingId));
+        return getOwnerBookings().filter(
+          (b) => b.status === "completed" && !reviewedIds.has(b.id)
+        );
+      }
+
+      function updateRatingUI(rating) {
+        selectedRating = rating;
+        starButtons.forEach((btn) => {
+          const val = Number(btn.dataset.rating);
+          btn.classList.toggle("is-active", val <= rating);
+        });
+        ratingLabelText.textContent = rating ? STAR_LABELS[rating] : "Select a rating";
+      }
+
+      starButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          updateRatingUI(Number(btn.dataset.rating));
+        });
+      });
+
+      feedbackInput.addEventListener("input", () => {
+        feedbackCharCount.textContent = `${feedbackInput.value.length} / 500`;
+      });
+
+      function populatePetFilter() {
+        const currentVal = petFilterSelect.value;
+        const petNames = new Set();
+        getOwnerBookings().forEach((b) => b.petName && petNames.add(b.petName));
+        getOwnerReviews().forEach((r) => r.petName && petNames.add(r.petName));
+
+        petFilterSelect.innerHTML = '<option value="all">All Pets</option>';
+        Array.from(petNames)
+          .sort()
+          .forEach((pet) => {
+            const opt = document.createElement("option");
+            opt.value = pet;
+            opt.textContent = pet;
+            petFilterSelect.appendChild(opt);
+          });
+
+        if (Array.from(petFilterSelect.options).some((o) => o.value === currentVal)) {
+          petFilterSelect.value = currentVal;
+        }
+      }
+
+      function populateBookingSelect(lockedBookingId = "") {
+        const pending = getEligiblePendingBookings();
+        bookingSelect.innerHTML = "";
+
+        if (lockedBookingId) {
+          const targetBooking = getOwnerBookings().find((b) => b.id === lockedBookingId);
+          const opt = document.createElement("option");
+          opt.value = lockedBookingId;
+          opt.textContent = targetBooking
+            ? `${targetBooking.walkerName} — ${targetBooking.petName} (${formatDate(targetBooking.bookingDate)}) [${targetBooking.id}]`
+            : lockedBookingId;
+          bookingSelect.appendChild(opt);
+          bookingSelect.value = lockedBookingId;
+          bookingSelect.disabled = true;
+          return;
+        }
+
+        bookingSelect.disabled = false;
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = pending.length
+          ? "Select a completed booking to review"
+          : "No pending completed bookings available";
+        bookingSelect.appendChild(placeholder);
+
+        pending.forEach((b) => {
+          const opt = document.createElement("option");
+          opt.value = b.id;
+          opt.textContent = `${b.walkerName} — ${b.petName} (${formatDate(b.bookingDate)}) [${b.id}]`;
+          bookingSelect.appendChild(opt);
+        });
+      }
+
+      function matchesDateWindow(dateStr, daysStr) {
+        if (daysStr === "all") return true;
+        const days = Number(daysStr);
+        const itemDate = new Date(dateStr + "T00:00:00");
+        if (Number.isNaN(itemDate.getTime())) return true;
+        const now = new Date();
+        const diffDays = (now.getTime() - itemDate.getTime()) / (1000 * 60 * 60 * 24);
+        return diffDays <= days;
+      }
+
+      function getFilterState() {
+        return {
+          query: walkerSearchInput.value.trim().toLowerCase(),
+          rating: ratingFilterSelect.value,
+          dateWindow: dateFilterSelect.value,
+          pet: petFilterSelect.value
+        };
+      }
+
+      function renderSummaryStats() {
+        const ownerReviews = getOwnerReviews();
+        const pending = getEligiblePendingBookings();
+
+        heroSubmittedCount.textContent = String(ownerReviews.length);
+        heroPendingCount.textContent = String(pending.length);
+
+        if (ownerReviews.length > 0) {
+          const avg =
+            ownerReviews.reduce((sum, r) => sum + Number(r.rating || 0), 0) /
+            ownerReviews.length;
+          const formatted = avg.toFixed(1) + " / 5";
+          heroAverageRating.textContent = formatted;
+          floatingAvgText.textContent = `${avg.toFixed(1)} ★ Average Given`;
+        } else {
+          heroAverageRating.textContent = "N/A";
+          floatingAvgText.textContent = "No ratings yet";
+        }
+      }
+
+      function renderPendingReviews() {
+        const { query, dateWindow, pet } = getFilterState();
+        const allPending = getEligiblePendingBookings();
+        const filtered = allPending.filter((b) => {
+          const matchWalker = !query || b.walkerName.toLowerCase().includes(query);
+          const matchPet = pet === "all" || b.petName === pet;
+          const matchDate = matchesDateWindow(b.bookingDate, dateWindow);
+          return matchWalker && matchPet && matchDate;
+        });
+
+        pendingCountBadge.textContent = `${filtered.length} pending`;
+
+        if (filtered.length === 0) {
+          pendingReviewsList.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <div class="empty-state-icon"><i class="fa-solid fa-check-double"></i></div>
+              <h3>${allPending.length === 0 ? "All completed walks reviewed!" : "No pending reviews match your filters"}</h3>
+              <p>${
+                allPending.length === 0
+                  ? "You have no completed walker bookings waiting for feedback right now. Book a new walk anytime!"
+                  : "Try clearing or adjusting your walker search, pet, or date filters above."
+              }</p>
+            </div>
+          `;
+          return;
+        }
+
+        pendingReviewsList.innerHTML = filtered
+          .map(
+            (b) => `
+          <article class="pending-card">
+            <div class="pending-top">
+              <img class="walker-avatar" src="${escapeHtml(b.walkerImage)}" alt="${escapeHtml(b.walkerName)}" loading="lazy" />
+              <div>
+                <h3>${escapeHtml(b.walkerName)}</h3>
+                <small>${escapeHtml(b.serviceType)}</small>
+              </div>
+            </div>
+            <span class="status-chip"><i class="fa-solid fa-circle-check"></i> Completed &bull; Eligible</span>
+            <div class="pending-meta">
+              <div><i class="fa-solid fa-paw"></i> <span>Pet: <strong>${escapeHtml(b.petName)}</strong></span></div>
+              <div><i class="fa-regular fa-calendar"></i> <span>Walk Date: <strong>${escapeHtml(formatDate(b.bookingDate))}</strong></span></div>
+              <div><i class="fa-solid fa-hashtag"></i> <span>Booking ID: <strong>${escapeHtml(b.id)}</strong></span></div>
+            </div>
+            <button type="button" class="button write-pending-btn" data-booking-id="${escapeHtml(b.id)}">
+              <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Write a Review
+            </button>
+          </article>
+        `
+          )
+          .join("");
+
+        pendingReviewsList.querySelectorAll(".write-pending-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const bookingId = btn.dataset.bookingId;
+            resetFormToCreate();
+            bookingSelect.value = bookingId;
+            document.getElementById("write-review").scrollIntoView({ behavior: "smooth" });
+            starButtons[0].focus();
+          });
+        });
+      }
+
+      function renderStarsHtml(rating) {
+        let html = "";
+        for (let i = 1; i <= 5; i += 1) {
+          html += `<i class="fa-solid fa-star${i <= rating ? "" : " star-muted"}" aria-hidden="true"></i>`;
+        }
+        return html;
+      }
+
+      function renderSubmittedReviews() {
+        const { query, rating, dateWindow, pet } = getFilterState();
+        const allReviews = getOwnerReviews().sort((a, b) =>
+          (b.reviewDate || "").localeCompare(a.reviewDate || "")
+        );
+
+        const filtered = allReviews.filter((r) => {
+          const matchWalker = !query || r.walkerName.toLowerCase().includes(query);
+          const matchPet = pet === "all" || r.petName === pet;
+          const matchDate = matchesDateWindow(r.reviewDate, dateWindow);
+          let matchRating = true;
+          if (rating === "5") matchRating = r.rating === 5;
+          else if (rating === "1") matchRating = r.rating === 1;
+          else if (rating !== "all") matchRating = r.rating >= Number(rating);
+
+          return matchWalker && matchPet && matchDate && matchRating;
+        });
+
+        submittedCountBadge.textContent = `${filtered.length} review${filtered.length === 1 ? "" : "s"}`;
+
+        const hasActiveFilters =
+          Boolean(query) || rating !== "all" || dateWindow !== "all" || pet !== "all";
+        filterSummary.textContent = hasActiveFilters
+          ? `Filtered results: ${filtered.length} submitted review${filtered.length === 1 ? "" : "s"} shown.`
+          : `Showing all ${allReviews.length} submitted review${allReviews.length === 1 ? "" : "s"}.`;
+
+        if (filtered.length === 0) {
+          submittedReviewsList.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <div class="empty-state-icon"><i class="fa-regular fa-star"></i></div>
+              <h3>${allReviews.length === 0 ? "No reviews submitted yet" : "No submitted reviews match your filters"}</h3>
+              <p>${
+                allReviews.length === 0
+                  ? "Once you rate a completed walker booking, your submitted review will appear here."
+                  : "Adjust your search or click Reset Filters to view all your submitted reviews."
+              }</p>
+            </div>
+          `;
+          return;
+        }
+
+        submittedReviewsList.innerHTML = filtered
+          .map(
+            (r) => `
+          <article class="review-card" data-review-id="${escapeHtml(r.id)}">
+            <div class="review-card-head">
+              <div class="review-walker-info">
+                <img class="walker-avatar" src="${escapeHtml(r.walkerImage)}" alt="${escapeHtml(r.walkerName)}" loading="lazy" />
+                <div>
+                  <h3>${escapeHtml(r.walkerName)}</h3>
+                  <small>Booking ${escapeHtml(r.bookingId)} &bull; ${escapeHtml(formatDate(r.bookingDate))}</small>
+                </div>
+              </div>
+              <span class="review-stars-badge">
+                <i class="fa-solid fa-star" aria-hidden="true"></i> ${Number(r.rating)}.0 / 5
+              </span>
+            </div>
+
+            <div class="review-stars-row" aria-label="${Number(r.rating)} out of 5 stars">
+              ${renderStarsHtml(Number(r.rating))}
+            </div>
+
+            <p class="review-feedback-text">${escapeHtml(r.feedback)}</p>
+
+            ${
+              r.comments
+                ? `<p class="review-extra-note"><strong>Additional note:</strong> ${escapeHtml(r.comments)}</p>`
+                : ""
+            }
+
+            <div class="review-meta-tags">
+              <span class="review-meta-tag"><i class="fa-solid fa-paw"></i> Pet: ${escapeHtml(r.petName)}</span>
+              <span class="review-meta-tag"><i class="fa-regular fa-calendar-check"></i> Reviewed ${escapeHtml(formatDate(r.reviewDate))}</span>
+              ${r.updatedAt ? `<span class="review-meta-tag"><i class="fa-solid fa-pen"></i> Edited</span>` : ""}
+            </div>
+
+            <div class="review-card-actions">
+              <small style="color: var(--muted); font-family: 'DM Sans', sans-serif;">Verified Owner Review</small>
+              <div class="action-btn-group">
+                <button type="button" class="btn-sm edit-review-btn" data-review-id="${escapeHtml(r.id)}">
+                  <i class="fa-solid fa-pen" aria-hidden="true"></i> Edit
+                </button>
+                <button type="button" class="btn-sm btn-danger delete-review-btn" data-review-id="${escapeHtml(r.id)}">
+                  <i class="fa-solid fa-trash" aria-hidden="true"></i> Delete
+                </button>
+              </div>
+            </div>
+          </article>
+        `
+          )
+          .join("");
+
+        submittedReviewsList.querySelectorAll(".edit-review-btn").forEach((btn) => {
+          btn.addEventListener("click", () => startEditReview(btn.dataset.reviewId));
+        });
+
+        submittedReviewsList.querySelectorAll(".delete-review-btn").forEach((btn) => {
+          btn.addEventListener("click", () => deleteReview(btn.dataset.reviewId));
+        });
+      }
+
+      function startEditReview(reviewId) {
+        const target = reviews.find(
+          (r) => r.id === reviewId && r.ownerId === currentOwner.id
+        );
+        if (!target) {
+          showToast("You can only edit your own reviews.", true);
+          return;
+        }
+
+        editingReviewIdInput.value = target.id;
+        formSectionTitle.textContent = "Edit Your Review";
+        formSectionSubtitle.textContent = `Updating review for ${target.walkerName} (${target.bookingId}).`;
+        submitBtnLabel.textContent = "Save Changes";
+        cancelEditBtn.style.display = "inline-flex";
+
+        populateBookingSelect(target.bookingId);
+        updateRatingUI(Number(target.rating));
+        feedbackInput.value = target.feedback;
+        feedbackCharCount.textContent = `${feedbackInput.value.length} / 500`;
+        additionalCommentsInput.value = target.comments || "";
+
+        document.getElementById("write-review").scrollIntoView({ behavior: "smooth" });
+        feedbackInput.focus();
+      }
+
+      function deleteReview(reviewId) {
+        const target = reviews.find(
+          (r) => r.id === reviewId && r.ownerId === currentOwner.id
+        );
+        if (!target) {
+          showToast("You can only delete your own reviews.", true);
+          return;
+        }
+
+        const confirmed = window.confirm(
+          `Delete your review for ${target.walkerName} (${target.bookingId})? You will be able to submit a new review for this completed booking afterwards.`
+        );
+        if (!confirmed) return;
+
+        reviews = reviews.filter((r) => !(r.id === reviewId && r.ownerId === currentOwner.id));
+        saveReviews();
+        if (editingReviewIdInput.value === reviewId) {
+          resetFormToCreate();
+        }
+        renderAll();
+        showToast("Review deleted.");
+      }
+
+      function resetFormToCreate() {
+        editingReviewIdInput.value = "";
+        formSectionTitle.textContent = "Write a Review";
+        formSectionSubtitle.textContent =
+          "Only completed bookings without an existing review can be submitted.";
+        submitBtnLabel.textContent = "Submit Review";
+        cancelEditBtn.style.display = "none";
+        reviewForm.reset();
+        updateRatingUI(0);
+        feedbackCharCount.textContent = "0 / 500";
+        populateBookingSelect();
+      }
+
+      cancelEditBtn.addEventListener("click", resetFormToCreate);
+
+      reviewForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const editingId = editingReviewIdInput.value.trim();
+        const bookingId = bookingSelect.value.trim();
+        const feedback = feedbackInput.value.trim();
+        const comments = additionalCommentsInput.value.trim();
+
+        if (!bookingId) {
+          showToast("Please select an eligible completed booking.", true);
+          bookingSelect.focus();
+          return;
+        }
+
+        if (selectedRating < 1 || selectedRating > 5) {
+          showToast("Please select a star rating between 1 and 5.", true);
+          return;
+        }
+
+        if (feedback.length < 10) {
+          showToast("Please write at least 10 characters of feedback.", true);
+          feedbackInput.focus();
+          return;
+        }
+
+        if (editingId) {
+          const idx = reviews.findIndex(
+            (r) => r.id === editingId && r.ownerId === currentOwner.id
+          );
+          if (idx === -1) {
+            showToast("Review not found or access denied.", true);
+            return;
+          }
+          reviews[idx] = {
+            ...reviews[idx],
+            rating: selectedRating,
+            feedback,
+            comments,
+            updatedAt: new Date().toISOString()
+          };
+          saveReviews();
+          resetFormToCreate();
+          renderAll();
+          showToast("Review updated successfully.");
+          return;
+        }
+
+        // Enforce eligibility & duplicate prevention
+        const eligibleBooking = getOwnerBookings().find(
+          (b) => b.id === bookingId && b.status === "completed"
+        );
+        if (!eligibleBooking) {
+          showToast("Only completed bookings on your account can be reviewed.", true);
+          return;
+        }
+
+        const alreadyReviewed = getOwnerReviews().some((r) => r.bookingId === bookingId);
+        if (alreadyReviewed) {
+          showToast("A review has already been submitted for this booking.", true);
+          return;
+        }
+
+        const todayStr = new Date().toISOString().slice(0, 10);
+        const newReview = {
+          id: "REV-" + Date.now(),
+          ownerId: currentOwner.id,
+          bookingId: eligibleBooking.id,
+          walkerName: eligibleBooking.walkerName,
+          walkerImage: eligibleBooking.walkerImage,
+          petName: eligibleBooking.petName,
+          bookingDate: eligibleBooking.bookingDate,
+          rating: selectedRating,
+          feedback,
+          comments,
+          reviewDate: todayStr,
+          updatedAt: null
+        };
+
+        reviews.unshift(newReview);
+        saveReviews();
+        resetFormToCreate();
+        renderAll();
+        showToast("Thank you! Your review has been published.");
+      });
+
+      // Quick Navigation Search & Reset Search
+      const quickSearchBox = document.getElementById("guide-search-box");
+      const quickClearBtn = document.getElementById("clear-search-btn");
+      const quickResetBtn = document.getElementById("reset-search-btn");
+      const quickSearchFeedback = document.getElementById("search-feedback");
+      const quickNavItems = Array.from(document.querySelectorAll(".guides-nav-grid .guide-nav-item"));
+
+      quickNavItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          quickNavItems.forEach((nav) => nav.classList.remove("active"));
+          item.classList.add("active");
+        });
+      });
+
+      function syncQuickSearch(fromFilterInput = false) {
+        if (!quickSearchBox) return;
+        const raw = (fromFilterInput ? walkerSearchInput.value : quickSearchBox.value).trim();
+        if (fromFilterInput) {
+          quickSearchBox.value = walkerSearchInput.value;
+        } else {
+          walkerSearchInput.value = quickSearchBox.value;
+        }
+
+        const query = raw.toLowerCase();
+        if (quickClearBtn) {
+          quickClearBtn.style.display = query ? "block" : "none";
+        }
+        if (quickResetBtn) {
+          quickResetBtn.classList.toggle("has-filters", Boolean(query));
+        }
+
+        quickNavItems.forEach((item) => {
+          if (!query) {
+            item.style.display = "";
+          } else {
+            item.style.display = item.textContent.toLowerCase().includes(query) ? "inline-flex" : "none";
+          }
+        });
+
+        renderPendingReviews();
+        renderSubmittedReviews();
+
+        if (quickSearchFeedback) {
+          if (!query) {
+            quickSearchFeedback.style.display = "none";
+            quickSearchFeedback.textContent = "";
+          } else {
+            const totalVisible =
+              pendingReviewsList.querySelectorAll(".pending-card").length +
+              submittedReviewsList.querySelectorAll(".review-card").length;
+            quickSearchFeedback.style.display = "block";
+            quickSearchFeedback.textContent =
+              totalVisible === 0
+                ? `No pending or submitted reviews matching "${raw}". Click Reset Search to show all.`
+                : `Showing ${totalVisible} matching review item${totalVisible === 1 ? "" : "s"} for "${raw}".`;
+          }
+        }
+      }
+
+      if (quickSearchBox) {
+        quickSearchBox.addEventListener("input", () => syncQuickSearch(false));
+      }
+      if (quickClearBtn && quickSearchBox) {
+        quickClearBtn.addEventListener("click", () => {
+          quickSearchBox.value = "";
+          syncQuickSearch(false);
+          quickSearchBox.focus();
+        });
+      }
+      if (quickResetBtn && quickSearchBox) {
+        quickResetBtn.addEventListener("click", () => {
+          quickSearchBox.value = "";
+          walkerSearchInput.value = "";
+          ratingFilterSelect.value = "all";
+          dateFilterSelect.value = "all";
+          petFilterSelect.value = "all";
+          quickNavItems.forEach((nav, idx) => nav.classList.toggle("active", idx === 0));
+          syncQuickSearch(false);
+          quickSearchBox.focus();
+        });
+      }
+
+      walkerSearchInput.addEventListener("input", () => syncQuickSearch(true));
+
+      [ratingFilterSelect, dateFilterSelect, petFilterSelect].forEach(
+        (el) => {
+          el.addEventListener("input", () => {
+            renderPendingReviews();
+            renderSubmittedReviews();
+          });
+          el.addEventListener("change", () => {
+            renderPendingReviews();
+            renderSubmittedReviews();
+          });
+        }
+      );
+
+      resetFiltersBtn.addEventListener("click", () => {
+        walkerSearchInput.value = "";
+        if (quickSearchBox) quickSearchBox.value = "";
+        ratingFilterSelect.value = "all";
+        dateFilterSelect.value = "all";
+        petFilterSelect.value = "all";
+        quickNavItems.forEach((nav, idx) => nav.classList.toggle("active", idx === 0));
+        syncQuickSearch(false);
+      });
+
+      function renderAll() {
+        populatePetFilter();
+        if (!editingReviewIdInput.value) {
+          populateBookingSelect();
+        }
+        renderSummaryStats();
+        renderPendingReviews();
+        renderSubmittedReviews();
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+
+</html>
