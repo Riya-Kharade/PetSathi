@@ -204,38 +204,38 @@
       z-index: 1;
     }
 
-    /* Alternating PetSathi Section Backgrounds (matching homepage green bands) */
+    /* Alternating PetSathi Section Backgrounds (matching reviews.css) */
     html body main section.section-band-soft {
-      background: #1d5039 !important;
-      color: #ffffff !important;
+      background: #fafcf7 !important;
+      color: #26372e !important;
+      border-top: 1px solid #e8ebe4 !important;
+      border-bottom: 1px solid #e8ebe4 !important;
       padding-block: 56px;
       width: 100%;
     }
 
-    html body main section.section-band-soft .eyebrow {
-      color: #c3ddc8 !important;
+    html body main section.section-band-soft .eyebrow,
+    html body main section.section-band-cream .eyebrow {
+      color: #1e6f43 !important;
     }
 
-    html body main section.section-band-soft .section-head-row h2 {
-      color: #ffffff !important;
+    html body main section.section-band-soft .section-head-row h2,
+    html body main section.section-band-cream .section-head-row h2 {
+      color: #1a2e22 !important;
       text-align: left !important;
     }
 
-    html body main section.section-band-soft .section-head-row p {
-      color: #d5e4d8 !important;
+    html body main section.section-band-soft .section-head-row p,
+    html body main section.section-band-cream .section-head-row p {
+      color: #55665c !important;
       text-align: left !important;
     }
 
-    html body main section.section-band-soft .count-badge {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.28);
-      color: #ffffff;
-    }
-
-    html body main section.section-band-soft .pending-card,
-    html body main section.section-band-soft .review-card,
-    html body main section.section-band-soft .empty-state {
-      color: var(--ink);
+    html body main section.section-band-soft .count-badge,
+    html body main section.section-band-cream .count-badge {
+      background: #edf7f0;
+      border: 1px solid #b7deb8;
+      color: #1e6f43;
     }
 
     html body main section.section-band-soft > .section-wrap,
@@ -247,14 +247,15 @@
     }
 
     html body main section.section-band-cream {
-      background: var(--cream) !important;
+      background: #ffffff !important;
+      color: #26372e !important;
       padding-block: 56px;
       width: 100%;
     }
 
     .cta-band {
-      background: var(--cream);
-      padding-block: 44px;
+      background: #ffffff;
+      padding-block: 36px 44px;
     }
 
     html body main .cta-band section.cta {
