@@ -50,7 +50,20 @@
       background: #ffffff;
     }
 
-    /* 1. Article Hero */
+    /* 1. Article Hero (100% Viewport Height) */
+    .article-hero {
+      min-height: calc(100vh - 76px) !important;
+      padding-block: 44px !important;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .article-hero {
+        min-height: auto !important;
+        padding-block: 36px 48px !important;
+      }
+    }
+
     .article-category-pill {
       display: inline-flex;
       align-items: center;
@@ -126,48 +139,102 @@
       color: var(--green);
     }
 
-    /* 2. Quick Navigation Strip */
+    /* 2. Quick Navigation, Search & Reset */
     .quick-nav-section {
-      padding: 10px 0 42px;
+      padding: 12px 0 42px;
     }
 
     .quick-nav-card {
-      background: #fafcf7;
-      border: 1px solid #dcebc9;
+      background: #f5f9f2;
+      border: 1px solid #dce8db;
       border-radius: 26px;
-      padding: 28px 32px;
-      box-shadow: 0 6px 24px rgba(35, 75, 45, 0.05);
+      padding: 32px 34px;
     }
 
     .quick-nav-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
+      text-align: center;
+      margin-bottom: 22px;
     }
 
     .quick-nav-header h2 {
-      margin: 0;
-      font-size: 1.45rem;
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
       color: #1a2e22;
-      display: inline-flex;
+    }
+
+    .quick-nav-header p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: #506256;
+    }
+
+    .quick-search-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      max-width: 760px;
+      margin: 0 auto 22px;
+    }
+
+    .quick-search-box {
+      flex: 1 1 320px;
+      display: flex;
       align-items: center;
       gap: 10px;
+      padding: 10px 16px;
+      background: #ffffff;
+      border: 1px solid #cfe0d0;
+      border-radius: 999px;
     }
 
-    .quick-nav-header h2 i {
+    .quick-search-box:focus-within {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(40, 104, 73, 0.12);
+    }
+
+    .quick-search-box i {
       color: var(--green);
     }
 
-    .quick-nav-header span {
-      font-size: 0.86rem;
+    .quick-search-box input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: #1a2e22;
+      outline: none;
+    }
+
+    .quick-reset-btn {
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid #c9decb;
+      background: #ffffff;
+      color: var(--green);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .quick-reset-btn:hover {
+      background: #eaf5ed;
+      border-color: var(--green);
+    }
+
+    .quick-search-feedback {
+      text-align: center;
+      margin: 0 0 16px;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--green);
-      background: #eaf5ed;
-      padding: 6px 14px;
-      border-radius: 999px;
     }
 
     .quick-nav-grid {
@@ -211,7 +278,7 @@
       font-size: 0.85rem;
     }
 
-    /* 3. Main Article Content */
+    /* 3. Main Article Content (Clean Editorial Layout) */
     .article-body-section {
       padding: 10px 0 56px;
     }
@@ -219,22 +286,23 @@
     .article-stack {
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 0;
     }
 
     .article-chapter {
-      background: #ffffff;
-      border: 1px solid #dce6dd;
-      border-radius: 24px;
-      padding: 34px 36px;
-      box-shadow: 0 8px 26px rgba(26, 46, 34, 0.04);
+      padding: 34px 0;
+      border-bottom: 1px solid #e5ede5;
       scroll-margin-top: 90px;
+    }
+
+    .article-chapter:last-child {
+      border-bottom: none;
     }
 
     .article-chapter.with-media {
       display: grid;
       grid-template-columns: 1.25fr 0.85fr;
-      gap: 32px;
+      gap: 36px;
       align-items: center;
     }
 
@@ -288,10 +356,8 @@
     }
 
     .chapter-point-box {
-      background: #f8fbf8;
-      border: 1px solid #dcead9;
-      border-radius: 16px;
-      padding: 16px 18px;
+      border-left: 3px solid var(--green);
+      padding: 6px 0 6px 16px;
     }
 
     .chapter-point-box h3 {
@@ -470,34 +536,18 @@
       text-decoration: underline;
     }
 
-    /* 6. Pink-Themed PetSathi Closing CTA */
-    html body main section.cta.article-pink-cta {
-      background: linear-gradient(135deg, #fdf0f4 0%, #fae0e8 100%) !important;
-      border: 1px solid #f0c5d4 !important;
+    .article-empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: #f5f9f2;
+      border: 1px dashed #c8dcc9;
+      border-radius: 20px;
+      color: #506256;
+      margin-top: 16px;
     }
 
-    html body main section.cta.article-pink-cta .eyebrow {
-      color: #a6345d !important;
-    }
-
-    html body main section.cta.article-pink-cta h2 em {
-      color: #a6345d !important;
-    }
-
-    html body main section.cta.article-pink-cta .button.button-light {
-      background: #a6345d !important;
-      color: #ffffff !important;
-      border-color: #a6345d !important;
-    }
-
-    html body main section.cta.article-pink-cta .button.button-light:hover {
-      background: #87264a !important;
-    }
-
-    html body main section.cta.article-pink-cta .button.button-outline {
-      color: #87264a !important;
-      border-color: #d99cb2 !important;
-      background: rgba(255, 255, 255, 0.72) !important;
+    .article-empty-state[hidden] {
+      display: none;
     }
 
     /* Responsive Breakpoints */
@@ -589,9 +639,26 @@
     <section class="quick-nav-section section-wrap" id="quick-nav" aria-label="Article Quick Navigation">
       <div class="quick-nav-card">
         <div class="quick-nav-header">
-          <h2><i class="fa-solid fa-compass" aria-hidden="true"></i> Quick Navigation</h2>
-          <span>8 Key Chapters</span>
+          <h2>Quick Navigation &amp; Article Search</h2>
+          <p>Search topics inside this guide or jump directly to any chapter below.</p>
         </div>
+
+        <div class="quick-search-row">
+          <div class="quick-search-box">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input
+              type="search"
+              id="articleSearchInput"
+              placeholder="Search topics (e.g., trust, routine, dogs, cats, playtime)..."
+              aria-label="Search article topics"
+            />
+          </div>
+          <button type="button" class="quick-reset-btn" id="articleResetBtn">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset
+          </button>
+        </div>
+        <p class="quick-search-feedback" id="articleSearchFeedback" hidden aria-live="polite"></p>
+
         <nav class="quick-nav-grid" aria-label="Jump to article sections">
           <a class="quick-nav-pill" href="#understanding-the-bond">
             <i class="fa-solid fa-handshake" aria-hidden="true"></i>
@@ -797,6 +864,10 @@
         </article>
 
       </div>
+
+      <div class="article-empty-state" id="articleEmptyState" hidden>
+        No matching sections found. Click <strong>Reset</strong> in Quick Navigation to view the full article.
+      </div>
     </section>
 
     <!-- 4. Bonding Tips Section -->
@@ -904,8 +975,8 @@
       </div>
     </section>
 
-    <!-- 6. Final Pink-Themed PetSathi Closing CTA -->
-    <section class="cta section-wrap article-pink-cta" id="article-cta">
+    <!-- 6. Final PetSathi Closing CTA (Matching Homepage Theme) -->
+    <section class="cta section-wrap" id="article-cta">
       <div>
         <div class="eyebrow">GROWING TOGETHER EVERY DAY</div>
         <h2>Ready to Deepen Your <em>Pet&apos;s Happiness?</em></h2>
@@ -929,6 +1000,58 @@
   <div id="footer"></div>
 
   <script src="../../../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const searchInput = document.getElementById("articleSearchInput");
+      const resetBtn = document.getElementById("articleResetBtn");
+      const feedbackEl = document.getElementById("articleSearchFeedback");
+      const emptyEl = document.getElementById("articleEmptyState");
+      const chapters = Array.from(document.querySelectorAll(".article-chapter"));
+
+      function filterArticle() {
+        const raw = searchInput ? searchInput.value.trim() : "";
+        const query = raw.toLowerCase();
+        let visibleCount = 0;
+
+        chapters.forEach(function (chapter) {
+          const matches = !query || chapter.textContent.toLowerCase().indexOf(query) !== -1;
+          chapter.style.display = matches ? "" : "none";
+          if (matches) visibleCount += 1;
+        });
+
+        if (emptyEl) {
+          emptyEl.hidden = visibleCount > 0;
+        }
+
+        if (feedbackEl) {
+          if (!query) {
+            feedbackEl.hidden = true;
+            feedbackEl.textContent = "";
+          } else {
+            feedbackEl.hidden = false;
+            feedbackEl.textContent =
+              visibleCount === 1
+                ? 'Showing 1 matching section for "' + raw + '"'
+                : "Showing " + visibleCount + ' matching sections for "' + raw + '"';
+          }
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("input", filterArticle);
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          if (searchInput) {
+            searchInput.value = "";
+            searchInput.focus();
+          }
+          filterArticle();
+        });
+      }
+    });
+  </script>
 </body>
 
 </html>
