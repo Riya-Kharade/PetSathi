@@ -50,25 +50,94 @@
       background: #ffffff;
     }
 
-    /* Pet Owner Portal Top Bar */
-    .owner-portal-bar {
-      background: #f4f8f2;
-      border-bottom: 1px solid #dce8db;
-      padding: 12px 0;
-    }
-
-    .owner-portal-nav {
-      display: flex;
+    /* 1. PetSathi Standard Hero (Matching index.html) */
+    .owner-hero {
+      min-height: calc(100vh - 76px) !important;
+      padding-block: 44px !important;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
     }
 
+    @media (max-width: 900px) {
+      .owner-hero {
+        min-height: auto !important;
+        padding-block: 36px 48px !important;
+      }
+    }
+
+    .owner-badge-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: #eaf2e9;
+      color: var(--green);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .owner-hero .hero-copy h1 {
+      font-family: "Times New Roman", Times, serif !important;
+      font-size: clamp(2.4rem, 4.2vw, 3.6rem) !important;
+      font-weight: 700 !important;
+      line-height: 1.14 !important;
+      color: #1a2e22 !important;
+      margin: 0 0 16px !important;
+    }
+
+    .owner-hero .hero-copy h1 em {
+      color: #286849 !important;
+      font-style: normal !important;
+    }
+
+    .owner-hero .floating-card i {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #eaf5ed;
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .owner-hero .floating-card b {
+      color: var(--green);
+    }
+
+    .profile-meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-top: 14px;
+      font-size: 0.94rem;
+      color: #465d4d;
+      font-weight: 600;
+    }
+
+    .profile-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .profile-meta-item i {
+      color: var(--green);
+    }
+
+    /* Pet Owner Portal Sub-Nav Strip */
     .owner-portal-links {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 8px;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #dce8db;
     }
 
     .owner-portal-link {
@@ -95,116 +164,6 @@
       background: var(--green);
       border-color: var(--green);
       color: #ffffff;
-    }
-
-    .owner-session-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: #eaf5ed;
-      color: #1f5b2a;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    /* 1. Main Profile Hero Section */
-    .profile-hero {
-      padding: 40px 0 36px;
-    }
-
-    .profile-hero-card {
-      background: #fafcf8;
-      border: 1px solid #d9e9d8;
-      border-radius: 28px;
-      padding: 34px 38px;
-      box-shadow: 0 12px 32px rgba(26, 46, 34, 0.06);
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .profile-avatar-wrap {
-      position: relative;
-      width: 118px;
-      height: 118px;
-    }
-
-    .profile-avatar-img {
-      width: 118px;
-      height: 118px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid #ffffff;
-      box-shadow: 0 10px 24px rgba(31, 91, 42, 0.16);
-      background: #eaf5ed;
-    }
-
-    .profile-verified-dot {
-      position: absolute;
-      right: 4px;
-      bottom: 4px;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--green);
-      color: #ffffff;
-      border: 3px solid #ffffff;
-      display: grid;
-      place-items: center;
-      font-size: 0.75rem;
-    }
-
-    .profile-hero-info .eyebrow {
-      margin-bottom: 8px;
-    }
-
-    .profile-hero-info h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.85rem, 3vw, 2.5rem);
-      color: #1a2e22;
-      line-height: 1.18;
-    }
-
-    .profile-meta-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 22px;
-      font-size: 0.94rem;
-      color: #465d4d;
-      font-weight: 600;
-    }
-
-    .profile-meta-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .profile-meta-item i {
-      color: var(--green);
-    }
-
-    .profile-hero-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 10px;
-    }
-
-    .unread-hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: #fff4df;
-      border: 1px solid #f0d7a0;
-      color: #8f5c00;
-      font-size: 0.82rem;
-      font-weight: 800;
     }
 
     /* 2. Quick Navigation */
@@ -760,33 +719,6 @@
       transform: translateX(20px);
     }
 
-    /* Pink-Themed PetSathi Closing CTA */
-    html body main section.cta.owner-pink-cta {
-      background: linear-gradient(135deg, #fdf0f4 0%, #fae0e8 100%) !important;
-      border: 1px solid #f0c5d4 !important;
-    }
-
-    html body main section.cta.owner-pink-cta .eyebrow,
-    html body main section.cta.owner-pink-cta h2 em {
-      color: #a6345d !important;
-    }
-
-    html body main section.cta.owner-pink-cta .button.button-light {
-      background: #a6345d !important;
-      color: #ffffff !important;
-      border-color: #a6345d !important;
-    }
-
-    html body main section.cta.owner-pink-cta .button.button-light:hover {
-      background: #87264a !important;
-    }
-
-    html body main section.cta.owner-pink-cta .button.button-outline {
-      color: #87264a !important;
-      border-color: #d99cb2 !important;
-      background: rgba(255, 255, 255, 0.72) !important;
-    }
-
     /* Toast Feedback */
     .owner-toast {
       position: fixed;
@@ -814,17 +746,6 @@
     }
 
     @media (max-width: 980px) {
-      .profile-hero-card {
-        grid-template-columns: auto 1fr;
-      }
-
-      .profile-hero-actions {
-        grid-column: 1 / -1;
-        flex-direction: row;
-        align-items: center;
-        justify-content: flex-start;
-      }
-
       .quick-nav-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
@@ -835,21 +756,6 @@
     }
 
     @media (max-width: 640px) {
-      .profile-hero-card {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding: 24px 20px;
-      }
-
-      .profile-avatar-wrap {
-        margin: 0 auto;
-      }
-
-      .profile-meta-grid,
-      .profile-hero-actions {
-        justify-content: center;
-      }
-
       .quick-nav-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -871,9 +777,64 @@
   <div id="header"></div>
 
   <main>
-    <!-- Pet Owner Portal Navigation -->
-    <div class="owner-portal-bar">
-      <div class="section-wrap owner-portal-nav">
+    <!-- 1. PetSathi Standard Hero Section -->
+    <section class="hero section-wrap owner-hero" id="owner-hero">
+      <div class="hero-copy">
+        <div class="owner-badge-strip">
+          <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+          <span>PetSathi &bull; Pet Owner Portal</span>
+        </div>
+        <h1>Welcome, <em id="ownerHeroName">Ananya Sharma</em></h1>
+        <p>
+          Manage your personal details, view your registered pets and booking summary, and stay updated on every walk
+          and care notification in one place.
+        </p>
+        <div class="profile-meta-grid">
+          <span class="profile-meta-item">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <span id="heroEmail">ananya.sharma@example.com</span>
+          </span>
+          <span class="profile-meta-item">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+            <span id="heroPhone">+91 98765 43210</span>
+          </span>
+          <span class="profile-meta-item">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            <span id="heroLocation">Indiranagar, Bengaluru</span>
+          </span>
+        </div>
+        <div class="hero-actions">
+          <a class="button" href="#personal-info" id="editProfileBtn">
+            <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Edit Profile
+          </a>
+          <a class="button button-outline" href="#notifications">
+            View Notifications
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-blob"></div>
+        <img
+          id="heroAvatarImg"
+          class="hero-photo"
+          src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=600&amp;q=85"
+          alt="Pet owner profile photo"
+        />
+        <div class="floating-card card-top">
+          <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+          <span><b>Verified Owner</b><small>Account active</small></span>
+        </div>
+        <div class="floating-card card-bottom" id="heroUnreadBadge">
+          <i class="fa-solid fa-bell" aria-hidden="true"></i>
+          <span><b id="heroUnreadText">4 Unread Notifications</b><small>Real-time alerts</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Quick Navigation & Portal Links -->
+    <section class="quick-nav-section section-wrap" aria-label="Profile Quick Navigation">
+      <div class="quick-nav-card">
         <nav class="owner-portal-links" aria-label="Pet Owner Portal Navigation">
           <a class="owner-portal-link" href="index.html"><i class="fa-solid fa-gauge" aria-hidden="true"></i> Dashboard</a>
           <a class="owner-portal-link" href="my-pets.html"><i class="fa-solid fa-paw" aria-hidden="true"></i> My Pets</a>
@@ -884,62 +845,7 @@
             <i class="fa-solid fa-user-gear" aria-hidden="true"></i> Profile &amp; Notifications
           </a>
         </nav>
-        <span class="owner-session-chip" id="ownerSessionChip">
-          <i class="fa-solid fa-shield-check" aria-hidden="true"></i>
-          <span>Owner Session Verified</span>
-        </span>
-      </div>
-    </div>
 
-    <!-- 1. Main Profile Hero Section -->
-    <section class="profile-hero section-wrap" aria-labelledby="ownerHeroName">
-      <div class="profile-hero-card">
-        <div class="profile-avatar-wrap">
-          <img
-            id="heroAvatarImg"
-            class="profile-avatar-img"
-            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=320&amp;q=80"
-            alt="Pet owner profile photo"
-          />
-          <span class="profile-verified-dot" title="Verified Pet Owner" aria-hidden="true">
-            <i class="fa-solid fa-check"></i>
-          </span>
-        </div>
-
-        <div class="profile-hero-info">
-          <div class="eyebrow">PET OWNER ACCOUNT</div>
-          <h1 id="ownerHeroName">Ananya Sharma</h1>
-          <div class="profile-meta-grid">
-            <span class="profile-meta-item">
-              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-              <span id="heroEmail">ananya.sharma@example.com</span>
-            </span>
-            <span class="profile-meta-item">
-              <i class="fa-solid fa-phone" aria-hidden="true"></i>
-              <span id="heroPhone">+91 98765 43210</span>
-            </span>
-            <span class="profile-meta-item">
-              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-              <span id="heroLocation">Indiranagar, Bengaluru</span>
-            </span>
-          </div>
-        </div>
-
-        <div class="profile-hero-actions">
-          <span class="unread-hero-pill" id="heroUnreadBadge">
-            <i class="fa-solid fa-bell" aria-hidden="true"></i>
-            <span id="heroUnreadText">4 Unread Notifications</span>
-          </span>
-          <a class="button" href="#personal-info" id="editProfileBtn">
-            <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Edit Profile
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Quick Navigation -->
-    <section class="quick-nav-section section-wrap" aria-label="Profile Quick Navigation">
-      <div class="quick-nav-card">
         <h2 class="quick-nav-title"><i class="fa-solid fa-compass" aria-hidden="true"></i> Quick Navigation</h2>
         <nav class="quick-nav-grid">
           <a class="quick-nav-pill" href="#personal-info">
@@ -1181,8 +1087,8 @@
       </div>
     </section>
 
-    <!-- Final Pink-Themed PetSathi Closing CTA -->
-    <section class="cta section-wrap owner-pink-cta" id="ownerCta">
+    <!-- Final PetSathi Closing CTA (Matching Homepage Theme) -->
+    <section class="cta section-wrap" id="ownerCta">
       <div>
         <div class="eyebrow">PETSATHI OWNER PORTAL</div>
         <h2>Keep Every Walk &amp; Care Moment <em>On Track</em></h2>
