@@ -334,10 +334,19 @@
       font-weight: 800;
     }
 
+    #resetFiltersBtn {
+      min-height: 42px;
+      padding: 0 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
     /* Pending Reviews Grid */
     .pending-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 18px;
     }
 
@@ -800,6 +809,11 @@
 
       .cta-band {
         padding-block: 28px 32px;
+      }
+
+      html body main .cta-band section.cta .cta-actions {
+        flex-wrap: wrap !important;
+        justify-content: flex-start !important;
       }
 
       .review-form-card {
