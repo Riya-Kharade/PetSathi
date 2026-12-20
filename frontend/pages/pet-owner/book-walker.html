@@ -1,0 +1,1522 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Book a verified PetSathi walker for your registered pet. Choose a service, check real-time slot availability, and submit your booking request." />
+  <title>Book a Walker | PetSathi</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../../css/global.css" />
+  <link rel="stylesheet" href="../../css/home.css" />
+  <link rel="stylesheet" href="../../css/inner.css" />
+
+  <style>
+    .owner-booking-page main {
+      padding-bottom: 10px;
+    }
+
+    /* Hero matching PetSathi homepage layout */
+    .owner-hero {
+      min-height: calc(100vh - 76px);
+      padding-block: 44px 56px;
+    }
+
+    .owner-badge-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #eaf2e9;
+      color: var(--green);
+      font-family: "Manrope", "DM Sans", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .selected-walker-hero-card {
+      margin-top: 22px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 10px 26px rgba(35, 57, 43, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      max-width: 560px;
+    }
+
+    .selected-walker-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .walker-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      object-fit: cover;
+      border: 2px solid #dce8dc;
+      background: #eaf2e9;
+      flex-shrink: 0;
+    }
+
+    .selected-walker-identity h2 {
+      margin: 0 0 2px;
+      font-size: 1.15rem;
+      letter-spacing: -0.3px;
+    }
+
+    .selected-walker-identity small {
+      display: block;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .walker-switch-wrap {
+      display: grid;
+      gap: 4px;
+      min-width: 175px;
+    }
+
+    .walker-switch-wrap label {
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .floating-icon-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #eaf2e9;
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* Quick Nav */
+    .quick-nav-section {
+      padding-block: 10px 28px;
+    }
+
+    .quick-nav-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px 24px;
+      box-shadow: 0 12px 32px rgba(35, 57, 43, 0.05);
+      display: grid;
+      gap: 14px;
+    }
+
+    .owner-portal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .portal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .portal-link:hover {
+      background: #e1ece0;
+      color: var(--dark);
+    }
+
+    .portal-link.is-active {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .quick-anchor-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quick-anchor-label {
+      font-family: "Manrope", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-right: 4px;
+    }
+
+    .quick-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #d9e2d8;
+      background: #fcfaf5;
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .quick-pill:hover {
+      border-color: var(--green);
+      background: #eaf2e9;
+      color: var(--green);
+    }
+
+    /* Main Booking Workspace */
+    .booking-workspace {
+      padding-block: 16px 56px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .booking-steps-col {
+      display: grid;
+      gap: 24px;
+    }
+
+    .step-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 12px 30px rgba(35, 57, 43, 0.05);
+      display: grid;
+      gap: 16px;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .step-number {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: #eaf2e9;
+      color: var(--green);
+      font-family: "Manrope", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-head h2 {
+      margin: 0 0 4px;
+      font-size: 1.45rem;
+      letter-spacing: -0.4px;
+    }
+
+    .step-head p {
+      margin: 0;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Pet Selection Grid */
+    .pet-select-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .pet-choice-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1.5px solid #dce4dc;
+      background: #fcfaf5;
+      cursor: pointer;
+      transition: 0.2s ease;
+      text-align: left;
+    }
+
+    .pet-choice-card:hover {
+      border-color: var(--green);
+      background: #f5f9f4;
+    }
+
+    .pet-choice-card.is-selected {
+      border-color: var(--green);
+      background: #eaf2e9;
+      box-shadow: 0 8px 20px rgba(40, 104, 73, 0.12);
+    }
+
+    .pet-choice-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 2px solid #ffffff;
+    }
+
+    .pet-choice-info h3 {
+      margin: 0 0 3px;
+      font-size: 1.08rem;
+      letter-spacing: -0.2px;
+    }
+
+    .pet-choice-info p {
+      margin: 0;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .pet-choice-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ffffff;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    /* Service Selection Grid */
+    .service-select-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .service-choice-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 17px;
+      border-radius: 16px;
+      border: 1.5px solid #dce4dc;
+      background: #fcfaf5;
+      cursor: pointer;
+      transition: 0.2s ease;
+      text-align: left;
+      width: 100%;
+    }
+
+    .service-choice-card:hover {
+      border-color: var(--green);
+      background: #f5f9f4;
+    }
+
+    .service-choice-card.is-selected {
+      border-color: var(--green);
+      background: #eaf2e9;
+      box-shadow: 0 8px 20px rgba(40, 104, 73, 0.12);
+    }
+
+    .service-choice-card h3 {
+      margin: 0 0 3px;
+      font-size: 1.08rem;
+      letter-spacing: -0.2px;
+    }
+
+    .service-choice-card p {
+      margin: 0;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .service-price-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #d5e0d4;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--dark);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Date & Time Slots */
+    .datetime-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .form-field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .form-field label {
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid #d5ddd4;
+      background: #fcfaf5;
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.92rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(40, 104, 73, 0.14);
+      background: #ffffff;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .slot-btn {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1.5px solid #d5ddd4;
+      background: #fcfaf5;
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      gap: 2px;
+      text-align: center;
+      transition: 0.18s ease;
+    }
+
+    .slot-btn small {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .slot-btn:hover:not(:disabled) {
+      border-color: var(--green);
+      background: #f5f9f4;
+    }
+
+    .slot-btn.is-selected {
+      border-color: var(--green);
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .slot-btn.is-selected small {
+      color: #dceadc;
+    }
+
+    .slot-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      background: #f1f2f0;
+      border-style: dashed;
+      text-decoration: line-through;
+    }
+
+    .availability-note {
+      margin: 0;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: var(--soft);
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.84rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .availability-note.is-warning {
+      background: #fff4e5;
+      color: #8a5300;
+    }
+
+    .char-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Sticky Summary Card */
+    .summary-card {
+      position: sticky;
+      top: 96px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 18px;
+    }
+
+    .summary-card h2 {
+      margin: 4px 0 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.4px;
+    }
+
+    .summary-rows {
+      display: grid;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--soft);
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.88rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e1e8df;
+    }
+
+    .summary-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .summary-row span {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .summary-row strong {
+      color: var(--ink);
+      text-align: right;
+      max-width: 62%;
+    }
+
+    .summary-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #eaf2e9;
+      font-family: "Manrope", sans-serif;
+    }
+
+    .summary-price-row span {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .summary-price-row strong {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .feedback-banner {
+      display: none;
+      padding: 13px 15px;
+      border-radius: 14px;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .feedback-banner.is-success {
+      display: flex;
+      background: #eaf2e9;
+      border: 1px solid #bfd8bf;
+      color: var(--dark);
+    }
+
+    .feedback-banner.is-error {
+      display: flex;
+      background: #fdecec;
+      border: 1px solid #f2bcbc;
+      color: #8c2323;
+    }
+
+    .summary-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .summary-actions .button {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* Toast */
+    .owner-toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 999;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: var(--dark);
+      color: #ffffff;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 14px 32px rgba(20, 40, 30, 0.22);
+      display: none;
+      align-items: center;
+      gap: 9px;
+      max-width: 390px;
+    }
+
+    .owner-toast.is-visible {
+      display: inline-flex;
+    }
+
+    .owner-toast.is-error {
+      background: #9f2d2d;
+    }
+
+    @media (max-width: 980px) {
+      .owner-hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+      }
+
+      .booking-workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-card {
+        position: static;
+      }
+
+      .datetime-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .pet-select-grid,
+      .slots-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .step-card,
+      .summary-card,
+      .quick-nav-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body class="owner-booking-page">
+  <div id="header"></div>
+
+  <main>
+    <!-- 1. MAIN / HERO SECTION -->
+    <section class="hero section-wrap owner-hero" id="book-walker-hero">
+      <div class="hero-copy">
+        <div class="owner-badge-strip">
+          <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+          Pet Owner Portal &bull; Booking Request
+        </div>
+
+        <h1>Book a <em>Walker</em></h1>
+
+        <p>
+          Choose one of your registered pets, select a walking service, and pick an
+          available time slot from your walker&rsquo;s live schedule. Your request starts
+          as pending until your walker confirms.
+        </p>
+
+        <div class="selected-walker-hero-card" aria-label="Selected walker summary">
+          <div class="selected-walker-identity">
+            <img id="heroWalkerImg" class="walker-avatar"
+              src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=240&q=80"
+              alt="Selected walker profile photo" />
+            <div>
+              <h2 id="heroWalkerName">Aarav Mehta</h2>
+              <small id="heroWalkerMeta">4.9 ★ &bull; Certified Dog &amp; Puppy Walker</small>
+            </div>
+          </div>
+
+          <div class="walker-switch-wrap">
+            <label for="walkerSelect">Change Walker</label>
+            <select id="walkerSelect" class="form-control" style="padding: 8px 10px; font-size: 0.85rem;"></select>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="button" href="#select-pet">
+            Start Booking <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+          </a>
+          <a class="button button-outline" id="viewWalkerProfileLink" href="walker-profile.html">
+            View Walker Profile
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-blob" aria-hidden="true"></div>
+        <img
+          src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=950&q=80"
+          alt="Dogs happily walking outdoors with a PetSathi caregiver"
+          class="hero-photo"
+          loading="eager" />
+
+        <div class="floating-card card-top" aria-hidden="true">
+          <div class="floating-icon-wrap">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+          <span>
+            <b>Live Slot Check</b>
+            <small>Unavailable slots blocked</small>
+          </span>
+        </div>
+
+        <div class="floating-card card-bottom" aria-hidden="true">
+          <div class="floating-icon-wrap">
+            <i class="fa-solid fa-paw"></i>
+          </div>
+          <span>
+            <b>Owner-Verified Pets</b>
+            <small>Safe, tailored care notes</small>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUICK NAVIGATION -->
+    <section class="section-wrap quick-nav-section" aria-label="Pet Owner navigation and booking steps">
+      <div class="quick-nav-card">
+        <nav class="owner-portal-links" aria-label="Pet Owner portal pages">
+          <a class="portal-link" href="index.html"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+          <a class="portal-link" href="my-pets.html"><i class="fa-solid fa-paw"></i> My Pets</a>
+          <a class="portal-link" href="find-walker.html"><i class="fa-solid fa-magnifying-glass"></i> Find a Walker</a>
+          <a class="portal-link is-active" href="book-walker.html" aria-current="page"><i class="fa-solid fa-calendar-plus"></i> Book a Walker</a>
+          <a class="portal-link" href="my-bookings.html"><i class="fa-solid fa-calendar-check"></i> My Bookings</a>
+          <a class="portal-link" href="my-reviews.html"><i class="fa-solid fa-star"></i> My Reviews</a>
+          <a class="portal-link" href="profile-notifications.html"><i class="fa-solid fa-user-bell"></i> Profile &amp; Notifications</a>
+        </nav>
+
+        <div class="quick-anchor-row">
+          <span class="quick-anchor-label">Quick Navigation</span>
+          <a class="quick-pill" href="#select-pet"><i class="fa-solid fa-1"></i> Select Pet</a>
+          <a class="quick-pill" href="#choose-service"><i class="fa-solid fa-2"></i> Choose Service</a>
+          <a class="quick-pill" href="#select-datetime"><i class="fa-solid fa-3"></i> Select Date &amp; Time</a>
+          <a class="quick-pill" href="#booking-details"><i class="fa-solid fa-4"></i> Booking Details</a>
+          <a class="quick-pill" href="#confirm-booking"><i class="fa-solid fa-5"></i> Confirm Booking</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BOOKING FORM & SUMMARY -->
+    <form id="bookingForm" class="section-wrap booking-workspace" novalidate>
+      <div class="booking-steps-col">
+        <!-- Step 1: Select Your Pet -->
+        <section class="step-card" id="select-pet">
+          <div class="step-head">
+            <span class="step-number">1</span>
+            <div>
+              <h2>Select Your Pet</h2>
+              <p>Only pets registered under your PetSathi owner account can be booked.</p>
+            </div>
+          </div>
+          <div id="petSelectGrid" class="pet-select-grid" role="radiogroup" aria-label="Registered pets"></div>
+        </section>
+
+        <!-- Step 2: Choose a Service -->
+        <section class="step-card" id="choose-service">
+          <div class="step-head">
+            <span class="step-number">2</span>
+            <div>
+              <h2>Choose a Service</h2>
+              <p>Select one of the walking services offered by <strong id="serviceWalkerName">Aarav Mehta</strong>.</p>
+            </div>
+          </div>
+          <div id="serviceSelectGrid" class="service-select-grid" role="radiogroup" aria-label="Walker services"></div>
+        </section>
+
+        <!-- Step 3: Select Date & Time -->
+        <section class="step-card" id="select-datetime">
+          <div class="step-head">
+            <span class="step-number">3</span>
+            <div>
+              <h2>Select Date &amp; Time</h2>
+              <p>Unavailable or already-booked slots are automatically disabled.</p>
+            </div>
+          </div>
+
+          <div class="datetime-row">
+            <div class="form-field">
+              <label for="bookingDateInput">Walk Date</label>
+              <input type="date" id="bookingDateInput" class="form-control" required />
+            </div>
+
+            <div class="form-field">
+              <label>Available Time Slots</label>
+              <div id="timeSlotsGrid" class="slots-grid" role="radiogroup" aria-label="Available time slots"></div>
+            </div>
+          </div>
+
+          <p id="availabilityNote" class="availability-note">
+            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+            <span>Select a date to view available slots.</span>
+          </p>
+        </section>
+
+        <!-- Step 4: Additional Instructions -->
+        <section class="step-card" id="booking-details">
+          <div class="step-head">
+            <span class="step-number">4</span>
+            <div>
+              <h2>Additional Instructions</h2>
+              <p>Optional care notes, leash behaviour, allergies, or pickup preferences.</p>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="instructionsInput">Care &amp; Walking Notes (Optional)</label>
+            <textarea
+              id="instructionsInput"
+              class="form-control"
+              rows="4"
+              maxlength="400"
+              placeholder="e.g. Bruno pulls slightly when excited; please bring fresh water and avoid crowded dog parks."></textarea>
+            <div class="char-row">
+              <span>Shared only with your assigned walker</span>
+              <span id="instructionsCharCount">0 / 400</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Step 5 & 6: Booking Summary & Confirm -->
+      <aside class="summary-card" id="confirm-booking" aria-label="Booking summary and confirmation">
+        <div>
+          <span class="eyebrow">Review Request</span>
+          <h2>Booking Summary</h2>
+        </div>
+
+        <div class="summary-rows">
+          <div class="summary-row">
+            <span>Selected Walker</span>
+            <strong id="summaryWalker">—</strong>
+          </div>
+          <div class="summary-row">
+            <span>Selected Pet</span>
+            <strong id="summaryPet">—</strong>
+          </div>
+          <div class="summary-row">
+            <span>Service</span>
+            <strong id="summaryService">—</strong>
+          </div>
+          <div class="summary-row">
+            <span>Date &amp; Time</span>
+            <strong id="summaryDateTime">—</strong>
+          </div>
+          <div class="summary-row">
+            <span>Instructions</span>
+            <strong id="summaryInstructions">None provided</strong>
+          </div>
+        </div>
+
+        <div class="summary-price-row">
+          <span>Estimated Total</span>
+          <strong id="summaryPrice">₹0</strong>
+        </div>
+
+        <div id="bookingFeedbackBanner" class="feedback-banner" role="alert"></div>
+
+        <div class="summary-actions">
+          <button type="submit" id="submitBookingBtn" class="button">
+            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Submit Booking Request
+          </button>
+          <a class="button button-outline" href="my-bookings.html" style="justify-content: center;">
+            View My Bookings
+          </a>
+        </div>
+      </aside>
+    </form>
+
+    <!-- 4. FINAL CTA SECTION -->
+    <section class="cta section-wrap" id="ownerCta">
+      <div>
+        <span class="eyebrow">Responsible Pet Care</span>
+        <h2>Every walk starts with <em>trusted care.</em></h2>
+        <p>
+          Compare verified PetSathi walkers, keep your pet&rsquo;s care notes up to date,
+          and track every booking effortlessly from your owner dashboard.
+        </p>
+      </div>
+      <div class="hero-actions" style="margin-top: 0;">
+        <a class="button" href="find-walker.html">
+          Browse More Walkers <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a class="button button-outline" href="my-pets.html">
+          Manage My Pets
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <div id="ownerToast" class="owner-toast" role="status" aria-live="polite"></div>
+
+  <script src="../../js/main.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const PETS_STORAGE_KEY = "petsathi_owner_pets_v1";
+      const BOOKINGS_STORAGE_KEY = "petsathi_owner_bookings_v1";
+
+      function getCurrentOwner() {
+        try {
+          const rawUser = localStorage.getItem("petsathi_current_user");
+          if (rawUser) {
+            const parsed = JSON.parse(rawUser);
+            if (parsed && (parsed.id || parsed.email)) {
+              return {
+                id: parsed.id || parsed.email,
+                name: parsed.name || "Pet Parent"
+              };
+            }
+          }
+          const rawProfile = localStorage.getItem("petsathi_owner_profile");
+          if (rawProfile) {
+            const parsed = JSON.parse(rawProfile);
+            if (parsed && (parsed.id || parsed.email)) {
+              return {
+                id: parsed.id || parsed.email,
+                name: parsed.fullName || parsed.name || "Pet Parent"
+              };
+            }
+          }
+        } catch (err) {
+          // Fallback to demo owner
+        }
+        return { id: "owner_demo_1", name: "Ananya Sharma" };
+      }
+
+      const currentOwner = getCurrentOwner();
+
+      const WALKERS = [
+        {
+          id: "walker_aarav",
+          name: "Aarav Mehta",
+          rating: "4.9",
+          specialty: "Certified Dog & Puppy Walker",
+          image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=240&q=80",
+          unavailableDays: [0], // Sunday off
+          blockedSlotsByDay: {
+            1: ["16:00"],
+            3: ["09:00"]
+          },
+          services: [
+            { id: "svc_30", name: "30-Min Quick Walk", duration: "30 mins", description: "Neighbourhood potty & brisk exercise walk", price: 299 },
+            { id: "svc_45", name: "45-Min Neighbourhood Walk", duration: "45 mins", description: "Balanced pace walk with hydration check", price: 399 },
+            { id: "svc_60", name: "60-Min Park & Enrichment Walk", duration: "60 mins", description: "Extended park walk with sniff & play time", price: 549 }
+          ]
+        },
+        {
+          id: "walker_meera",
+          name: "Meera Nair",
+          rating: "4.8",
+          specialty: "Gentle Senior Pet & Cat Caregiver",
+          image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=240&q=80",
+          unavailableDays: [2], // Tuesday off
+          blockedSlotsByDay: {
+            4: ["18:00"],
+            6: ["07:00"]
+          },
+          services: [
+            { id: "svc_gentle", name: "30-Min Gentle Senior Stroll", duration: "30 mins", description: "Low-impact pace tailored for senior pets", price: 329 },
+            { id: "svc_45", name: "45-Min Morning Walk", duration: "45 mins", description: "Calm routine walk with photo update", price: 429 },
+            { id: "svc_dropin", name: "45-Min Home Visit & Walk", duration: "45 mins", description: "Feeding, fresh water, and short outdoor walk", price: 499 }
+          ]
+        },
+        {
+          id: "walker_rohan",
+          name: "Rohan Kapoor",
+          rating: "4.9",
+          specialty: "Active Breed & Leash-Training Specialist",
+          image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&q=80",
+          unavailableDays: [5], // Friday off
+          blockedSlotsByDay: {
+            1: ["11:00"],
+            6: ["16:00"]
+          },
+          services: [
+            { id: "svc_active", name: "60-Min Active Breed Run & Walk", duration: "60 mins", description: "High-energy exercise for active dogs", price: 599 },
+            { id: "svc_45", name: "45-Min Structured Leash Walk", duration: "45 mins", description: "Reinforces calm heel & polite leash manners", price: 449 },
+            { id: "svc_30", name: "30-Min Park Walk", duration: "30 mins", description: "Quick midday stretch & hydration", price: 319 }
+          ]
+        }
+      ];
+
+      const ALL_TIME_SLOTS = [
+        { value: "07:00", label: "07:00 AM" },
+        { value: "09:00", label: "09:00 AM" },
+        { value: "11:00", label: "11:00 AM" },
+        { value: "16:00", label: "04:00 PM" },
+        { value: "18:00", label: "06:00 PM" },
+        { value: "19:30", label: "07:30 PM" }
+      ];
+
+      const DEFAULT_PETS = [
+        {
+          id: "pet_bruno",
+          ownerId: currentOwner.id,
+          name: "Bruno",
+          species: "Dog",
+          breed: "Golden Retriever",
+          age: "3 yrs",
+          image: "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=240&q=80"
+        },
+        {
+          id: "pet_milo",
+          ownerId: currentOwner.id,
+          name: "Milo",
+          species: "Dog",
+          breed: "Beagle",
+          age: "2 yrs",
+          image: "https://images.unsplash.com/photo-1505628346881-b72b27e84530?auto=format&fit=crop&w=240&q=80"
+        },
+        {
+          id: "pet_coco",
+          ownerId: currentOwner.id,
+          name: "Coco",
+          species: "Dog",
+          breed: "Shih Tzu",
+          age: "4 yrs",
+          image: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=240&q=80"
+        }
+      ];
+
+      function loadOrSeed(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) {
+            localStorage.setItem(key, JSON.stringify(fallback));
+            return fallback.slice();
+          }
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : fallback.slice();
+        } catch (err) {
+          return fallback.slice();
+        }
+      }
+
+      const pets = loadOrSeed(PETS_STORAGE_KEY, DEFAULT_PETS);
+      let bookings = loadOrSeed(BOOKINGS_STORAGE_KEY, []);
+
+      function saveBookings() {
+        try {
+          localStorage.setItem(BOOKINGS_STORAGE_KEY, JSON.stringify(bookings));
+        } catch (err) {
+          // Ignore private browsing quota errors
+        }
+      }
+
+      function getOwnerPets() {
+        return pets.filter((p) => p.ownerId === currentOwner.id);
+      }
+
+      // DOM elements
+      const walkerSelect = document.getElementById("walkerSelect");
+      const heroWalkerImg = document.getElementById("heroWalkerImg");
+      const heroWalkerName = document.getElementById("heroWalkerName");
+      const heroWalkerMeta = document.getElementById("heroWalkerMeta");
+      const viewWalkerProfileLink = document.getElementById("viewWalkerProfileLink");
+      const serviceWalkerName = document.getElementById("serviceWalkerName");
+
+      const petSelectGrid = document.getElementById("petSelectGrid");
+      const serviceSelectGrid = document.getElementById("serviceSelectGrid");
+      const bookingDateInput = document.getElementById("bookingDateInput");
+      const timeSlotsGrid = document.getElementById("timeSlotsGrid");
+      const availabilityNote = document.getElementById("availabilityNote");
+      const instructionsInput = document.getElementById("instructionsInput");
+      const instructionsCharCount = document.getElementById("instructionsCharCount");
+
+      const summaryWalker = document.getElementById("summaryWalker");
+      const summaryPet = document.getElementById("summaryPet");
+      const summaryService = document.getElementById("summaryService");
+      const summaryDateTime = document.getElementById("summaryDateTime");
+      const summaryInstructions = document.getElementById("summaryInstructions");
+      const summaryPrice = document.getElementById("summaryPrice");
+      const bookingFeedbackBanner = document.getElementById("bookingFeedbackBanner");
+      const bookingForm = document.getElementById("bookingForm");
+      const ownerToast = document.getElementById("ownerToast");
+
+      let selectedWalkerId = WALKERS[0].id;
+      let selectedPetId = "";
+      let selectedServiceId = "";
+      let selectedSlotValue = "";
+      let toastTimer = null;
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(message, isError = false) {
+        ownerToast.className = "owner-toast is-visible" + (isError ? " is-error" : "");
+        ownerToast.innerHTML = `<i class="fa-solid ${isError ? "fa-circle-exclamation" : "fa-circle-check"}" aria-hidden="true"></i><span>${escapeHtml(message)}</span>`;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          ownerToast.classList.remove("is-visible");
+        }, 3800);
+      }
+
+      function showBanner(message, isError = false) {
+        bookingFeedbackBanner.className = "feedback-banner " + (isError ? "is-error" : "is-success");
+        bookingFeedbackBanner.innerHTML = `<i class="fa-solid ${isError ? "fa-circle-exclamation" : "fa-circle-check"}" aria-hidden="true" style="margin-top:3px;"></i><div>${message}</div>`;
+      }
+
+      function clearBanner() {
+        bookingFeedbackBanner.className = "feedback-banner";
+        bookingFeedbackBanner.innerHTML = "";
+      }
+
+      function getSelectedWalker() {
+        return WALKERS.find((w) => w.id === selectedWalkerId) || WALKERS[0];
+      }
+
+      function getTodayIso() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+        const day = String(now.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      }
+
+      function formatDisplayDate(isoStr) {
+        if (!isoStr) return "";
+        const d = new Date(isoStr + "T00:00:00");
+        if (Number.isNaN(d.getTime())) return isoStr;
+        return d.toLocaleDateString("en-IN", {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        });
+      }
+
+      function initWalkerFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const paramWalker = params.get("walker");
+        if (paramWalker && WALKERS.some((w) => w.id === paramWalker)) {
+          selectedWalkerId = paramWalker;
+        }
+
+        walkerSelect.innerHTML = WALKERS.map(
+          (w) => `<option value="${escapeHtml(w.id)}">${escapeHtml(w.name)} (${escapeHtml(w.rating)} ★)</option>`
+        ).join("");
+        walkerSelect.value = selectedWalkerId;
+      }
+
+      function renderWalkerHero() {
+        const walker = getSelectedWalker();
+        heroWalkerImg.src = walker.image;
+        heroWalkerImg.alt = walker.name;
+        heroWalkerName.textContent = walker.name;
+        heroWalkerMeta.textContent = `${walker.rating} ★ • ${walker.specialty}`;
+        serviceWalkerName.textContent = walker.name;
+        viewWalkerProfileLink.href = `walker-profile.html?walker=${encodeURIComponent(walker.id)}`;
+      }
+
+      function renderPets() {
+        const ownerPets = getOwnerPets();
+        if (ownerPets.length === 0) {
+          selectedPetId = "";
+          petSelectGrid.innerHTML = `
+            <div style="grid-column: 1 / -1; padding: 20px; border-radius: 16px; background: var(--soft); text-align: center;">
+              <p style="margin: 0 0 10px; font-family: 'DM Sans', sans-serif;">No registered pets found on your account.</p>
+              <a class="button" href="my-pets.html">Register a Pet First</a>
+            </div>
+          `;
+          return;
+        }
+
+        if (!ownerPets.some((p) => p.id === selectedPetId)) {
+          selectedPetId = ownerPets[0].id;
+        }
+
+        petSelectGrid.innerHTML = ownerPets
+          .map(
+            (pet) => `
+          <button type="button"
+            class="pet-choice-card ${pet.id === selectedPetId ? "is-selected" : ""}"
+            data-pet-id="${escapeHtml(pet.id)}"
+            role="radio"
+            aria-checked="${pet.id === selectedPetId ? "true" : "false"}">
+            <img class="pet-choice-img" src="${escapeHtml(pet.image)}" alt="${escapeHtml(pet.name)}" />
+            <div class="pet-choice-info">
+              <h3>${escapeHtml(pet.name)}</h3>
+              <p>${escapeHtml(pet.species)} &bull; ${escapeHtml(pet.breed)}</p>
+              <span class="pet-choice-badge">${escapeHtml(pet.age || "Registered Pet")}</span>
+            </div>
+          </button>
+        `
+          )
+          .join("");
+
+        petSelectGrid.querySelectorAll(".pet-choice-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            selectedPetId = card.dataset.petId;
+            clearBanner();
+            renderPets();
+            renderSummary();
+          });
+        });
+      }
+
+      function renderServices() {
+        const walker = getSelectedWalker();
+        if (!walker.services.some((s) => s.id === selectedServiceId)) {
+          selectedServiceId = walker.services[0].id;
+        }
+
+        serviceSelectGrid.innerHTML = walker.services
+          .map(
+            (svc) => `
+          <button type="button"
+            class="service-choice-card ${svc.id === selectedServiceId ? "is-selected" : ""}"
+            data-service-id="${escapeHtml(svc.id)}"
+            role="radio"
+            aria-checked="${svc.id === selectedServiceId ? "true" : "false"}">
+            <div>
+              <h3>${escapeHtml(svc.name)}</h3>
+              <p>${escapeHtml(svc.duration)} &bull; ${escapeHtml(svc.description)}</p>
+            </div>
+            <span class="service-price-pill">₹${Number(svc.price)}</span>
+          </button>
+        `
+          )
+          .join("");
+
+        serviceSelectGrid.querySelectorAll(".service-choice-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            selectedServiceId = card.dataset.serviceId;
+            clearBanner();
+            renderServices();
+            renderSummary();
+          });
+        });
+      }
+
+      function getSlotAvailability(walker, dateStr, slotValue) {
+        if (!dateStr) return { available: false, reason: "Select date" };
+        const dateObj = new Date(dateStr + "T00:00:00");
+        const dayOfWeek = dateObj.getDay();
+
+        if (walker.unavailableDays.includes(dayOfWeek)) {
+          return { available: false, reason: "Day off" };
+        }
+
+        const dayBlocked = walker.blockedSlotsByDay[dayOfWeek] || [];
+        if (dayBlocked.includes(slotValue)) {
+          return { available: false, reason: "Unavailable" };
+        }
+
+        const alreadyBooked = bookings.some(
+          (b) =>
+            b.walkerId === walker.id &&
+            b.bookingDate === dateStr &&
+            b.timeSlot === slotValue &&
+            b.status !== "cancelled" &&
+            b.status !== "rejected"
+        );
+        if (alreadyBooked) {
+          return { available: false, reason: "Booked" };
+        }
+
+        return { available: true, reason: "Available" };
+      }
+
+      function renderTimeSlots() {
+        const walker = getSelectedWalker();
+        const dateStr = bookingDateInput.value;
+
+        if (!dateStr) {
+          selectedSlotValue = "";
+          timeSlotsGrid.innerHTML = "";
+          availabilityNote.className = "availability-note";
+          availabilityNote.innerHTML = `<i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Select a walk date to check ${escapeHtml(walker.name)}&rsquo;s available slots.</span>`;
+          return;
+        }
+
+        const dateObj = new Date(dateStr + "T00:00:00");
+        const isDayOff = walker.unavailableDays.includes(dateObj.getDay());
+
+        let availableCount = 0;
+        const slotStatuses = ALL_TIME_SLOTS.map((slot) => {
+          const check = getSlotAvailability(walker, dateStr, slot.value);
+          if (check.available) availableCount += 1;
+          return { ...slot, ...check };
+        });
+
+        const currentStillAvailable = slotStatuses.some(
+          (s) => s.value === selectedSlotValue && s.available
+        );
+        if (!currentStillAvailable) {
+          const firstOpen = slotStatuses.find((s) => s.available);
+          selectedSlotValue = firstOpen ? firstOpen.value : "";
+        }
+
+        timeSlotsGrid.innerHTML = slotStatuses
+          .map(
+            (slot) => `
+          <button type="button"
+            class="slot-btn ${slot.value === selectedSlotValue && slot.available ? "is-selected" : ""}"
+            data-slot="${escapeHtml(slot.value)}"
+            ${slot.available ? "" : "disabled"}
+            role="radio"
+            aria-checked="${slot.value === selectedSlotValue && slot.available ? "true" : "false"}">
+            <span>${escapeHtml(slot.label)}</span>
+            <small>${escapeHtml(slot.reason)}</small>
+          </button>
+        `
+          )
+          .join("");
+
+        timeSlotsGrid.querySelectorAll(".slot-btn:not(:disabled)").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedSlotValue = btn.dataset.slot;
+            clearBanner();
+            renderTimeSlots();
+            renderSummary();
+          });
+        });
+
+        if (isDayOff || availableCount === 0) {
+          availabilityNote.className = "availability-note is-warning";
+          availabilityNote.innerHTML = `<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>${escapeHtml(walker.name)} has no available slots on ${escapeHtml(formatDisplayDate(dateStr))}. Please choose another date.</span>`;
+        } else {
+          availabilityNote.className = "availability-note";
+          availabilityNote.innerHTML = `<i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${availableCount} time slot${availableCount === 1 ? "" : "s"} available on ${escapeHtml(formatDisplayDate(dateStr))}.</span>`;
+        }
+      }
+
+      function renderSummary() {
+        const walker = getSelectedWalker();
+        const pet = getOwnerPets().find((p) => p.id === selectedPetId);
+        const service = walker.services.find((s) => s.id === selectedServiceId);
+        const dateStr = bookingDateInput.value;
+        const slotObj = ALL_TIME_SLOTS.find((s) => s.value === selectedSlotValue);
+        const notes = instructionsInput.value.trim();
+
+        summaryWalker.textContent = walker.name;
+        summaryPet.textContent = pet ? `${pet.name} (${pet.species} • ${pet.breed})` : "Not selected";
+        summaryService.textContent = service ? `${service.name} (${service.duration})` : "Not selected";
+        summaryDateTime.textContent =
+          dateStr && slotObj
+            ? `${formatDisplayDate(dateStr)} at ${slotObj.label}`
+            : dateStr
+              ? `${formatDisplayDate(dateStr)} (Select a time slot)`
+              : "Not selected";
+        summaryInstructions.textContent = notes || "None provided";
+        summaryPrice.textContent = service ? `₹${Number(service.price)}` : "₹0";
+      }
+
+      walkerSelect.addEventListener("change", () => {
+        selectedWalkerId = walkerSelect.value;
+        clearBanner();
+        renderWalkerHero();
+        renderServices();
+        renderTimeSlots();
+        renderSummary();
+      });
+
+      bookingDateInput.addEventListener("change", () => {
+        clearBanner();
+        renderTimeSlots();
+        renderSummary();
+      });
+
+      instructionsInput.addEventListener("input", () => {
+        instructionsCharCount.textContent = `${instructionsInput.value.length} / 400`;
+        renderSummary();
+      });
+
+      bookingForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        clearBanner();
+
+        const walker = getSelectedWalker();
+        const pet = getOwnerPets().find((p) => p.id === selectedPetId);
+        const service = walker.services.find((s) => s.id === selectedServiceId);
+        const dateStr = bookingDateInput.value;
+
+        if (!pet) {
+          showBanner("Please select one of your registered pets before submitting.", true);
+          showToast("Please select a registered pet.", true);
+          return;
+        }
+
+        if (!service) {
+          showBanner("Please select a walking service.", true);
+          showToast("Please select a service.", true);
+          return;
+        }
+
+        if (!dateStr || dateStr < getTodayIso()) {
+          showBanner("Please select today or a future walk date.", true);
+          bookingDateInput.focus();
+          return;
+        }
+
+        if (!selectedSlotValue) {
+          showBanner("Please select an available time slot for this walker.", true);
+          showToast("No available time slot selected.", true);
+          return;
+        }
+
+        const slotCheck = getSlotAvailability(walker, dateStr, selectedSlotValue);
+        if (!slotCheck.available) {
+          showBanner(`That time slot is no longer available (${slotCheck.reason}). Please pick another slot.`, true);
+          renderTimeSlots();
+          return;
+        }
+
+        // Prevent duplicate active booking for same owner, walker, pet, date, and slot
+        const isDuplicate = bookings.some(
+          (b) =>
+            b.ownerId === currentOwner.id &&
+            b.walkerId === walker.id &&
+            b.petId === pet.id &&
+            b.bookingDate === dateStr &&
+            b.timeSlot === selectedSlotValue &&
+            b.status !== "cancelled" &&
+            b.status !== "rejected"
+        );
+        if (isDuplicate) {
+          showBanner("A booking request for this pet, walker, date, and time slot already exists.", true);
+          showToast("Duplicate booking prevented.", true);
+          return;
+        }
+
+        const slotObj = ALL_TIME_SLOTS.find((s) => s.value === selectedSlotValue);
+        const bookingId = "BK-" + String(Date.now()).slice(-5);
+        const newBooking = {
+          id: bookingId,
+          ownerId: currentOwner.id,
+          ownerName: currentOwner.name,
+          walkerId: walker.id,
+          walkerName: walker.name,
+          walkerImage: walker.image,
+          petId: pet.id,
+          petName: pet.name,
+          petSpecies: pet.species,
+          petBreed: pet.breed,
+          serviceId: service.id,
+          serviceType: service.name,
+          price: service.price,
+          bookingDate: dateStr,
+          timeSlot: selectedSlotValue,
+          timeLabel: slotObj ? slotObj.label : selectedSlotValue,
+          instructions: instructionsInput.value.trim(),
+          status: "pending",
+          createdAt: new Date().toISOString()
+        };
+
+        bookings.unshift(newBooking);
+        saveBookings();
+        renderTimeSlots();
+        renderSummary();
+
+        showBanner(
+          `<strong>Booking Request Submitted (${escapeHtml(bookingId)})!</strong> Status: <em>Pending Walker Confirmation</em>. You can track updates in <a href="my-bookings.html" style="text-decoration:underline; font-weight:700;">My Bookings</a>.`
+        );
+        showToast(`Booking ${bookingId} submitted!`);
+      });
+
+      // Initialize defaults
+      const todayIso = getTodayIso();
+      bookingDateInput.min = todayIso;
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      bookingDateInput.value = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, "0")}-${String(tomorrow.getDate()).padStart(2, "0")}`;
+
+      initWalkerFromUrl();
+      renderWalkerHero();
+      renderPets();
+      renderServices();
+      renderTimeSlots();
+      renderSummary();
+    })();
+  </script>
+</body>
+
+</html>
