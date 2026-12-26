@@ -89,28 +89,7 @@
       font-size: 1.06rem;
       line-height: 1.8;
       color: #506256;
-      margin: 0 0 24px;
-    }
-
-    .article-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 24px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #4f6656;
-    }
-
-    .article-meta-row span {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .article-meta-row i {
-      color: var(--green);
+      margin: 0 0 28px;
     }
 
     body.body-language-page .hero-actions {
@@ -317,6 +296,14 @@
       align-items: center;
     }
 
+    .chapter-intro-grid {
+      display: grid;
+      grid-template-columns: 1.22fr 0.88fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
     .chapter-badge {
       display: inline-flex;
       align-items: center;
@@ -407,44 +394,6 @@
     .reminder-section {
       background: #ffffff;
       padding: 40px 0 54px;
-    }
-
-    .reminder-banner {
-      background: #f4faf5;
-      border: 1px solid #dcebc9;
-      border-left: 5px solid var(--green);
-      border-radius: 22px;
-      padding: 26px 30px;
-      margin-bottom: 26px;
-      display: flex;
-      align-items: flex-start;
-      gap: 18px;
-      text-align: left;
-    }
-
-    .reminder-banner-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: #e6f2e8;
-      color: var(--green);
-      display: grid;
-      place-items: center;
-      font-size: 1.25rem;
-      flex-shrink: 0;
-    }
-
-    .reminder-banner h3 {
-      margin: 0 0 6px;
-      font-size: 1.2rem;
-      color: #1a2e22;
-    }
-
-    .reminder-banner p {
-      margin: 0;
-      font-size: 0.96rem;
-      line-height: 1.68;
-      color: #465a4c;
     }
 
     .tips-grid {
@@ -635,7 +584,8 @@
     }
 
     @media (max-width: 960px) {
-      .article-chapter.with-media {
+      .article-chapter.with-media,
+      .chapter-intro-grid {
         grid-template-columns: 1fr;
       }
 
@@ -665,7 +615,6 @@
         margin-inline: auto;
       }
 
-      body.body-language-page .article-meta-row,
       body.body-language-page .hero-actions {
         justify-content: center;
       }
@@ -680,10 +629,8 @@
         grid-template-columns: 1fr;
       }
 
-      .article-chapter,
-      .reminder-banner {
+      .article-chapter {
         padding: 22px 18px;
-        flex-direction: column;
       }
 
       body.body-language-page .hero-actions {
@@ -720,12 +667,6 @@
           and overall posture. Learning to read those quiet cues builds deeper trust and keeps everyday
           interactions calm and safe.
         </p>
-
-        <div class="article-meta-row">
-          <span><i class="fa-solid fa-book-open" aria-hidden="true"></i> 7 min read</span>
-          <span><i class="fa-solid fa-paw" aria-hidden="true"></i> Dogs &amp; Cats</span>
-          <span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Training &amp; Behaviour</span>
-        </div>
 
         <div class="hero-actions">
           <a class="button" href="#how-pets-communicate">
@@ -904,12 +845,22 @@
 
         <!-- Chapter 2: Tail Movements -->
         <article class="article-chapter" id="tail-movements">
-          <span class="chapter-badge"><i class="fa-solid fa-paw" aria-hidden="true"></i> Section 02</span>
-          <h2>Common Tail Movements</h2>
-          <p>
-            Tail carriage, speed, and looseness are among the easiest cues to spot—provided you remember that
-            movement alone does not automatically mean friendliness.
-          </p>
+          <div class="chapter-intro-grid">
+            <div>
+              <span class="chapter-badge"><i class="fa-solid fa-paw" aria-hidden="true"></i> Section 02</span>
+              <h2>Common Tail Movements</h2>
+              <p>
+                Tail carriage, speed, and looseness are among the easiest cues to spot—provided you remember that
+                movement alone does not automatically mean friendliness.
+              </p>
+            </div>
+            <img
+              src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+              alt="Happy golden retriever sitting calmly indoors with soft relaxed tail and posture"
+              class="chapter-photo"
+              loading="lazy"
+            />
+          </div>
           <div class="chapter-points">
             <div class="chapter-point-box">
               <h3><i class="fa-solid fa-smile" aria-hidden="true"></i> Loose, Sweeping Wag (Dogs)</h3>
@@ -956,12 +907,22 @@
 
         <!-- Chapter 4: Eye Contact -->
         <article class="article-chapter" id="eye-contact">
-          <span class="chapter-badge"><i class="fa-solid fa-eye" aria-hidden="true"></i> Section 04</span>
-          <h2>Eye Contact and Visual Signals</h2>
-          <p>
-            Eye expressions vary widely between calm trust and polite avoidance. Paying attention to blink rate and
-            gaze direction helps avoid unintended stress during greetings.
-          </p>
+          <div class="chapter-intro-grid">
+            <div>
+              <span class="chapter-badge"><i class="fa-solid fa-eye" aria-hidden="true"></i> Section 04</span>
+              <h2>Eye Contact and Visual Signals</h2>
+              <p>
+                Eye expressions vary widely between calm trust and polite avoidance. Paying attention to blink rate and
+                gaze direction helps avoid unintended stress during greetings.
+              </p>
+            </div>
+            <img
+              src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+              alt="Expressive pug looking gently toward the camera showing clear eye cues"
+              class="chapter-photo"
+              loading="lazy"
+            />
+          </div>
           <div class="chapter-points">
             <div class="chapter-point-box">
               <h3><i class="fa-solid fa-heart" aria-hidden="true"></i> Soft Eyes &amp; Slow Blinks</h3>
@@ -999,7 +960,7 @@
             </div>
           </div>
           <img
-            src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+            src="https://images.unsplash.com/photo-1583511655826-05700d52f4d9?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
             alt="Dog sitting comfortably with balanced posture and soft expression"
             class="chapter-photo"
             loading="lazy"
@@ -1008,11 +969,21 @@
 
         <!-- Chapter 6: Signs of Comfort -->
         <article class="article-chapter" id="signs-of-comfort">
-          <span class="chapter-badge"><i class="fa-solid fa-couch" aria-hidden="true"></i> Section 06</span>
-          <h2>Signs of Relaxation and Comfort</h2>
-          <p>
-            Recognizing genuine comfort lets you know your companion enjoys their routine, bed, or gentle petting.
-          </p>
+          <div class="chapter-intro-grid">
+            <div>
+              <span class="chapter-badge"><i class="fa-solid fa-couch" aria-hidden="true"></i> Section 06</span>
+              <h2>Signs of Relaxation and Comfort</h2>
+              <p>
+                Recognizing genuine comfort lets you know your companion enjoys their routine, bed, or gentle petting.
+              </p>
+            </div>
+            <img
+              src="https://images.unsplash.com/photo-1587402092301-725e37c70fd8?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+              alt="Calm puppy relaxing comfortably indoors with soft mouth and resting posture"
+              class="chapter-photo"
+              loading="lazy"
+            />
+          </div>
           <div class="chapter-points">
             <div class="chapter-point-box">
               <h3><i class="fa-solid fa-bed" aria-hidden="true"></i> Curled or Sprawled Rest</h3>
@@ -1031,11 +1002,21 @@
 
         <!-- Chapter 7: Signs of Fear or Stress -->
         <article class="article-chapter" id="signs-of-stress">
-          <span class="chapter-badge"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Section 07</span>
-          <h2>Possible Signs of Fear or Stress</h2>
-          <p>
-            Spotting early calming signals lets you step back, lower noise, or offer a quiet hideaway before anxiety escalates.
-          </p>
+          <div class="chapter-intro-grid">
+            <div>
+              <span class="chapter-badge"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Section 07</span>
+              <h2>Possible Signs of Fear or Stress</h2>
+              <p>
+                Spotting early calming signals lets you step back, lower noise, or offer a quiet hideaway before anxiety escalates.
+              </p>
+            </div>
+            <img
+              src="https://images.unsplash.com/photo-1567752881298-894bb81f9379?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+              alt="Watchful dog showing cautious ear posture and quiet alertness"
+              class="chapter-photo"
+              loading="lazy"
+            />
+          </div>
           <div class="chapter-points">
             <div class="chapter-point-box">
               <h3><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Lip Licking &amp; Stress Yawns</h3>
@@ -1121,21 +1102,16 @@
         </div>
       </div>
 
-      <div class="reminder-banner">
-        <div class="reminder-banner-icon" aria-hidden="true">
-          <i class="fa-solid fa-stethoscope"></i>
-        </div>
-        <div>
+      <div class="tips-grid">
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-stethoscope"></i></span>
           <h3>Context &amp; Professional Support Matter</h3>
           <p>
-            Understanding pet body language means looking at ears, eyes, tail, posture, and the immediate environment
-            together. If your dog or cat shows sudden aggression, ongoing fear, hiding, or unusual behaviour shifts,
-            consult a veterinarian first to rule out pain or illness, and consider working with a qualified animal behaviourist.
+            Look at ears, eyes, tail, posture, and surroundings together. If sudden aggression, ongoing fear, hiding,
+            or unusual behaviour shifts appear, consult a veterinarian first and consider working with a qualified animal behaviourist.
           </p>
-        </div>
-      </div>
+        </article>
 
-      <div class="tips-grid">
         <article class="tip-card">
           <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
           <h3>Combine Multiple Cues</h3>
