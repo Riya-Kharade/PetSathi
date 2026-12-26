@@ -296,14 +296,6 @@
       align-items: center;
     }
 
-    .chapter-intro-grid {
-      display: grid;
-      grid-template-columns: 1.22fr 0.88fr;
-      gap: 32px;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-
     .chapter-badge {
       display: inline-flex;
       align-items: center;
@@ -341,9 +333,10 @@
 
     .chapter-photo {
       width: 100%;
-      height: 270px;
+      height: 300px;
+      aspect-ratio: 4 / 3;
       object-fit: cover;
-      object-position: center 28%;
+      object-position: center 25%;
       border-radius: 18px;
       border: 1px solid #dce6dd;
       box-shadow: 0 12px 26px rgba(26, 46, 34, 0.1);
@@ -351,14 +344,10 @@
 
     .chapter-points {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
       margin-top: 18px;
       align-items: stretch;
-    }
-
-    .chapter-points.two-col {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .chapter-point-box {
@@ -584,8 +573,7 @@
     }
 
     @media (max-width: 960px) {
-      .article-chapter.with-media,
-      .chapter-intro-grid {
+      .article-chapter.with-media {
         grid-template-columns: 1fr;
       }
 
@@ -826,14 +814,19 @@
             <span class="chapter-badge"><i class="fa-solid fa-comments" aria-hidden="true"></i> Section 01</span>
             <h2>How Pets Communicate Without Words</h2>
             <p>
-              Long before a dog barks or a cat hisses, their body has already shared a clear message. Pets rely on
-              physical signals—ear position, muscle tone, weight shift, tail posture, and facial expression—to communicate
-              curiosity, affection, hesitation, or a desire for space.
+              Long before a dog barks or a cat hisses, their body has already shared a clear message through
+              subtle physical signals that express curiosity, affection, hesitation, or a wish for space.
             </p>
-            <p>
-              Because individual movements rarely tell the whole story on their own, experienced pet parents observe
-              the full body together alongside what is happening around the pet at that moment.
-            </p>
+            <div class="chapter-points">
+              <div class="chapter-point-box">
+                <h3><i class="fa-solid fa-eye" aria-hidden="true"></i> Whole-Body Picture</h3>
+                <p>Read ear angle, muscle tone, weight shift, and facial softness together rather than judging one movement alone.</p>
+              </div>
+              <div class="chapter-point-box">
+                <h3><i class="fa-solid fa-compass" aria-hidden="true"></i> Environment Matters</h3>
+                <p>Consider nearby sounds, visitors, or unfamiliar animals so you interpret every cue accurately in context.</p>
+              </div>
+            </div>
           </div>
           <img
             src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
@@ -844,37 +837,31 @@
         </article>
 
         <!-- Chapter 2: Tail Movements -->
-        <article class="article-chapter" id="tail-movements">
-          <div class="chapter-intro-grid">
-            <div>
-              <span class="chapter-badge"><i class="fa-solid fa-paw" aria-hidden="true"></i> Section 02</span>
-              <h2>Common Tail Movements</h2>
-              <p>
-                Tail carriage, speed, and looseness are among the easiest cues to spot—provided you remember that
-                movement alone does not automatically mean friendliness.
-              </p>
-            </div>
-            <img
-              src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
-              alt="Happy golden retriever sitting calmly indoors with soft relaxed tail and posture"
-              class="chapter-photo"
-              loading="lazy"
-            />
-          </div>
-          <div class="chapter-points">
-            <div class="chapter-point-box">
-              <h3><i class="fa-solid fa-smile" aria-hidden="true"></i> Loose, Sweeping Wag (Dogs)</h3>
-              <p>A mid-height tail moving in wide, relaxed arcs—often swaying the hips too—shows warm, friendly comfort.</p>
-            </div>
-            <div class="chapter-point-box">
-              <h3><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Upright Question-Mark Tail (Cats)</h3>
-              <p>A cat walking toward you with a high tail curled softly at the tip is offering a cheerful greeting.</p>
-            </div>
-            <div class="chapter-point-box">
-              <h3><i class="fa-solid fa-bolt" aria-hidden="true"></i> Stiff Wag or Fast Swish</h3>
-              <p>A rigid high wag in dogs or rapid tail thrashing in cats warns of rising tension, frustration, or overstimulation.</p>
+        <article class="article-chapter with-media" id="tail-movements">
+          <div>
+            <span class="chapter-badge"><i class="fa-solid fa-paw" aria-hidden="true"></i> Section 02</span>
+            <h2>Common Tail Movements</h2>
+            <p>
+              Tail carriage, speed, and looseness are among the easiest cues to spot—provided you remember that
+              movement alone does not automatically mean friendliness.
+            </p>
+            <div class="chapter-points">
+              <div class="chapter-point-box">
+                <h3><i class="fa-solid fa-smile" aria-hidden="true"></i> Relaxed Greeting Cues</h3>
+                <p>A loose, sweeping mid-height wag in dogs or an upright question-mark tail in cats shows warm comfort.</p>
+              </div>
+              <div class="chapter-point-box">
+                <h3><i class="fa-solid fa-bolt" aria-hidden="true"></i> Stiff Wag or Fast Swish</h3>
+                <p>A rigid high wag in dogs or rapid tail thrashing in cats warns of rising tension or overstimulation.</p>
+              </div>
             </div>
           </div>
+          <img
+            src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+            alt="Happy golden retriever sitting calmly indoors with soft relaxed tail and posture"
+            class="chapter-photo"
+            loading="lazy"
+          />
         </article>
 
         <!-- Chapter 3: Ear Positions -->
@@ -886,7 +873,7 @@
               Ears, brows, whiskers, and mouth tension quickly reflect how safe or focused your companion feels.
               Observe whether features appear loose and soft or pulled tight against the skull.
             </p>
-            <div class="chapter-points two-col">
+            <div class="chapter-points">
               <div class="chapter-point-box">
                 <h3><i class="fa-solid fa-face-smile-beam" aria-hidden="true"></i> Neutral &amp; Perked Ears</h3>
                 <p>Ears resting naturally or angled gently forward with soft whisker pads show calm curiosity and engagement.</p>
@@ -906,37 +893,31 @@
         </article>
 
         <!-- Chapter 4: Eye Contact -->
-        <article class="article-chapter" id="eye-contact">
-          <div class="chapter-intro-grid">
-            <div>
-              <span class="chapter-badge"><i class="fa-solid fa-eye" aria-hidden="true"></i> Section 04</span>
-              <h2>Eye Contact and Visual Signals</h2>
-              <p>
-                Eye expressions vary widely between calm trust and polite avoidance. Paying attention to blink rate and
-                gaze direction helps avoid unintended stress during greetings.
-              </p>
-            </div>
-            <img
-              src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
-              alt="Expressive pug looking gently toward the camera showing clear eye cues"
-              class="chapter-photo"
-              loading="lazy"
-            />
-          </div>
-          <div class="chapter-points">
-            <div class="chapter-point-box">
-              <h3><i class="fa-solid fa-heart" aria-hidden="true"></i> Soft Eyes &amp; Slow Blinks</h3>
-              <p>Half-lidded, unstrained eyes and slow feline blinks express deep trust, affection, and peaceful comfort.</p>
-            </div>
-            <div class="chapter-point-box">
-              <h3><i class="fa-solid fa-eye-slash" aria-hidden="true"></i> Whale Eye &amp; Gaze Aversion</h3>
-              <p>Turning the head away while showing the whites of the eyes signals unease—give your pet breathing room.</p>
-            </div>
-            <div class="chapter-point-box">
-              <h3><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> Fixed Hard Stare</h3>
-              <p>An unblinking lock of gaze paired with stiff posture is a warning sign rather than an invitation to approach.</p>
+        <article class="article-chapter with-media" id="eye-contact">
+          <div>
+            <span class="chapter-badge"><i class="fa-solid fa-eye" aria-hidden="true"></i> Section 04</span>
+            <h2>Eye Contact and Visual Signals</h2>
+            <p>
+              Eye expressions vary widely between calm trust and polite avoidance. Paying attention to blink rate and
+              gaze direction helps avoid unintended stress during greetings.
+            </p>
+            <div class="chapter-points">
+              <div class="chapter-point-box">
+                <h3><i class="fa-solid fa-heart" aria-hidden="true"></i> Soft Eyes &amp; Slow Blinks</h3>
+                <p>Half-lidded, unstrained eyes and slow feline blinks express deep trust, affection, and peaceful comfort.</p>
+              </div>
+              <div class="chapter-point-box">
+                <h3><i class="fa-solid fa-eye-slash" aria-hidden="true"></i> Whale Eye or Hard Stare</h3>
+                <p>Showing eye whites while turning away signals unease, while a fixed unblinking stare asks for immediate space.</p>
+              </div>
             </div>
           </div>
+          <img
+            src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+            alt="Expressive pug looking gently toward the camera showing clear eye cues"
+            class="chapter-photo"
+            loading="lazy"
+          />
         </article>
 
         <!-- Chapter 5: Body Posture -->
@@ -948,7 +929,7 @@
               Weight distribution reveals whether your pet feels ready to engage, eager to play, or tempted to retreat.
               Balanced, fluid shoulders and loose spine movement signal ease, while freezing stiffly points to caution.
             </p>
-            <div class="chapter-points two-col">
+            <div class="chapter-points">
               <div class="chapter-point-box">
                 <h3><i class="fa-solid fa-futbol" aria-hidden="true"></i> Play Bow &amp; Bouncy Gait</h3>
                 <p>Front elbows lowered to the floor with raised hips invites friendly play without pressure.</p>
@@ -968,69 +949,58 @@
         </article>
 
         <!-- Chapter 6: Signs of Comfort -->
-        <article class="article-chapter" id="signs-of-comfort">
-          <div class="chapter-intro-grid">
-            <div>
-              <span class="chapter-badge"><i class="fa-solid fa-couch" aria-hidden="true"></i> Section 06</span>
-              <h2>Signs of Relaxation and Comfort</h2>
-              <p>
-                Recognizing genuine comfort lets you know your companion enjoys their routine, bed, or gentle petting.
-              </p>
-            </div>
-            <img
-              src="https://images.unsplash.com/photo-1587402092301-725e37c70fd8?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
-              alt="Calm puppy relaxing comfortably indoors with soft mouth and resting posture"
-              class="chapter-photo"
-              loading="lazy"
-            />
-          </div>
-          <div class="chapter-points">
-            <div class="chapter-point-box">
-              <h3><i class="fa-solid fa-bed" aria-hidden="true"></i> Curled or Sprawled Rest</h3>
-              <p>Sleeping outstretched on a side, loafing gently with tucked paws, or curling near family members.</p>
-            </div>
-            <div class="chapter-point-box">
-              <h3><i class="fa-solid fa-face-laugh" aria-hidden="true"></i> Open Soft Mouth</h3>
-              <p>A lightly parted jaw with relaxed lips and unhurried breathing during walks or sunlit naps.</p>
-            </div>
-            <div class="chapter-point-box">
-              <h3><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Leaning &amp; Kneading</h3>
-              <p>Dogs leaning lightly against your leg or cats kneading a soft blanket show steady emotional safety.</p>
+        <article class="article-chapter with-media" id="signs-of-comfort">
+          <div>
+            <span class="chapter-badge"><i class="fa-solid fa-couch" aria-hidden="true"></i> Section 06</span>
+            <h2>Signs of Relaxation and Comfort</h2>
+            <p>
+              Recognizing genuine comfort lets you know your companion enjoys their routine, resting spot, or gentle
+              petting without feeling pressured.
+            </p>
+            <div class="chapter-points">
+              <div class="chapter-point-box">
+                <h3><i class="fa-solid fa-bed" aria-hidden="true"></i> Loose Rest &amp; Soft Mouth</h3>
+                <p>Sprawled side sleeping, tucked loaf postures, and a gently parted jaw with slow breathing signal deep calm.</p>
+              </div>
+              <div class="chapter-point-box">
+                <h3><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Leaning &amp; Kneading</h3>
+                <p>Dogs leaning lightly against your leg or cats kneading a soft blanket show steady emotional safety.</p>
+              </div>
             </div>
           </div>
+          <img
+            src="https://images.unsplash.com/photo-1587402092301-725e37c70fd8?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+            alt="Calm puppy relaxing comfortably indoors with soft mouth and resting posture"
+            class="chapter-photo"
+            loading="lazy"
+          />
         </article>
 
         <!-- Chapter 7: Signs of Fear or Stress -->
-        <article class="article-chapter" id="signs-of-stress">
-          <div class="chapter-intro-grid">
-            <div>
-              <span class="chapter-badge"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Section 07</span>
-              <h2>Possible Signs of Fear or Stress</h2>
-              <p>
-                Spotting early calming signals lets you step back, lower noise, or offer a quiet hideaway before anxiety escalates.
-              </p>
-            </div>
-            <img
-              src="https://images.unsplash.com/photo-1567752881298-894bb81f9379?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
-              alt="Watchful dog showing cautious ear posture and quiet alertness"
-              class="chapter-photo"
-              loading="lazy"
-            />
-          </div>
-          <div class="chapter-points">
-            <div class="chapter-point-box">
-              <h3><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Lip Licking &amp; Stress Yawns</h3>
-              <p>Quick tongue flicks when no food is nearby or repeated yawning in a loud room indicate mild overwhelm.</p>
-            </div>
-            <div class="chapter-point-box">
-              <h3><i class="fa-solid fa-person-shelter" aria-hidden="true"></i> Pacing, Freezing or Hiding</h3>
-              <p>Suddenly turning stiff during petting or retreating under furniture asks everyone to pause contact.</p>
-            </div>
-            <div class="chapter-point-box">
-              <h3><i class="fa-solid fa-snowflake" aria-hidden="true"></i> Raised Fur or Sweaty Paws</h3>
-              <p>Puffed tail fur in cats, raised hackles in dogs, or damp paw prints on floors reflect heightened arousal.</p>
+        <article class="article-chapter with-media" id="signs-of-stress">
+          <div>
+            <span class="chapter-badge"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Section 07</span>
+            <h2>Possible Signs of Fear or Stress</h2>
+            <p>
+              Spotting early calming signals lets you step back, lower noise, or offer a quiet hideaway before anxiety escalates.
+            </p>
+            <div class="chapter-points">
+              <div class="chapter-point-box">
+                <h3><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Lip Licking &amp; Stress Yawns</h3>
+                <p>Quick tongue flicks when no food is nearby or repeated yawning in a noisy room indicate mild overwhelm.</p>
+              </div>
+              <div class="chapter-point-box">
+                <h3><i class="fa-solid fa-person-shelter" aria-hidden="true"></i> Freezing, Puffed Fur or Hiding</h3>
+                <p>Turning stiff during petting, raising tail or neck fur, or retreating under furniture asks everyone to pause.</p>
+              </div>
             </div>
           </div>
+          <img
+            src="https://images.unsplash.com/photo-1567752881298-894bb81f9379?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+            alt="Watchful dog showing cautious ear posture and quiet alertness"
+            class="chapter-photo"
+            loading="lazy"
+          />
         </article>
 
         <!-- Chapter 8: Understanding Dogs and Cats -->
@@ -1042,7 +1012,7 @@
               Dogs and cats share the same living rooms yet use very different body language dictionaries—what looks
               playful in one species often means the exact opposite in the other.
             </p>
-            <div class="chapter-points two-col">
+            <div class="chapter-points">
               <div class="chapter-point-box">
                 <h3><i class="fa-solid fa-dog" aria-hidden="true"></i> Dog Signals</h3>
                 <p>A loose wagging tail signals sociability, and rolling onto the back can invite gentle chest rubs from trusted friends.</p>
@@ -1115,19 +1085,28 @@
         <article class="tip-card">
           <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
           <h3>Combine Multiple Cues</h3>
-          <p>Check tail carriage together with ear angle, eye softness, and shoulder tension rather than judging a wag or purr alone.</p>
+          <p>
+            Check tail carriage together with ear angle, eye softness, whisker tension, and shoulder relaxation rather than
+            judging a single wag or purr alone, so you always respond kindly to what your companion truly feels.
+          </p>
         </article>
 
         <article class="tip-card">
           <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-door-open"></i></span>
           <h3>Respect Retreat Signals</h3>
-          <p>When a pet moves away, tucks ears, or looks aside, pause interaction and let them re-approach at their own pace.</p>
+          <p>
+            When a pet moves away, tucks ears, yawns tightly, or turns their gaze aside, pause petting right away and give
+            quiet breathing space so they can choose to re-approach at their own comfortable pace.
+          </p>
         </article>
 
         <article class="tip-card">
           <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-user-doctor"></i></span>
           <h3>Consult Pros When Concerned</h3>
-          <p>Sudden withdrawal, trembling, or defensive snapping may signal discomfort—speak with a veterinarian or certified trainer promptly.</p>
+          <p>
+            Sudden withdrawal, trembling, growling during touch, or defensive snapping may signal hidden physical discomfort—schedule
+            a check-up with your veterinarian and seek guidance from a certified positive-reinforcement trainer promptly.
+          </p>
         </article>
       </div>
     </section>
