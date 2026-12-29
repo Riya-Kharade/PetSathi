@@ -4,148 +4,1213 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Preparing your home before welcome day, helping rescued pets decompress, and building lasting trust." />
-  <title>Adoption Articles | PetSathi Blog</title>
+  <meta
+    name="description"
+    content="Explore the PetSathi Adoption category page: why adopt, the adoption process, choosing the right pet, preparing your home, the 3-3-3 first 30 days guide, shelters, and FAQs."
+  />
+  <title>Pet Adoption Articles &amp; Guides | PetSathi Blog</title>
 
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
+  <!-- Core PetSathi Stylesheets -->
   <link rel="stylesheet" href="../../../css/global.css" />
   <link rel="stylesheet" href="../../../css/home.css" />
   <link rel="stylesheet" href="../../../css/inner.css" />
-  <link rel="stylesheet" href="../css/blog.css" />
+
+  <style>
+    :root {
+      --ad-green: var(--green, #286849);
+      --ad-dark: var(--dark, #1d5039);
+      --ad-ink: var(--ink, #1a2e22);
+      --ad-body: #4c5d52;
+      --ad-muted: var(--muted, #5d6e63);
+      --ad-soft: #eef6ec;
+      --ad-line: #dcebc9;
+      --ad-border: #dce8db;
+      --ad-cta-pink: #f2e8d9;
+      --ad-cta-border: #e6d7c3;
+      --ad-shadow: 0 12px 30px rgba(29, 80, 57, 0.08);
+      --ad-shadow-hover: 0 18px 38px rgba(29, 80, 57, 0.13);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body.adoption-category-page {
+      background: #ffffff;
+      color: var(--ad-ink);
+      overflow-wrap: break-word;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body.adoption-category-page .fa-solid,
+    body.adoption-category-page .fa-solid::before {
+      font-family: "Font Awesome 6 Free" !important;
+      font-weight: 900 !important;
+      font-style: normal !important;
+      line-height: 1 !important;
+    }
+
+    body.adoption-category-page .fa-regular,
+    body.adoption-category-page .fa-regular::before {
+      font-family: "Font Awesome 6 Free" !important;
+      font-weight: 400 !important;
+      font-style: normal !important;
+      line-height: 1 !important;
+    }
+
+    /* 1. Hero Section (matching index.html & global.css, no background blob, no breadcrumbs) */
+    body.adoption-category-page .hero-copy {
+      text-align: left;
+    }
+
+    body.adoption-category-page .dog-badge-strip {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      padding: 7px 18px !important;
+      background: #eaf5ed !important;
+      border: 1px solid #cce5d4 !important;
+      color: #1e6843 !important;
+      border-radius: 9999px !important;
+      font-family: "Times New Roman", Times, serif !important;
+      font-size: 0.78rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 1.1px !important;
+      text-transform: uppercase !important;
+      margin-bottom: 20px !important;
+      box-shadow: 0 2px 8px rgba(35, 100, 55, 0.05) !important;
+      line-height: 1.4 !important;
+    }
+
+    body.adoption-category-page .dog-badge-strip i {
+      font-size: 0.88rem;
+      color: #1e6843;
+    }
+
+    body.adoption-category-page .hero h1 {
+      font-family: "Times New Roman", Times, serif;
+      font-weight: 700;
+      line-height: 1.14;
+      color: #1a2e22;
+      margin: 0 0 20px;
+      letter-spacing: -0.6px;
+    }
+
+    body.adoption-category-page .hero h1 em {
+      color: #286849;
+      font-style: normal;
+    }
+
+    body.adoption-category-page .hero-copy > p {
+      max-width: 560px;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1.06rem;
+      line-height: 1.8;
+      color: #506256;
+      margin: 0 0 28px;
+    }
+
+    body.adoption-category-page .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    body.adoption-category-page .hero-actions .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border-radius: 9999px;
+      background: #286849;
+      color: #ffffff !important;
+      font-family: "Times New Roman", Times, serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 2px solid #286849;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 18px rgba(40, 104, 73, 0.22);
+    }
+
+    body.adoption-category-page .hero-actions .button:hover {
+      background: #1f533a;
+      border-color: #1f533a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(40, 104, 73, 0.3);
+    }
+
+    body.adoption-category-page .hero-actions .button.button-outline {
+      background: #ffffff;
+      color: #286849 !important;
+      border: 1.5px solid #cde4d3;
+      box-shadow: 0 2px 8px rgba(35, 75, 45, 0.05);
+    }
+
+    body.adoption-category-page .hero-actions .button.button-outline:hover {
+      background: #edf7f0;
+      border-color: #286849;
+      color: #1a4530 !important;
+      transform: translateY(-2px);
+    }
+
+    /* 2. Quick Navigation */
+    .quick-nav-band {
+      padding: 0 0 24px;
+    }
+
+    body.adoption-category-page .guides-nav-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    /* 3. Section Heading Banner (exact match to index.html .dog-topics-heading) */
+    html body main .dog-topics-heading {
+      position: relative;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto 36px;
+      padding: 44px 35px 38px;
+      overflow: hidden;
+      text-align: center;
+      border-radius: 35px;
+      border: 1px solid #dcebc9 !important;
+      background: #fafcf7 !important;
+      box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
+    }
+
+    .corner-wave {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wave-tl { top: 0; left: 0; width: 220px; height: 130px; }
+    .wave-br { bottom: 0; right: 0; width: 220px; height: 130px; }
+
+    .heading-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .heading-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 20px;
+      margin-bottom: 16px;
+      border-radius: 50px;
+      background: #edf6df;
+      border: 1px solid #dcebc9;
+      color: #246b43;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .dog-topics-heading h2 {
+      color: #263b30;
+      font-family: Georgia, serif;
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 700;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dog-topics-heading h2 span {
+      color: #28764a;
+    }
+
+    .heading-burst {
+      display: inline-block;
+      position: relative;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .heading-burst span {
+      position: absolute;
+      background: #60a872;
+      border-radius: 9999px;
+    }
+
+    .heading-burst.left span { right: 0; transform-origin: right center; }
+    .heading-burst.left span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+    .heading-burst.left span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.left span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+
+    .heading-burst.right span { left: 0; transform-origin: left center; }
+    .heading-burst.right span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+    .heading-burst.right span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.right span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+
+    .dog-topics-heading p {
+      max-width: 720px;
+      margin: 0 auto;
+      color: #64736a;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .paw {
+      position: absolute;
+      color: rgba(115, 173, 91, 0.28);
+      z-index: 1;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .paw-left-1 { top: 66px; left: 108px; font-size: 58px; transform: rotate(20deg); }
+    .paw-left-2 { bottom: 24px; left: 82px; font-size: 38px; transform: rotate(-15deg); }
+    .paw-right-1 { top: 60px; right: 75px; font-size: 56px; transform: rotate(18deg); }
+    .paw-right-2 { bottom: 35px; right: 140px; font-size: 38px; transform: rotate(-15deg); }
+
+    /* 4. Sections & Grids */
+    .ad-section {
+      padding: 34px 0 46px;
+      scroll-margin-top: 90px;
+    }
+
+    /* Icon Cards (Centered, 3 per row) */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .tip-card {
+      background: #ffffff;
+      border: 1px solid var(--ad-border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: var(--ad-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      height: 100%;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .tip-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--ad-shadow-hover);
+      border-color: #c2dec2;
+    }
+
+    .tip-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      background: #eaf5ed;
+      color: var(--ad-green);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      margin: 0 auto 16px;
+      flex-shrink: 0;
+    }
+
+    .tip-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.16rem;
+      color: var(--ad-ink);
+      text-align: center;
+    }
+
+    .tip-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.66;
+      color: var(--ad-body);
+      text-align: center;
+    }
+
+    /* Image Blog Cards (Left-aligned, 3 per row) */
+    .ad-articles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .pc-card {
+      background: #ffffff;
+      border: 1px solid var(--ad-border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      box-shadow: var(--ad-shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .pc-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--ad-shadow-hover);
+    }
+
+    .pc-card-media {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .pc-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      transition: transform 0.35s ease;
+    }
+
+    .pc-card:hover .pc-card-media img {
+      transform: scale(1.04);
+    }
+
+    .pc-card-pill {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ad-green);
+      font-size: 0.76rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .pc-card-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      flex: 1;
+    }
+
+    .pc-article-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--ad-muted);
+      margin-bottom: 10px;
+    }
+
+    .pc-meta-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eaf5ed;
+      color: var(--ad-green);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .pc-card-body h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      line-height: 1.32;
+      color: var(--ad-ink);
+    }
+
+    .pc-card-body p {
+      margin: 0 0 18px;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--ad-body);
+      flex: 1;
+    }
+
+    .pc-card-footer {
+      width: 100%;
+      padding-top: 14px;
+      border-top: 1px solid #edf3ea;
+    }
+
+    .pc-read-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ad-green);
+      text-decoration: none;
+    }
+
+    .pc-read-link:hover {
+      text-decoration: underline;
+    }
+
+    .ad-empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: #f5f9f2;
+      border: 1px dashed #c8dcc9;
+      border-radius: 20px;
+      color: #506256;
+      margin-top: 20px;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: #ffffff;
+      border: 1px solid var(--ad-border);
+      border-radius: 18px;
+      padding: 0 22px;
+      box-shadow: 0 4px 16px rgba(26, 46, 34, 0.04);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 0;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--ad-ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary i {
+      color: var(--ad-green);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item[open] summary i {
+      transform: rotate(180deg);
+    }
+
+    .faq-item p {
+      margin: 0 0 18px;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--ad-body);
+      text-align: left;
+    }
+
+    /* Final CTA (PetSathi Pink Theme) */
+    body.adoption-category-page main > section.cta {
+      width: min(1200px, calc(100% - 40px)) !important;
+      background: #f2e8d9 !important;
+      border: 1px solid #e6d7c3 !important;
+      border-radius: 30px !important;
+      margin: 24px auto 84px !important;
+    }
+
+    body.adoption-category-page .cta .button-outline {
+      background: transparent;
+      color: var(--ad-green);
+      border-color: var(--ad-green);
+    }
+
+    body.adoption-category-page .cta .button-outline:hover {
+      background: var(--ad-green);
+      color: #ffffff;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .tips-grid,
+      .ad-articles-grid,
+      body.adoption-category-page .guides-nav-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .dog-topics-heading {
+        padding: 35px 16px 30px;
+        border-radius: 24px;
+        margin-bottom: 30px;
+      }
+
+      .corner-wave { width: 170px; height: 110px; }
+      .dog-topics-heading h2 { font-size: clamp(20px, 5vw, 26px); }
+      .heading-burst { width: 16px; height: 18px; }
+      .dog-topics-heading p { font-size: 14px; }
+      .heading-label { font-size: 11px; padding: 6px 14px; margin-bottom: 12px; }
+      .paw-left-1 { left: 35px; top: 25px; font-size: 34px; }
+      .paw-left-2 { left: 18px; bottom: 14px; font-size: 24px; }
+      .paw-right-1 { right: 25px; top: 25px; font-size: 34px; }
+      .paw-right-2 { right: 35px; bottom: 14px; font-size: 24px; }
+    }
+
+    @media (max-width: 900px) {
+      body.adoption-category-page .hero-copy {
+        text-align: center;
+      }
+
+      body.adoption-category-page .dog-badge-strip {
+        margin-inline: auto;
+      }
+
+      body.adoption-category-page .hero-copy > p {
+        margin-inline: auto;
+      }
+
+      body.adoption-category-page .hero-actions {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .tips-grid,
+      .ad-articles-grid,
+      body.adoption-category-page .guides-nav-grid {
+        grid-template-columns: 1fr;
+      }
+
+      body.adoption-category-page .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      body.adoption-category-page .hero-actions .button {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
 
-<body class="blog-page">
-  <a class="skip-link" href="#main-content">Skip to Adoption Articles</a>
-
+<body class="adoption-category-page">
   <div id="header" data-root="../../../../"></div>
 
-  <main id="main-content" tabindex="-1">
-    <section class="blog-sub-hero" aria-labelledby="cat-page-title">
-      <div class="blog-sub-hero-inner">
-        <nav class="blog-breadcrumbs" aria-label="Breadcrumb">
-          <a href="../index.html">Blog Home</a>
-          <span aria-hidden="true">/</span>
-          <a href="../index.html#blog-categories">Categories</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Adoption</span>
+  <main>
+    <!-- ========================================================
+         1. MAIN / HERO SECTION (No Breadcrumbs)
+         ======================================================== -->
+    <section class="hero section-wrap" id="adoption-hero" aria-labelledby="adoption-hero-heading">
+      <div class="hero-copy">
+        <div class="dog-badge-strip">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+          PetSathi Blog &bull; Pet Adoption
+        </div>
+
+        <h1 id="adoption-hero-heading">A Loving Home Begins <em>With Adoption.</em></h1>
+
+        <p>
+          Explore thoughtful adoption guides, home preparation checklists, the 3-3-3 adjustment timeline, and shelter
+          insights to help rescued dogs, cats, puppies, and senior companions feel safe from day one.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button" href="#adoption-articles">
+            Explore Adoption Guides <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="button button-outline" href="../../pets/index.html">
+            Adopt a Pet
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual hero-visual--framed">
+        <img
+          src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&amp;fit=crop&amp;w=1200&amp;q=90"
+          alt="Caregiver comforting a newly adopted dog inside a welcoming home"
+          class="hero-photo"
+          loading="eager"
+        />
+        <div class="floating-card card-top">
+          <i class="fa-solid fa-heart floating-card-icon" style="color: #286849;" aria-hidden="true"></i>
+          <span><b>3-3-3 Decompression</b><small>Gentle transition rhythm</small></span>
+        </div>
+        <div class="floating-card card-bottom">
+          <i class="fa-solid fa-house-chimney floating-card-icon" style="color: #286849;" aria-hidden="true"></i>
+          <span><b>Responsible Care</b><small>Prepared homes &amp; shelters</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         2. QUICK NAVIGATION SECTION
+         ======================================================== -->
+    <section class="quick-nav-band" id="quick-nav" aria-label="Adoption Quick Navigation">
+      <div class="guides-nav-strip">
+        <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+        </div>
+        <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+        </div>
+
+        <div class="quick-nav-header">
+          <div class="quick-nav-eyebrow-wrap">
+            <span class="quick-nav-line"></span>
+            <div class="quick-nav-badge">
+              <i class="fa-regular fa-compass" aria-hidden="true"></i>
+              <span>QUICK NAVIGATION</span>
+            </div>
+            <span class="quick-nav-line"></span>
+          </div>
+          <h2 class="quick-nav-title">
+            Explore <span>Adoption Topics &amp; Guides</span>
+          </h2>
+        </div>
+
+        <div class="guides-nav-search-wrap">
+          <div class="guides-nav-search-row">
+            <div class="guides-nav-search-bar">
+              <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+              <input
+                type="text"
+                id="adoptionSearchInput"
+                class="guides-nav-search-input"
+                placeholder="Search adoption guides (e.g., 3-3-3, puppy, senior, shelter, home setup)..."
+                aria-label="Search adoption guides"
+              />
+              <button id="clearSearchBtn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button type="button" class="guides-nav-reset-btn" id="adoptionResetBtn">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset Filters</span>
+            </button>
+          </div>
+          <div id="adoptionSearchFeedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+        </div>
+
+        <nav class="guides-nav-grid" aria-label="Adoption Topics">
+          <a href="#adoption-articles" class="guide-nav-item active">
+            <span class="guide-nav-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Pet Adoption Guides</span>
+          </a>
+          <a href="#choosing-perfect-pet" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Finding Your Perfect Pet</span>
+          </a>
+          <a href="#adoption-process" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Adoption Process</span>
+          </a>
+          <a href="#preparing-home" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Preparing Your Home</span>
+          </a>
+          <a href="puppy-kitten-care.html" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-baby" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Puppy &amp; Kitten Adoption</span>
+          </a>
+          <a href="senior-pet-care.html" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Senior Pet Adoption</span>
+          </a>
+          <a href="#shelters-special-needs" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Rescue &amp; Shelter Info</span>
+          </a>
+          <a href="#first-30-days" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">First-Time Parent Guide</span>
+          </a>
         </nav>
-
-        <div class="blog-eyebrow">
-          <i class="fa-solid fa-heart" aria-hidden="true"></i>
-          <span>Rescue &amp; Transition</span>
-        </div>
-
-        <h1 id="cat-page-title">Adoption <em>Guides</em></h1>
-        <p>Preparing your home before welcome day, helping rescued pets decompress, and building lasting trust.</p>
       </div>
     </section>
 
-    <section class="blog-section" aria-label="Category Articles">
-      <div class="section-wrap">
-        <div class="cat-guide-strip">
+    <!-- ========================================================
+         3. ADOPTION BLOG CARDS
+         ======================================================== -->
+    <section class="ad-section section-wrap" id="adoption-articles" aria-labelledby="articles-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
 
-            <article class="cat-takeaway">
-              <h2>3-3-3 Guideline</h2>
-              <p>Expect 3 days to decompress, 3 weeks to learn home rules, and 3 months to truly bond.</p>
-            </article>
-
-            <article class="cat-takeaway">
-              <h2>Quiet Sanctuary</h2>
-              <p>Set up one calm corner away from heavy foot traffic during a rescue pet's first week.</p>
-            </article>
-
-            <article class="cat-takeaway">
-              <h2>Predictable Rhythm</h2>
-              <p>Consistent meal and walk times ease anxiety much faster than packed social schedules.</p>
-            </article>
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Adoption Library</span>
+          <h2 id="articles-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Curated <span>Pet Adoption Articles</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Read practical guides on welcoming rescued pets, puppy and kitten routines, bonding, and senior comfort.</p>
         </div>
+      </div>
 
-        <div class="blog-latest-grid">
+      <div class="ad-articles-grid" id="articlesGrid">
+        <!-- 1 -->
+        <article class="pc-card">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-heart" aria-hidden="true"></i> Adoption Transition</span>
+            <img
+              src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Two adopted dogs walking happily side by side outdoors"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Adoption</span>
+              <span>6 min read</span>
+            </div>
+            <h3>The First 30 Days Home: Building Calm Routines for Adopted Pets</h3>
+            <p>Learn how the gentle 3-3-3 adjustment timeline helps newly rescued dogs and cats settle in safely.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/first-30-days-adopted-pet.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
 
-          <article class="blog-article-card">
-            <div class="blog-card-media">
-              <span class="blog-card-pill"><i class="fa-solid fa-star" aria-hidden="true"></i> Category Guide</span>
-              <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Caregiver comforting an adopted companion dog indoors" loading="lazy" />
+        <!-- 2 -->
+        <article class="pc-card">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-baby" aria-hidden="true"></i> Young Companions</span>
+            <img
+              src="https://images.unsplash.com/photo-1583511655826-05700d52f4d9?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Young dog sitting attentively inside a peaceful room"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Puppy &amp; Kitten</span>
+              <span>5 min read</span>
             </div>
-            <div class="blog-article-body">
-              <div class="blog-article-meta">
-                <a class="blog-meta-cat" href="adoption.html">Adoption</a>
-                <span>6 min read</span>
-              </div>
-              <h3><a class="card-link" href="../articles/first-30-days-adopted-pet.html">The First 30 Days Home: Building Calm Routines for Adopted Pets</a></h3>
-              <p>Learn how the gentle 3-3-3 adjustment timeline helps newly rescued dogs and cats settle in, build trust at their own pace, and feel genuinely safe in a brand-new home.</p>
-              <div class="blog-article-footer"><span class="blog-read-link">Read Article <span aria-hidden="true">&rarr;</span></span></div>
+            <h3>Puppy &amp; Kitten First Weeks: Gentle Habits &amp; Routines</h3>
+            <p>Establish peaceful feeding corners, early socialization, and safe sleep zones during week one.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/puppy-kitten-first-weeks.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="blog-article-card">
-            <div class="blog-card-media">
-              
-              <img src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Dog receiving a calm wellness check from a veterinarian" loading="lazy" />
+        <!-- 3 -->
+        <article class="pc-card">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-handshake" aria-hidden="true"></i> Trust &amp; Bonding</span>
+            <img
+              src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Friendly beagle smiling warmly outdoors"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Bonding</span>
+              <span>5 min read</span>
             </div>
-            <div class="blog-article-body">
-              <div class="blog-article-meta">
-                <a class="blog-meta-cat" href="pet-health.html">Pet Health</a>
-                <span>5 min read</span>
-              </div>
-              <h3><a class="card-link" href="../articles/daily-pet-health-signals.html">Reading Daily Pet Health Signals Before Small Concerns Grow</a></h3>
-              <p>From subtle shifts in water intake and appetite to changes in gait or hiding habits, spot key wellness baselines you can observe cleanly at home every week.</p>
-              <div class="blog-article-footer"><span class="blog-read-link">Read Article <span aria-hidden="true">&rarr;</span></span></div>
+            <h3>How to Build a Strong Bond With Your Pet</h3>
+            <p>Deepen mutual trust with calm play, positive reinforcement, and consistent daily encouragement.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/bond-with-your-pet.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="blog-article-card">
-            <div class="blog-card-media">
-              
-              <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Freshly groomed dog relaxing calmly at home" loading="lazy" />
+        <!-- 4 -->
+        <article class="pc-card">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-clock" aria-hidden="true"></i> Daily Structure</span>
+            <img
+              src="https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Happy dog enjoying a predictable morning walk"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Routines</span>
+              <span>6 min read</span>
             </div>
-            <div class="blog-article-body">
-              <div class="blog-article-meta">
-                <a class="blog-meta-cat" href="pet-care.html">Pet Care</a>
-                <span>4 min read</span>
-              </div>
-              <h3><a class="card-link" href="../articles/seasonal-hydration-coat-care.html">Seasonal Hydration & Coat Care Checklist for Every Pet</a></h3>
-              <p>Keep skin hydrated, shedding under control, and paws protected through humid summers and crisp winters.</p>
-              <div class="blog-article-footer"><span class="blog-read-link">Read Article <span aria-hidden="true">&rarr;</span></span></div>
+            <h3>A Complete Guide to Your Pet&apos;s Daily Routine</h3>
+            <p>Predictable morning walks, measured meals, and calm bedtime wind-downs ease new-home anxiety.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/daily-pet-routine.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
             </div>
-          </article>
-        </div>
+          </div>
+        </article>
 
-        <div class="sibling-cats-row" aria-label="Browse all blog categories">
-          <strong style="margin-right:6px; color:var(--blog-dark);">Categories:</strong>
-            <a href="pet-care.html">Pet Care</a>
-            <a href="pet-health.html">Pet Health</a>
-            <a href="nutrition.html">Nutrition</a>
-            <a href="training-behaviour.html">Training &amp; Behaviour</a>
-            <a href="adoption.html" aria-current="page">Adoption</a>
-            <a href="travel-lifestyle.html">Travel &amp; Lifestyle</a>
-            <a href="puppy-kitten-care.html">Puppy &amp; Kitten Care</a>
-            <a href="senior-pet-care.html">Senior Pet Care</a>
-          <a href="../all-articles.html">Explore All Articles &rarr;</a>
-        </div>
+        <!-- 5 -->
+        <article class="pc-card">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> First-Time Tips</span>
+            <img
+              src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Calm dog resting peacefully in natural light"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Pet Care</span>
+              <span>5 min read</span>
+            </div>
+            <h3>Common Pet Care Mistakes Every Owner Should Avoid</h3>
+            <p>Avoid common feeding, grooming, dental, and home-safety oversights during your first year together.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/common-care-mistakes.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="pc-card">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-paw" aria-hidden="true"></i> Senior Adoption</span>
+            <img
+              src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Calm senior cat resting comfortably indoors"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Senior Care</span>
+              <span>5 min read</span>
+            </div>
+            <h3>Caring for Senior Pets: Comfort &amp; Daily Support</h3>
+            <p>Discover how soft bedding, low-impact walks, and gentle nutrition help older rescues thrive.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/caring-for-senior-pets.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="ad-empty-state" id="adoptionEmptyState" hidden>
+        No matching Adoption articles found. Click <strong>Reset Filters</strong> above to show all articles.
       </div>
     </section>
 
-    <section class="cta section-wrap" aria-labelledby="cat-cta-title">
+    <!-- ========================================================
+         4. WHY ADOPT & ADOPTION PROCESS
+         ======================================================== -->
+    <section class="ad-section section-wrap" id="adoption-process" aria-labelledby="process-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Why Adopt &amp; Process</span>
+          <h2 id="process-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Why Adopt <span>&amp; How It Works</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Adopting gives a deserving animal a second chance while offering transparent temperament and health insights.</p>
+        </div>
+      </div>
+
+      <div class="tips-grid">
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-heart"></i></span>
+          <h3>Why Adopt Instead of Shop?</h3>
+          <p>Adoption saves rescued lives, reduces unethical breeding demand, and matches you with pets whose personalities are already known.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-comments"></i></span>
+          <h3>Application &amp; Meet-and-Greet</h3>
+          <p>Reputable shelters review household schedules, arrange calm family introductions, and help match energy levels thoughtfully.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-file-medical"></i></span>
+          <h3>Vaccination &amp; Health Records</h3>
+          <p>Collect documented vaccination history, deworming dates, spay/neuter records, and microchip transfer details on adoption day.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         5. CHOOSING THE RIGHT PET & PREPARING YOUR HOME
+         ======================================================== -->
+    <section class="ad-section section-wrap" id="choosing-perfect-pet" aria-labelledby="choosing-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-house" aria-hidden="true"></i> Home &amp; Lifestyle</span>
+          <h2 id="choosing-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Choosing Your Pet <span>&amp; Preparing Home</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Match your daily routine honestly and pet-proof rooms before welcome day arrives.</p>
+        </div>
+      </div>
+
+      <div class="tips-grid" id="preparing-home">
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-building"></i></span>
+          <h3>Match Space &amp; Energy</h3>
+          <p>Align your workday hours, apartment or yard size, and exercise pace with a companion whose temperament fits naturally.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+          <h3>Pre-Adoption Home Checklist</h3>
+          <p>Secure balcony mesh, tuck away electrical cords, lock cleaning cabinets, and remove toxic houseplants before pickup.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-bag-shopping"></i></span>
+          <h3>Starter Essentials Ready</h3>
+          <p>Stock stainless-steel bowls, familiar starter food, a washable bed, litter tray or leash, and an engraved ID tag.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         6. FIRST 30 DAYS (3-3-3 RULE) & SHELTERS / SPECIAL-NEEDS
+         ======================================================== -->
+    <section class="ad-section section-wrap" id="first-30-days" aria-labelledby="transition-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> 3-3-3 &amp; Rescues</span>
+          <h2 id="transition-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            First 30 Days <span>&amp; Shelter Support</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Give your adopted pet calm space to decompress while staying connected with trusted rescue teams.</p>
+        </div>
+      </div>
+
+      <div class="tips-grid" id="shelters-special-needs">
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-clock"></i></span>
+          <h3>The 3-3-3 Adjustment Timeline</h3>
+          <p>Allow 3 days to decompress in a quiet room, 3 weeks to learn daily routines, and 3 months to feel truly at home.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-hand-holding-heart"></i></span>
+          <h3>Special-Needs &amp; Senior Rescues</h3>
+          <p>Three-legged, hearing-impaired, or senior pets adapt wonderfully with simple ramps, gentle cues, and steady love.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-hospital"></i></span>
+          <h3>Trusted Shelters &amp; Rescues</h3>
+          <p>Partner with transparent local shelters and foster networks that share full medical history and post-adoption guidance.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         7. COMMON ADOPTION QUESTIONS (FAQs)
+         ======================================================== -->
+    <section class="ad-section section-wrap" id="adoption-faq" aria-labelledby="faq-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> Adoption FAQs</span>
+          <h2 id="faq-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Common Adoption <span>Questions</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Helpful answers for first-time adopters preparing for meet-and-greets, home checks, and week one.</p>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How should I prepare my home before bringing an adopted pet home? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+          <p>Set up a quiet sleeping corner, pet-proof loose cords and toxic foods, stock bowls and the shelter&apos;s current diet, and schedule a baseline vet check within the first week.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why is my newly adopted pet hiding or eating very little on day one? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+          <p>New environments feel overwhelming at first. Keep voices calm, skip guest visits during the first few days, and let your pet approach at their own pace.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What documents should I receive when adopting from a shelter? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+          <p>Ask for vaccination certificates, deworming dates, sterilisation records, dietary notes, and any microchip registration details.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         8. FINAL CTA (PetSathi Pink Theme)
+         ======================================================== -->
+    <section class="cta section-wrap" id="adoption-cta" aria-labelledby="adoption-cta-heading">
       <div>
-        <div class="eyebrow">PETSATHI BLOG &amp; RESOURCES</div>
-        <h2 id="cat-cta-title">Continue Exploring <em>PetSathi Care Guides.</em></h2>
-        <p>Return to the main PetSathi Blog or browse species handbooks and local wellness services.</p>
+        <div class="eyebrow">PETSATHI ADOPTION &amp; GUIDES</div>
+        <h2 id="adoption-cta-heading">Ready to Welcome a <em>New Companion Home?</em></h2>
+        <p>
+          Explore PetSathi&apos;s Pet Adoption hub, species care manuals, and trusted resources for every stage together.
+        </p>
       </div>
       <div class="cta-actions">
-        <a class="button button-light" href="../index.html">Blog Homepage <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-        <a class="button button-outline" href="../all-articles.html">All Articles</a>
+        <a class="button button-light" href="../pet-adoption.html">
+          Explore Adoption Hub <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a class="button button-outline" href="../all-articles.html">
+          All Articles
+        </a>
       </div>
     </section>
   </main>
 
-  <div id="footer"></div>
+  <div id="footer" data-root="../../../../"></div>
 
   <script src="../../../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const searchInput = document.getElementById("adoptionSearchInput");
+      const clearBtn = document.getElementById("clearSearchBtn");
+      const resetBtn = document.getElementById("adoptionResetBtn");
+      const feedbackEl = document.getElementById("adoptionSearchFeedback");
+      const emptyEl = document.getElementById("adoptionEmptyState");
+      const cards = Array.from(document.querySelectorAll("#articlesGrid .pc-card"));
+      const navItems = Array.from(document.querySelectorAll(".guides-nav-grid .guide-nav-item"));
+
+      navItems.forEach(function (item) {
+        item.addEventListener("click", function () {
+          navItems.forEach(function (nav) { nav.classList.remove("active"); });
+          item.classList.add("active");
+        });
+      });
+
+      function applySearch() {
+        const raw = searchInput ? searchInput.value.trim() : "";
+        const query = raw.toLowerCase();
+        let visibleCount = 0;
+
+        if (clearBtn) clearBtn.style.display = query ? "block" : "none";
+        if (resetBtn) resetBtn.classList.toggle("has-filters", Boolean(query));
+
+        cards.forEach(function (card) {
+          const show = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+          card.style.display = show ? "" : "none";
+          if (show) visibleCount += 1;
+        });
+
+        if (emptyEl) emptyEl.hidden = visibleCount > 0;
+
+        if (feedbackEl) {
+          if (!query) {
+            feedbackEl.style.display = "none";
+            feedbackEl.textContent = "";
+          } else {
+            feedbackEl.style.display = "block";
+            feedbackEl.textContent =
+              visibleCount === 1
+                ? 'Showing 1 matching Adoption article for "' + raw + '"'
+                : "Showing " + visibleCount + ' matching Adoption articles for "' + raw + '"';
+          }
+        }
+      }
+
+      if (searchInput) searchInput.addEventListener("input", applySearch);
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          if (searchInput) { searchInput.value = ""; searchInput.focus(); }
+          applySearch();
+        });
+      }
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          if (searchInput) searchInput.value = "";
+          navItems.forEach(function (nav, idx) { nav.classList.toggle("active", idx === 0); });
+          applySearch();
+        });
+      }
+    });
+  </script>
 </body>
 
 </html>
