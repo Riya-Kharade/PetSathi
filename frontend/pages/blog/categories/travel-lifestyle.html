@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Explore the PetSathi Travel & Lifestyle category page: pet-friendly destinations, road trips, hotels and stays, travel packing checklists, outdoor adventures, and FAQs."
+  />
+  <title>Travel &amp; Lifestyle Articles &amp; Guides | PetSathi Blog</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Core PetSathi Stylesheets -->
+  <link rel="stylesheet" href="../../../css/global.css" />
+  <link rel="stylesheet" href="../../../css/home.css" />
+  <link rel="stylesheet" href="../../../css/inner.css" />
+
+  <style>
+    :root {
+      --tl-green: var(--green, #286849);
+      --tl-dark: var(--dark, #1d5039);
+      --tl-ink: var(--ink, #1a2e22);
+      --tl-body: #4c5d52;
+      --tl-muted: var(--muted, #5d6e63);
+      --tl-soft: #eef6ec;
+      --tl-line: #dcebc9;
+      --tl-border: #dce8db;
+      --tl-cta-pink: #f2e8d9;
+      --tl-cta-border: #e6d7c3;
+      --tl-shadow: 0 12px 30px rgba(29, 80, 57, 0.08);
+      --tl-shadow-hover: 0 18px 38px rgba(29, 80, 57, 0.13);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body.travel-category-page {
+      background: #ffffff;
+      color: var(--tl-ink);
+      overflow-wrap: break-word;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body.travel-category-page .fa-solid,
+    body.travel-category-page .fa-solid::before {
+      font-family: "Font Awesome 6 Free" !important;
+      font-weight: 900 !important;
+      font-style: normal !important;
+      line-height: 1 !important;
+    }
+
+    body.travel-category-page .fa-regular,
+    body.travel-category-page .fa-regular::before {
+      font-family: "Font Awesome 6 Free" !important;
+      font-weight: 400 !important;
+      font-style: normal !important;
+      line-height: 1 !important;
+    }
+
+    /* 1. Hero Section (matching index.html & global.css, no background blob, no breadcrumbs) */
+    body.travel-category-page .hero-copy {
+      text-align: left;
+    }
+
+    body.travel-category-page .dog-badge-strip {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      padding: 7px 18px !important;
+      background: #eaf5ed !important;
+      border: 1px solid #cce5d4 !important;
+      color: #1e6843 !important;
+      border-radius: 9999px !important;
+      font-family: "Times New Roman", Times, serif !important;
+      font-size: 0.78rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 1.1px !important;
+      text-transform: uppercase !important;
+      margin-bottom: 20px !important;
+      box-shadow: 0 2px 8px rgba(35, 100, 55, 0.05) !important;
+      line-height: 1.4 !important;
+    }
+
+    body.travel-category-page .dog-badge-strip i {
+      font-size: 0.88rem;
+      color: #1e6843;
+    }
+
+    body.travel-category-page .hero h1 {
+      font-family: "Times New Roman", Times, serif;
+      font-weight: 700;
+      line-height: 1.14;
+      color: #1a2e22;
+      margin: 0 0 20px;
+      letter-spacing: -0.6px;
+    }
+
+    body.travel-category-page .hero h1 em {
+      color: #286849;
+      font-style: normal;
+    }
+
+    body.travel-category-page .hero-copy > p {
+      max-width: 560px;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1.06rem;
+      line-height: 1.8;
+      color: #506256;
+      margin: 0 0 28px;
+    }
+
+    body.travel-category-page .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    body.travel-category-page .hero-actions .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border-radius: 9999px;
+      background: #286849;
+      color: #ffffff !important;
+      font-family: "Times New Roman", Times, serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 2px solid #286849;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 18px rgba(40, 104, 73, 0.22);
+    }
+
+    body.travel-category-page .hero-actions .button:hover {
+      background: #1f533a;
+      border-color: #1f533a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(40, 104, 73, 0.3);
+    }
+
+    body.travel-category-page .hero-actions .button.button-outline {
+      background: #ffffff;
+      color: #286849 !important;
+      border: 1.5px solid #cde4d3;
+      box-shadow: 0 2px 8px rgba(35, 75, 45, 0.05);
+    }
+
+    body.travel-category-page .hero-actions .button.button-outline:hover {
+      background: #edf7f0;
+      border-color: #286849;
+      color: #1a4530 !important;
+      transform: translateY(-2px);
+    }
+
+    /* 2. Quick Navigation */
+    .quick-nav-band {
+      padding: 0 0 24px;
+    }
+
+    body.travel-category-page .guides-nav-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    /* 3. Section Heading Banner (exact match to index.html .dog-topics-heading) */
+    html body main .dog-topics-heading {
+      position: relative;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto 36px;
+      padding: 44px 35px 38px;
+      overflow: hidden;
+      text-align: center;
+      border-radius: 35px;
+      border: 1px solid #dcebc9 !important;
+      background: #fafcf7 !important;
+      box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
+    }
+
+    .corner-wave {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wave-tl { top: 0; left: 0; width: 220px; height: 130px; }
+    .wave-br { bottom: 0; right: 0; width: 220px; height: 130px; }
+
+    .heading-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .heading-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 20px;
+      margin-bottom: 16px;
+      border-radius: 50px;
+      background: #edf6df;
+      border: 1px solid #dcebc9;
+      color: #246b43;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .dog-topics-heading h2 {
+      color: #263b30;
+      font-family: Georgia, serif;
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 700;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dog-topics-heading h2 span {
+      color: #28764a;
+    }
+
+    .heading-burst {
+      display: inline-block;
+      position: relative;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .heading-burst span {
+      position: absolute;
+      background: #60a872;
+      border-radius: 9999px;
+    }
+
+    .heading-burst.left span { right: 0; transform-origin: right center; }
+    .heading-burst.left span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+    .heading-burst.left span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.left span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+
+    .heading-burst.right span { left: 0; transform-origin: left center; }
+    .heading-burst.right span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+    .heading-burst.right span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.right span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+
+    .dog-topics-heading p {
+      max-width: 720px;
+      margin: 0 auto;
+      color: #64736a;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .paw {
+      position: absolute;
+      color: rgba(115, 173, 91, 0.28);
+      z-index: 1;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .paw-left-1 { top: 66px; left: 108px; font-size: 58px; transform: rotate(20deg); }
+    .paw-left-2 { bottom: 24px; left: 82px; font-size: 38px; transform: rotate(-15deg); }
+    .paw-right-1 { top: 60px; right: 75px; font-size: 56px; transform: rotate(18deg); }
+    .paw-right-2 { bottom: 35px; right: 140px; font-size: 38px; transform: rotate(-15deg); }
+
+    /* 4. Sections & Grids */
+    .tl-section {
+      padding: 34px 0 46px;
+      scroll-margin-top: 90px;
+    }
+
+    /* Icon Cards (Centered, 3 per row) */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .tip-card {
+      background: #ffffff;
+      border: 1px solid var(--tl-border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: var(--tl-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      height: 100%;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .tip-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--tl-shadow-hover);
+      border-color: #c2dec2;
+    }
+
+    .tip-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      background: #eaf5ed;
+      color: var(--tl-green);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      margin: 0 auto 16px;
+      flex-shrink: 0;
+    }
+
+    .tip-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.16rem;
+      color: var(--tl-ink);
+      text-align: center;
+    }
+
+    .tip-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.66;
+      color: var(--tl-body);
+      text-align: center;
+    }
+
+    /* Image Blog Cards (Left-aligned, 3 per row) */
+    .tl-articles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .pc-card {
+      background: #ffffff;
+      border: 1px solid var(--tl-border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      box-shadow: var(--tl-shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .pc-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--tl-shadow-hover);
+    }
+
+    .pc-card-media {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .pc-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      transition: transform 0.35s ease;
+    }
+
+    .pc-card:hover .pc-card-media img {
+      transform: scale(1.04);
+    }
+
+    .pc-card-pill {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--tl-green);
+      font-size: 0.76rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .pc-card-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      flex: 1;
+    }
+
+    .pc-article-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--tl-muted);
+      margin-bottom: 10px;
+    }
+
+    .pc-meta-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eaf5ed;
+      color: var(--tl-green);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .pc-card-body h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      line-height: 1.32;
+      color: var(--tl-ink);
+    }
+
+    .pc-card-body p {
+      margin: 0 0 18px;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--tl-body);
+      flex: 1;
+    }
+
+    .pc-card-footer {
+      width: 100%;
+      padding-top: 14px;
+      border-top: 1px solid #edf3ea;
+    }
+
+    .pc-read-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--tl-green);
+      text-decoration: none;
+    }
+
+    .pc-read-link:hover {
+      text-decoration: underline;
+    }
+
+    .tl-empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: #f5f9f2;
+      border: 1px dashed #c8dcc9;
+      border-radius: 20px;
+      color: #506256;
+      margin-top: 20px;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: #ffffff;
+      border: 1px solid var(--tl-border);
+      border-radius: 18px;
+      padding: 0 22px;
+      box-shadow: 0 4px 16px rgba(26, 46, 34, 0.04);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 0;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--tl-ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary i {
+      color: var(--tl-green);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item[open] summary i {
+      transform: rotate(180deg);
+    }
+
+    .faq-item p {
+      margin: 0 0 18px;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--tl-body);
+      text-align: left;
+    }
+
+    /* Final CTA (PetSathi Pink Theme) */
+    body.travel-category-page main > section.cta {
+      width: min(1200px, calc(100% - 40px)) !important;
+      background: #f2e8d9 !important;
+      border: 1px solid #e6d7c3 !important;
+      border-radius: 30px !important;
+      margin: 24px auto 84px !important;
+    }
+
+    body.travel-category-page .cta .button-outline {
+      background: transparent;
+      color: var(--tl-green);
+      border-color: var(--tl-green);
+    }
+
+    body.travel-category-page .cta .button-outline:hover {
+      background: var(--tl-green);
+      color: #ffffff;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .tips-grid,
+      .tl-articles-grid,
+      body.travel-category-page .guides-nav-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .dog-topics-heading {
+        padding: 35px 16px 30px;
+        border-radius: 24px;
+        margin-bottom: 30px;
+      }
+
+      .corner-wave { width: 170px; height: 110px; }
+      .dog-topics-heading h2 { font-size: clamp(20px, 5vw, 26px); }
+      .heading-burst { width: 16px; height: 18px; }
+      .dog-topics-heading p { font-size: 14px; }
+      .heading-label { font-size: 11px; padding: 6px 14px; margin-bottom: 12px; }
+      .paw-left-1 { left: 35px; top: 25px; font-size: 34px; }
+      .paw-left-2 { left: 18px; bottom: 14px; font-size: 24px; }
+      .paw-right-1 { right: 25px; top: 25px; font-size: 34px; }
+      .paw-right-2 { right: 35px; bottom: 14px; font-size: 24px; }
+    }
+
+    @media (max-width: 900px) {
+      body.travel-category-page .hero-copy {
+        text-align: center;
+      }
+
+      body.travel-category-page .dog-badge-strip {
+        margin-inline: auto;
+      }
+
+      body.travel-category-page .hero-copy > p {
+        margin-inline: auto;
+      }
+
+      body.travel-category-page .hero-actions {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .tips-grid,
+      .tl-articles-grid,
+      body.travel-category-page .guides-nav-grid {
+        grid-template-columns: 1fr;
+      }
+
+      body.travel-category-page .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      body.travel-category-page .hero-actions .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body class="travel-category-page">
+  <div id="header" data-root="../../../../"></div>
+
+  <main>
+    <!-- ========================================================
+         1. MAIN / HERO SECTION (No Breadcrumbs)
+         ======================================================== -->
+    <section class="hero section-wrap" id="travel-hero" aria-labelledby="travel-hero-heading">
+      <div class="hero-copy">
+        <div class="dog-badge-strip">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+          PetSathi Blog &bull; Travel &amp; Lifestyle
+        </div>
+
+        <h1 id="travel-hero-heading">Happy Journeys With <em>Your Companion.</em></h1>
+
+        <p>
+          Plan stress-free road trips, explore pet-friendly destinations and hotels, pack smart travel essentials, and
+          enjoy outdoor adventures while keeping your pet&apos;s daily routine steady and comfortable.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button" href="#travel-articles">
+            Explore Travel Guides <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="button button-outline" href="#outdoor-adventures">
+            Discover Pet-Friendly Activities
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual hero-visual--framed">
+        <img
+          src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&amp;fit=crop&amp;w=1200&amp;q=90"
+          alt="Playful beagle looking excitedly outdoors ahead of a weekend trip"
+          class="hero-photo"
+          loading="eager"
+        />
+        <div class="floating-card card-top">
+          <i class="fa-solid fa-suitcase-rolling floating-card-icon" style="color: #286849;" aria-hidden="true"></i>
+          <span><b>Safe Travel</b><small>Carriers &amp; rest stops</small></span>
+        </div>
+        <div class="floating-card card-bottom">
+          <i class="fa-solid fa-mountain-sun floating-card-icon" style="color: #286849;" aria-hidden="true"></i>
+          <span><b>Outdoor Adventures</b><small>Parks, trails &amp; stays</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         2. QUICK NAVIGATION SECTION
+         ======================================================== -->
+    <section class="quick-nav-band" id="quick-nav" aria-label="Travel and Lifestyle Quick Navigation">
+      <div class="guides-nav-strip">
+        <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+        </div>
+        <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+        </div>
+
+        <div class="quick-nav-header">
+          <div class="quick-nav-eyebrow-wrap">
+            <span class="quick-nav-line"></span>
+            <div class="quick-nav-badge">
+              <i class="fa-regular fa-compass" aria-hidden="true"></i>
+              <span>QUICK NAVIGATION</span>
+            </div>
+            <span class="quick-nav-line"></span>
+          </div>
+          <h2 class="quick-nav-title">
+            Explore <span>Travel &amp; Lifestyle Topics</span>
+          </h2>
+        </div>
+
+        <div class="guides-nav-search-wrap">
+          <div class="guides-nav-search-row">
+            <div class="guides-nav-search-bar">
+              <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+              <input
+                type="text"
+                id="travelSearchInput"
+                class="guides-nav-search-input"
+                placeholder="Search travel guides (e.g., road trip, hotel, packing, carrier, trail)..."
+                aria-label="Search travel and lifestyle articles"
+              />
+              <button id="clearSearchBtn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button type="button" class="guides-nav-reset-btn" id="travelResetBtn">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset Filters</span>
+            </button>
+          </div>
+          <div id="travelSearchFeedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+        </div>
+
+        <nav class="guides-nav-grid" aria-label="Travel Topics">
+          <a href="#destinations-stays" class="guide-nav-item active">
+            <span class="guide-nav-icon"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Pet-Friendly Destinations</span>
+          </a>
+          <a href="#road-trips-transport" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-car-side" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Road Trips with Pets</span>
+          </a>
+          <a href="#travel-safety" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Travel Safety Tips</span>
+          </a>
+          <a href="#destinations-stays" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-hotel" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Pet-Friendly Hotels &amp; Stays</span>
+          </a>
+          <a href="#outdoor-adventures" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-tree" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Outdoor Adventures</span>
+          </a>
+          <a href="#lifestyle-routine" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-house-chimney" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Daily Lifestyle with Pets</span>
+          </a>
+          <a href="#travel-packing" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-suitcase-rolling" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Travel Essentials &amp; Packing</span>
+          </a>
+          <a href="#travel-articles" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-compass" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Activities &amp; Experiences</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         3. TRAVEL & LIFESTYLE BLOG CARDS
+         ======================================================== -->
+    <section class="tl-section section-wrap" id="travel-articles" aria-labelledby="articles-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Travel Library</span>
+          <h2 id="articles-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Curated <span>Travel &amp; Lifestyle Articles</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Read practical guides on stress-free road trips, seasonal outdoor safety, routine balance, and trail etiquette.</p>
+        </div>
+      </div>
+
+      <div class="tl-articles-grid" id="articlesGrid">
+        <!-- 1 -->
+        <article class="pc-card">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-car-side" aria-hidden="true"></i> Road Trips</span>
+            <img
+              src="https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Happy dog enjoying an outdoor road-trip rest stop"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Travel</span>
+              <span>5 min read</span>
+            </div>
+            <h3>Stress-Free Road Trips &amp; Carrier Comfort With Your Pet</h3>
+            <p>Plan smart rest stops, ID tag checks, and carrier familiarization before setting off on weekend trips.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/stress-free-pet-travel.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="pc-card">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-sun" aria-hidden="true"></i> Outdoor Weather</span>
+            <img
+              src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Two dogs walking happily along a shaded outdoor path"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Outdoor Safety</span>
+              <span>5 min read</span>
+            </div>
+            <h3>Summer &amp; Monsoon Pet Safety on Outdoor Trips</h3>
+            <p>Keep hydration steady, avoid hot pavement, and dry paws thoroughly during outdoor adventures.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/summer-and-monsoon-pet-safety.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="pc-card">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Travel Safety</span>
+            <img
+              src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Attentive dog resting outdoors during a sunny trip"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Seasonal Care</span>
+              <span>5 min read</span>
+            </div>
+            <h3>How to Keep Your Pet Safe During Summer and Monsoon</h3>
+            <p>Practical shade, hydration, and paw-protection habits for smooth excursions across every season.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/seasonal-pet-safety.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="pc-card">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-clock" aria-hidden="true"></i> Routine Balance</span>
+            <img
+              src="https://images.unsplash.com/photo-1583511655826-05700d52f4d9?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Calm dog sitting peacefully inside a pet-friendly stay"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Lifestyle</span>
+              <span>6 min read</span>
+            </div>
+            <h3>A Complete Guide to Your Pet&apos;s Daily Routine</h3>
+            <p>Keep meal times, rest blocks, and evening wind-downs predictable even while staying away from home.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/daily-pet-routine.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="pc-card">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-heart" aria-hidden="true"></i> Shared Moments</span>
+            <img
+              src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Happy golden retriever smiling outdoors"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Bonding</span>
+              <span>5 min read</span>
+            </div>
+            <h3>How to Build a Strong Bond With Your Pet</h3>
+            <p>Shared walks, calm trail stops, and patient encouragement make outings rewarding for both of you.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/bond-with-your-pet.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="pc-card">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-person-walking" aria-hidden="true"></i> Public Manners</span>
+            <img
+              src="https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Pet owner walking calmly with an attentive dog"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Etiquette</span>
+              <span>6 min read</span>
+            </div>
+            <h3>Positive Reinforcement Games That Calm Leash Pulling</h3>
+            <p>Build relaxed loose-leash manners for pet-friendly cafes, parks, and busy weekend trails.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/positive-reinforcement-training.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="tl-empty-state" id="travelEmptyState" hidden>
+        No matching Travel &amp; Lifestyle articles found. Click <strong>Reset Filters</strong> above to show all articles.
+      </div>
+    </section>
+
+    <!-- ========================================================
+         4. PET-FRIENDLY DESTINATIONS & STAYS
+         ======================================================== -->
+    <section class="tl-section section-wrap" id="destinations-stays" aria-labelledby="destinations-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-hotel" aria-hidden="true"></i> Destinations &amp; Stays</span>
+          <h2 id="destinations-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Pet-Friendly Destinations <span>&amp; Hotels</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Choose calm, welcoming getaways and accommodations designed for relaxed pet stays.</p>
+        </div>
+      </div>
+
+      <div class="tips-grid">
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-map-location-dot"></i></span>
+          <h3>Hill &amp; Nature Retreats</h3>
+          <p>Look for cool shaded trails, fenced lawn cottages, and quieter off-peak travel windows away from loud crowds.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-hotel"></i></span>
+          <h3>Pet-Friendly Hotel Checks</h3>
+          <p>Confirm size limits, pet fees, ground-floor access, and nearby walking areas directly with the property before booking.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-mug-hot"></i></span>
+          <h3>Cafe &amp; Patio Etiquette</h3>
+          <p>Bring a familiar settle mat, keep leashes short near dining tables, and carry waste bags everywhere you explore.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         5. ROAD TRIPS, RAIL & AIR TRAVEL + DOCUMENTS
+         ======================================================== -->
+    <section class="tl-section section-wrap" id="road-trips-transport" aria-labelledby="transport-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-car-side" aria-hidden="true"></i> Car, Train &amp; Air</span>
+          <h2 id="transport-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Road Trips <span>&amp; Transit Readiness</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Prepare carriers, rest stops, and health certificates well ahead of departure day.</p>
+        </div>
+      </div>
+
+      <div class="tips-grid">
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-car-side"></i></span>
+          <h3>Car Road-Trip Rhythm</h3>
+          <p>Use crash-tested harnesses or secured crates, feed light meals 3 hours prior, and stop every 2–3 hours for water and breaks.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-train"></i></span>
+          <h3>Train &amp; Air Policies</h3>
+          <p>Check carrier size rules, cabin or brake-van booking windows, and acclimate your pet to their travel crate weeks early.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-file-medical"></i></span>
+          <h3>Documents &amp; Vaccinations</h3>
+          <p>Carry updated rabies and core vaccination cards, a vet fit-to-travel certificate, and microchip contact details.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         6. TRAVEL PACKING CHECKLIST & SAFETY TIPS
+         ======================================================== -->
+    <section class="tl-section section-wrap" id="travel-packing" aria-labelledby="packing-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-suitcase-rolling" aria-hidden="true"></i> Packing &amp; Safety</span>
+          <h2 id="packing-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Travel Essentials <span>&amp; Safety Checklist</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Pack smart comfort items and keep vehicle and weather safety front and center on every journey.</p>
+        </div>
+      </div>
+
+      <div class="tips-grid" id="travel-safety">
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-bowl-food"></i></span>
+          <h3>Food &amp; Hydration Kit</h3>
+          <p>Pack familiar food portions, bottled drinking water, collapsible travel bowls, and any daily medications.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-tags"></i></span>
+          <h3>ID Tags &amp; Comfort Gear</h3>
+          <p>Double-check phone numbers on collar tags and bring a familiar blanket, towel, spare leash, and waste bags.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+          <h3>Never Leave Pets in Parked Cars</h3>
+          <p>Car interiors heat up dangerously within minutes; always keep airflow steady and bring pets with you at stops.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         7. OUTDOOR ADVENTURES & EVERYDAY LIFESTYLE
+         ======================================================== -->
+    <section class="tl-section section-wrap" id="outdoor-adventures" aria-labelledby="lifestyle-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-tree" aria-hidden="true"></i> Adventures &amp; Routine</span>
+          <h2 id="lifestyle-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Outdoor Adventures <span>&amp; Daily Lifestyle</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Balance exciting weekend trails with steady meals, hydration, and restful sleep routines.</p>
+        </div>
+      </div>
+
+      <div class="tips-grid" id="lifestyle-routine">
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-tree"></i></span>
+          <h3>Trail &amp; Park Adventures</h3>
+          <p>Explore shaded morning parks, gentle sniff walks, and water-safe play areas matched to your pet&apos;s fitness level.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-clock"></i></span>
+          <h3>Steady Travel Routines</h3>
+          <p>Keep feeding windows, bathroom breaks, and bedtime cues close to your home schedule to lower travel stress.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-house-chimney"></i></span>
+          <h3>Everyday Lifestyle Balance</h3>
+          <p>Blend daily enrichment—like puzzle toys, gentle walks, and cozy evening rest—into every workday and weekend.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         8. FREQUENTLY ASKED QUESTIONS
+         ======================================================== -->
+    <section class="tl-section section-wrap" id="travel-faq" aria-labelledby="faq-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> Travel FAQs</span>
+          <h2 id="faq-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Frequently Asked <span>Travel Questions</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Quick answers about carrier training, motion sickness, and keeping pets calm in new hotels.</p>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How can I help my pet feel comfortable in a travel carrier? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+          <p>Leave the carrier open in your living room weeks before the trip with a soft blanket and treats inside, gradually taking short 5-minute drives before longer journeys.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What should I do if my pet gets car sick? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+          <p>Avoid heavy meals 3 hours before travel, keep the cabin cool and well-ventilated, face the carrier forward, and ask your vet about safe motion-nausea support.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I help my pet settle in a pet-friendly hotel? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+          <p>Take a calm sniff walk upon arrival, set up their familiar bed and water bowl in a quiet corner, and use the &ldquo;Do Not Disturb&rdquo; sign if stepping out briefly.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         9. FINAL CTA (PetSathi Pink Theme)
+         ======================================================== -->
+    <section class="cta section-wrap" id="travel-cta" aria-labelledby="travel-cta-heading">
+      <div>
+        <div class="eyebrow">PETSATHI TRAVEL &amp; LIFESTYLE</div>
+        <h2 id="travel-cta-heading">Ready for Your Next <em>Pet-Friendly Adventure?</em></h2>
+        <p>
+          Browse more PetSathi Blog categories or explore species handbooks and local pet walking services.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a class="button button-light" href="../index.html">
+          Explore Blog Home <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a class="button button-outline" href="../all-articles.html">
+          All Articles
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer" data-root="../../../../"></div>
+
+  <script src="../../../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const searchInput = document.getElementById("travelSearchInput");
+      const clearBtn = document.getElementById("clearSearchBtn");
+      const resetBtn = document.getElementById("travelResetBtn");
+      const feedbackEl = document.getElementById("travelSearchFeedback");
+      const emptyEl = document.getElementById("travelEmptyState");
+      const cards = Array.from(document.querySelectorAll("#articlesGrid .pc-card"));
+      const navItems = Array.from(document.querySelectorAll(".guides-nav-grid .guide-nav-item"));
+
+      navItems.forEach(function (item) {
+        item.addEventListener("click", function () {
+          navItems.forEach(function (nav) { nav.classList.remove("active"); });
+          item.classList.add("active");
+        });
+      });
+
+      function applySearch() {
+        const raw = searchInput ? searchInput.value.trim() : "";
+        const query = raw.toLowerCase();
+        let visibleCount = 0;
+
+        if (clearBtn) clearBtn.style.display = query ? "block" : "none";
+        if (resetBtn) resetBtn.classList.toggle("has-filters", Boolean(query));
+
+        cards.forEach(function (card) {
+          const show = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+          card.style.display = show ? "" : "none";
+          if (show) visibleCount += 1;
+        });
+
+        if (emptyEl) emptyEl.hidden = visibleCount > 0;
+
+        if (feedbackEl) {
+          if (!query) {
+            feedbackEl.style.display = "none";
+            feedbackEl.textContent = "";
+          } else {
+            feedbackEl.style.display = "block";
+            feedbackEl.textContent =
+              visibleCount === 1
+                ? 'Showing 1 matching Travel article for "' + raw + '"'
+                : "Showing " + visibleCount + ' matching Travel articles for "' + raw + '"';
+          }
+        }
+      }
+
+      if (searchInput) searchInput.addEventListener("input", applySearch);
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          if (searchInput) { searchInput.value = ""; searchInput.focus(); }
+          applySearch();
+        });
+      }
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          if (searchInput) searchInput.value = "";
+          navItems.forEach(function (nav, idx) { nav.classList.toggle("active", idx === 0); });
+          applySearch();
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Explore the PetSathi Training & Behaviour category page: basic obedience, puppy training, cat behaviour, leash skills, positive reinforcement, socialization, and FAQs."
+  />
+  <title>Training &amp; Behaviour Articles &amp; Guides | PetSathi Blog</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Core PetSathi Stylesheets -->
+  <link rel="stylesheet" href="../../../css/global.css" />
+  <link rel="stylesheet" href="../../../css/home.css" />
+  <link rel="stylesheet" href="../../../css/inner.css" />
+
+  <style>
+    :root {
+      --tb-green: var(--green, #286849);
+      --tb-dark: var(--dark, #1d5039);
+      --tb-ink: var(--ink, #1a2e22);
+      --tb-body: #4c5d52;
+      --tb-muted: var(--muted, #5d6e63);
+      --tb-soft: #eef6ec;
+      --tb-line: #dcebc9;
+      --tb-border: #dce8db;
+      --tb-cta-pink: #f2e8d9;
+      --tb-cta-border: #e6d7c3;
+      --tb-shadow: 0 12px 30px rgba(29, 80, 57, 0.08);
+      --tb-shadow-hover: 0 18px 38px rgba(29, 80, 57, 0.13);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body.training-category-page {
+      background: #ffffff;
+      color: var(--tb-ink);
+      overflow-wrap: break-word;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body.training-category-page .fa-solid,
+    body.training-category-page .fa-solid::before {
+      font-family: "Font Awesome 6 Free" !important;
+      font-weight: 900 !important;
+      font-style: normal !important;
+      line-height: 1 !important;
+    }
+
+    body.training-category-page .fa-regular,
+    body.training-category-page .fa-regular::before {
+      font-family: "Font Awesome 6 Free" !important;
+      font-weight: 400 !important;
+      font-style: normal !important;
+      line-height: 1 !important;
+    }
+
+    /* 1. Hero Section (matching index.html & global.css, no background blob, no breadcrumbs) */
+    body.training-category-page .hero-copy {
+      text-align: left;
+    }
+
+    body.training-category-page .dog-badge-strip {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      padding: 7px 18px !important;
+      background: #eaf5ed !important;
+      border: 1px solid #cce5d4 !important;
+      color: #1e6843 !important;
+      border-radius: 9999px !important;
+      font-family: "Times New Roman", Times, serif !important;
+      font-size: 0.78rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 1.1px !important;
+      text-transform: uppercase !important;
+      margin-bottom: 20px !important;
+      box-shadow: 0 2px 8px rgba(35, 100, 55, 0.05) !important;
+      line-height: 1.4 !important;
+    }
+
+    body.training-category-page .dog-badge-strip i {
+      font-size: 0.88rem;
+      color: #1e6843;
+    }
+
+    body.training-category-page .hero h1 {
+      font-family: "Times New Roman", Times, serif;
+      font-weight: 700;
+      line-height: 1.14;
+      color: #1a2e22;
+      margin: 0 0 20px;
+      letter-spacing: -0.6px;
+    }
+
+    body.training-category-page .hero h1 em {
+      color: #286849;
+      font-style: normal;
+    }
+
+    body.training-category-page .hero-copy > p {
+      max-width: 560px;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1.06rem;
+      line-height: 1.8;
+      color: #506256;
+      margin: 0 0 28px;
+    }
+
+    body.training-category-page .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    body.training-category-page .hero-actions .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border-radius: 9999px;
+      background: #286849;
+      color: #ffffff !important;
+      font-family: "Times New Roman", Times, serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 2px solid #286849;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 18px rgba(40, 104, 73, 0.22);
+    }
+
+    body.training-category-page .hero-actions .button:hover {
+      background: #1f533a;
+      border-color: #1f533a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(40, 104, 73, 0.3);
+    }
+
+    body.training-category-page .hero-actions .button.button-outline {
+      background: #ffffff;
+      color: #286849 !important;
+      border: 1.5px solid #cde4d3;
+      box-shadow: 0 2px 8px rgba(35, 75, 45, 0.05);
+    }
+
+    body.training-category-page .hero-actions .button.button-outline:hover {
+      background: #edf7f0;
+      border-color: #286849;
+      color: #1a4530 !important;
+      transform: translateY(-2px);
+    }
+
+    /* 2. Quick Navigation */
+    .quick-nav-band {
+      padding: 0 0 24px;
+    }
+
+    body.training-category-page .guides-nav-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    /* 3. Section Heading Banner (exact match to index.html .dog-topics-heading) */
+    html body main .dog-topics-heading {
+      position: relative;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto 36px;
+      padding: 44px 35px 38px;
+      overflow: hidden;
+      text-align: center;
+      border-radius: 35px;
+      border: 1px solid #dcebc9 !important;
+      background: #fafcf7 !important;
+      box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
+    }
+
+    .corner-wave {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wave-tl { top: 0; left: 0; width: 220px; height: 130px; }
+    .wave-br { bottom: 0; right: 0; width: 220px; height: 130px; }
+
+    .heading-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .heading-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 20px;
+      margin-bottom: 16px;
+      border-radius: 50px;
+      background: #edf6df;
+      border: 1px solid #dcebc9;
+      color: #246b43;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .dog-topics-heading h2 {
+      color: #263b30;
+      font-family: Georgia, serif;
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 700;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dog-topics-heading h2 span {
+      color: #28764a;
+    }
+
+    .heading-burst {
+      display: inline-block;
+      position: relative;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .heading-burst span {
+      position: absolute;
+      background: #60a872;
+      border-radius: 9999px;
+    }
+
+    .heading-burst.left span { right: 0; transform-origin: right center; }
+    .heading-burst.left span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+    .heading-burst.left span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.left span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+
+    .heading-burst.right span { left: 0; transform-origin: left center; }
+    .heading-burst.right span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+    .heading-burst.right span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.right span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+
+    .dog-topics-heading p {
+      max-width: 720px;
+      margin: 0 auto;
+      color: #64736a;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .paw {
+      position: absolute;
+      color: rgba(115, 173, 91, 0.28);
+      z-index: 1;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .paw-left-1 { top: 66px; left: 108px; font-size: 58px; transform: rotate(20deg); }
+    .paw-left-2 { bottom: 24px; left: 82px; font-size: 38px; transform: rotate(-15deg); }
+    .paw-right-1 { top: 60px; right: 75px; font-size: 56px; transform: rotate(18deg); }
+    .paw-right-2 { bottom: 35px; right: 140px; font-size: 38px; transform: rotate(-15deg); }
+
+    /* 4. Sections & Grids */
+    .tb-section {
+      padding: 34px 0 46px;
+      scroll-margin-top: 90px;
+    }
+
+    /* Icon Cards (Centered, 3 per row) */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .tip-card {
+      background: #ffffff;
+      border: 1px solid var(--tb-border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: var(--tb-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      height: 100%;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .tip-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--tb-shadow-hover);
+      border-color: #c2dec2;
+    }
+
+    .tip-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      background: #eaf5ed;
+      color: var(--tb-green);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      margin: 0 auto 16px;
+      flex-shrink: 0;
+    }
+
+    .tip-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.16rem;
+      color: var(--tb-ink);
+      text-align: center;
+    }
+
+    .tip-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.66;
+      color: var(--tb-body);
+      text-align: center;
+    }
+
+    /* Image Blog Cards (Left-aligned, 3 per row) */
+    .tb-articles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .pc-card {
+      background: #ffffff;
+      border: 1px solid var(--tb-border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      box-shadow: var(--tb-shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .pc-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--tb-shadow-hover);
+    }
+
+    .pc-card-media {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .pc-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      transition: transform 0.35s ease;
+    }
+
+    .pc-card:hover .pc-card-media img {
+      transform: scale(1.04);
+    }
+
+    .pc-card-pill {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--tb-green);
+      font-size: 0.76rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .pc-card-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      flex: 1;
+    }
+
+    .pc-article-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--tb-muted);
+      margin-bottom: 10px;
+    }
+
+    .pc-meta-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eaf5ed;
+      color: var(--tb-green);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .pc-card-body h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      line-height: 1.32;
+      color: var(--tb-ink);
+    }
+
+    .pc-card-body p {
+      margin: 0 0 18px;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--tb-body);
+      flex: 1;
+    }
+
+    .pc-card-footer {
+      width: 100%;
+      padding-top: 14px;
+      border-top: 1px solid #edf3ea;
+    }
+
+    .pc-read-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--tb-green);
+      text-decoration: none;
+    }
+
+    .pc-read-link:hover {
+      text-decoration: underline;
+    }
+
+    .tb-empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: #f5f9f2;
+      border: 1px dashed #c8dcc9;
+      border-radius: 20px;
+      color: #506256;
+      margin-top: 20px;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: #ffffff;
+      border: 1px solid var(--tb-border);
+      border-radius: 18px;
+      padding: 0 22px;
+      box-shadow: 0 4px 16px rgba(26, 46, 34, 0.04);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 0;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--tb-ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary i {
+      color: var(--tb-green);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item[open] summary i {
+      transform: rotate(180deg);
+    }
+
+    .faq-item p {
+      margin: 0 0 18px;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--tb-body);
+      text-align: left;
+    }
+
+    /* Final CTA (PetSathi Pink Theme) */
+    body.training-category-page main > section.cta {
+      width: min(1200px, calc(100% - 40px)) !important;
+      background: #f2e8d9 !important;
+      border: 1px solid #e6d7c3 !important;
+      border-radius: 30px !important;
+      margin: 24px auto 84px !important;
+    }
+
+    body.training-category-page .cta .button-outline {
+      background: transparent;
+      color: var(--tb-green);
+      border-color: var(--tb-green);
+    }
+
+    body.training-category-page .cta .button-outline:hover {
+      background: var(--tb-green);
+      color: #ffffff;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .tips-grid,
+      .tb-articles-grid,
+      body.training-category-page .guides-nav-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .dog-topics-heading {
+        padding: 35px 16px 30px;
+        border-radius: 24px;
+        margin-bottom: 30px;
+      }
+
+      .corner-wave { width: 170px; height: 110px; }
+      .dog-topics-heading h2 { font-size: clamp(20px, 5vw, 26px); }
+      .heading-burst { width: 16px; height: 18px; }
+      .dog-topics-heading p { font-size: 14px; }
+      .heading-label { font-size: 11px; padding: 6px 14px; margin-bottom: 12px; }
+      .paw-left-1 { left: 35px; top: 25px; font-size: 34px; }
+      .paw-left-2 { left: 18px; bottom: 14px; font-size: 24px; }
+      .paw-right-1 { right: 25px; top: 25px; font-size: 34px; }
+      .paw-right-2 { right: 35px; bottom: 14px; font-size: 24px; }
+    }
+
+    @media (max-width: 900px) {
+      body.training-category-page .hero-copy {
+        text-align: center;
+      }
+
+      body.training-category-page .dog-badge-strip {
+        margin-inline: auto;
+      }
+
+      body.training-category-page .hero-copy > p {
+        margin-inline: auto;
+      }
+
+      body.training-category-page .hero-actions {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .tips-grid,
+      .tb-articles-grid,
+      body.training-category-page .guides-nav-grid {
+        grid-template-columns: 1fr;
+      }
+
+      body.training-category-page .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      body.training-category-page .hero-actions .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body class="training-category-page">
+  <div id="header" data-root="../../../../"></div>
+
+  <main>
+    <!-- ========================================================
+         1. MAIN / HERO SECTION (No Breadcrumbs)
+         ======================================================== -->
+    <section class="hero section-wrap" id="training-hero" aria-labelledby="training-hero-heading">
+      <div class="hero-copy">
+        <div class="dog-badge-strip">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+          PetSathi Blog &bull; Training &amp; Behaviour
+        </div>
+
+        <h1 id="training-hero-heading">Kind Training for <em>Confident Companions.</em></h1>
+
+        <p>
+          Build lasting trust through positive reinforcement, clear body-language cues, calm leash manners, puppy
+          socialization, and gentle solutions to everyday behavioural challenges.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button" href="#training-articles">
+            Explore Training Guides <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="button button-outline" href="#understanding-behaviour">
+            Understanding Behaviour
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual hero-visual--framed">
+        <img
+          src="https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&amp;fit=crop&amp;w=1200&amp;q=90"
+          alt="Pet parent enjoying attentive outdoor training with a happy dog"
+          class="hero-photo"
+          loading="eager"
+        />
+        <div class="floating-card card-top">
+          <i class="fa-solid fa-award floating-card-icon" style="color: #286849;" aria-hidden="true"></i>
+          <span><b>Positive Rewards</b><small>Trust-first training</small></span>
+        </div>
+        <div class="floating-card card-bottom">
+          <i class="fa-solid fa-ear-listen floating-card-icon" style="color: #286849;" aria-hidden="true"></i>
+          <span><b>Body Language</b><small>Read subtle cues clearly</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         2. QUICK NAVIGATION SECTION
+         ======================================================== -->
+    <section class="quick-nav-band" id="quick-nav" aria-label="Training and Behaviour Quick Navigation">
+      <div class="guides-nav-strip">
+        <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+        </div>
+        <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+        </div>
+
+        <div class="quick-nav-header">
+          <div class="quick-nav-eyebrow-wrap">
+            <span class="quick-nav-line"></span>
+            <div class="quick-nav-badge">
+              <i class="fa-regular fa-compass" aria-hidden="true"></i>
+              <span>QUICK NAVIGATION</span>
+            </div>
+            <span class="quick-nav-line"></span>
+          </div>
+          <h2 class="quick-nav-title">
+            Jump to <span>Training &amp; Behaviour Topics</span>
+          </h2>
+        </div>
+
+        <div class="guides-nav-search-wrap">
+          <div class="guides-nav-search-row">
+            <div class="guides-nav-search-bar">
+              <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+              <input
+                type="text"
+                id="trainingSearchInput"
+                class="guides-nav-search-input"
+                placeholder="Search training guides (e.g., leash, puppy, cat, reinforcement, body language)..."
+                aria-label="Search training and behaviour articles"
+              />
+              <button id="clearSearchBtn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button type="button" class="guides-nav-reset-btn" id="trainingResetBtn">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset Filters</span>
+            </button>
+          </div>
+          <div id="trainingSearchFeedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+        </div>
+
+        <nav class="guides-nav-grid" aria-label="Training Topics">
+          <a href="#basic-obedience" class="guide-nav-item active">
+            <span class="guide-nav-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Basic Obedience Training</span>
+          </a>
+          <a href="#puppy-training" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Puppy Training</span>
+          </a>
+          <a href="#cat-training-behaviour" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-cat" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Cat Behaviour</span>
+          </a>
+          <a href="#leash-outdoor-training" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-person-walking" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Leash Training</span>
+          </a>
+          <a href="#positive-reinforcement" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-award" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Positive Reinforcement</span>
+          </a>
+          <a href="#behavioural-problems" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Behavioural Problems</span>
+          </a>
+          <a href="#socialization-interaction" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Socialization &amp; Interaction</span>
+          </a>
+          <a href="#training-articles" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Advanced Training Tips</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         3. TRAINING & BEHAVIOUR BLOG CARDS
+         ======================================================== -->
+    <section class="tb-section section-wrap" id="training-articles" aria-labelledby="articles-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Training Library</span>
+          <h2 id="articles-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Curated <span>Training &amp; Behaviour Guides</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Explore reward-based training techniques, pet body language, bonding habits, and calm walk routines.</p>
+        </div>
+      </div>
+
+      <div class="tb-articles-grid" id="articlesGrid">
+        <!-- 1 -->
+        <article class="pc-card">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-award" aria-hidden="true"></i> Positive Rewards</span>
+            <img
+              src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Happy dog looking attentively during positive reinforcement training"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Training</span>
+              <span>6 min read</span>
+            </div>
+            <h3>Positive Reinforcement Games That Calm Leash Pulling</h3>
+            <p>Simple reward-timing habits and relaxing sniff breaks that turn daily walks into joyful bonding.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/positive-reinforcement-training.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="pc-card">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-ear-listen" aria-hidden="true"></i> Body Language</span>
+            <img
+              src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Relaxed cat displaying calm ear and eye signals"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Behaviour</span>
+              <span>6 min read</span>
+            </div>
+            <h3>Understanding Your Pet&apos;s Body Language</h3>
+            <p>Decode tail carriage, ear angles, soft eyes, and stress cues across both dogs and cats.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/pet-body-language.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="pc-card">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-heart" aria-hidden="true"></i> Bonding</span>
+            <img
+              src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Friendly beagle looking warmly outdoors"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Connection</span>
+              <span>5 min read</span>
+            </div>
+            <h3>How to Build a Strong Bond With Your Pet</h3>
+            <p>Use gentle play, predictable routines, and patient encouragement to deepen lifelong mutual trust.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/bond-with-your-pet.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="pc-card">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-clock" aria-hidden="true"></i> Structure</span>
+            <img
+              src="https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Energetic dog strolling happily along a quiet path"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Routines</span>
+              <span>6 min read</span>
+            </div>
+            <h3>A Complete Guide to Your Pet&apos;s Daily Routine</h3>
+            <p>Structured schedules reduce anxious barking, indoor restlessness, and mealtime begging.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/daily-pet-routine.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="pc-card">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-paw" aria-hidden="true"></i> Early Habits</span>
+            <img
+              src="https://images.unsplash.com/photo-1583511655826-05700d52f4d9?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Young dog sitting calmly indoors"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Puppy &amp; Kitten</span>
+              <span>5 min read</span>
+            </div>
+            <h3>Puppy &amp; Kitten First Weeks: Gentle Habits</h3>
+            <p>Introduce potty routines, crate comfort, and gentle handling calmly during the critical early weeks.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/puppy-kitten-first-weeks.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="pc-card">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-house" aria-hidden="true"></i> Transition</span>
+            <img
+              src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Two adopted dogs walking calmly side by side"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Adoption</span>
+              <span>6 min read</span>
+            </div>
+            <h3>The First 30 Days Home: Building Calm Routines</h3>
+            <p>Use the 3-3-3 decompression approach to help adopted pets build confidence at their own pace.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/first-30-days-adopted-pet.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="tb-empty-state" id="trainingEmptyState" hidden>
+        No matching Training &amp; Behaviour articles found. Click <strong>Reset Filters</strong> above to show all articles.
+      </div>
+    </section>
+
+    <!-- ========================================================
+         4. UNDERSTANDING YOUR PET'S BEHAVIOUR
+         ======================================================== -->
+    <section class="tb-section section-wrap" id="understanding-behaviour" aria-labelledby="behaviour-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-ear-listen" aria-hidden="true"></i> Behaviour Basics</span>
+          <h2 id="behaviour-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Understanding Your <span>Pet&apos;s Behaviour</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Every bark, purr, yawn, or posture shift communicates how safe, curious, or overwhelmed your companion feels.</p>
+        </div>
+      </div>
+
+      <div class="tips-grid">
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-eye"></i></span>
+          <h3>Read Whole-Body Signals</h3>
+          <p>Look at ears, eyes, tail carriage, and shoulder tension together rather than judging a wagging tail alone.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-shield-heart"></i></span>
+          <h3>Respect Stress Cues</h3>
+          <p>Lip-licking, yawning, turning away, or flattened ears mean your pet needs gentle space—not forced interaction.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-stethoscope"></i></span>
+          <h3>Rule Out Discomfort First</h3>
+          <p>Sudden irritability, hiding, or reactivity can signal hidden pain; check with your vet if habits shift abruptly.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         5. BASIC OBEDIENCE & PUPPY TRAINING
+         ======================================================== -->
+    <section class="tb-section section-wrap" id="basic-obedience" aria-labelledby="obedience-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Core Cues</span>
+          <h2 id="obedience-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Basic Obedience <span>&amp; Puppy Training</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Short, upbeat 5-minute sessions twice a day build reliable everyday manners without fatigue or frustration.</p>
+        </div>
+      </div>
+
+      <div class="tips-grid" id="puppy-training">
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-hand-holding-heart"></i></span>
+          <h3>Essential Life Cues</h3>
+          <p>Focus first on name recognition, Sit, Stay, Leave It, and reliable Recall inside quiet rooms before outdoor parks.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <h3>Puppy Potty &amp; Crate Habits</h3>
+          <p>Take puppies outside right after waking, eating, and play; praise calmly on the spot instead of scolding accidents.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-bone"></i></span>
+          <h3>Gentle Mouth &amp; Toy Redirection</h3>
+          <p>When puppies nip hands or shoes, calmly offer an appealing rubber chew toy and reward chewing on the right item.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         6. POSITIVE REINFORCEMENT & BEHAVIOURAL SOLUTIONS
+         ======================================================== -->
+    <section class="tb-section section-wrap" id="positive-reinforcement" aria-labelledby="positive-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-award" aria-hidden="true"></i> Kind Methods</span>
+          <h2 id="positive-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Positive Reinforcement <span>&amp; Solutions</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Rewarding desired choices within 1–2 seconds shapes confident behaviour faster than harsh corrections ever could.</p>
+        </div>
+      </div>
+
+      <div class="tips-grid" id="behavioural-problems">
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-stopwatch"></i></span>
+          <h3>Precise Reward Timing</h3>
+          <p>Mark good choices immediately with a cheerful &ldquo;Yes!&rdquo; and pea-sized treat so your pet connects the exact action.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-volume-low"></i></span>
+          <h3>Excessive Barking &amp; Jumping</h3>
+          <p>Reward four paws on the floor and quiet settling; meet mental boredom with sniff mats and puzzle feeders.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-couch"></i></span>
+          <h3>Alone-Time Confidence</h3>
+          <p>Practice brief 2-minute calm departures with a soothing lick mat to ease mild separation restlessness gradually.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         7. SOCIALIZATION, CAT BEHAVIOUR & LEASH TRAINING
+         ======================================================== -->
+    <section class="tb-section section-wrap" id="socialization-interaction" aria-labelledby="species-training-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-users" aria-hidden="true"></i> Real-World Skills</span>
+          <h2 id="species-training-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Socialization, Cat Behaviour <span>&amp; Leash Skills</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Thoughtful exposure, feline enrichment, and loose-leash walking habits create calm everyday outings.</p>
+        </div>
+      </div>
+
+      <div class="tips-grid">
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-users"></i></span>
+          <h3>Gentle Socialization</h3>
+          <p>Pair calm sights, traffic sounds, guests, and polite dogs with treats at a comfortable distance—never force greetings.</p>
+        </article>
+        <article class="tip-card" id="cat-training-behaviour">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-cat"></i></span>
+          <h3>Cat Behaviour &amp; Scratching</h3>
+          <p>Place sturdy sisal posts near doorways and couches, reward target-stick play, and use vertical shelves for confidence.</p>
+        </article>
+        <article class="tip-card" id="leash-outdoor-training">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-person-walking"></i></span>
+          <h3>Loose-Leash Outdoor Walks</h3>
+          <p>Use a comfortable Y-front harness, reward check-ins beside your knee, and allow unhurried sniff breaks along the route.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         8. FREQUENTLY ASKED QUESTIONS
+         ======================================================== -->
+    <section class="tb-section section-wrap" id="training-faq" aria-labelledby="faq-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> Training FAQs</span>
+          <h2 id="faq-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Frequently Asked <span>Training Questions</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Answers to common questions about session length, adult dogs, cats, and reward-based methods.</p>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Can older or adopted adult pets still learn new cues? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+          <p>Yes! Adult and senior pets often focus even better than young puppies. Use gentle praise, high-value treats, and short 5-minute sessions.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can cats be trained with positive reinforcement? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+          <p>Absolutely. Cats respond wonderfully to clicker training, carrier-comfort games, high-fives, and using scratching posts when rewarded with tiny treats.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How long should each training session last? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+          <p>Keep sessions brief—around 5 to 10 minutes—and end on a cheerful win while your pet is still eager and engaged.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         9. FINAL CTA (PetSathi Pink Theme)
+         ======================================================== -->
+    <section class="cta section-wrap" id="training-cta" aria-labelledby="training-cta-heading">
+      <div>
+        <div class="eyebrow">PETSATHI TRAINING &amp; BEHAVIOUR</div>
+        <h2 id="training-cta-heading">Continue Exploring <em>PetSathi Care Guides.</em></h2>
+        <p>
+          Browse more PetSathi Blog categories or explore species-specific handbooks for dogs, cats, rabbits, and birds.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a class="button button-light" href="../index.html">
+          Explore Blog Home <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a class="button button-outline" href="../all-articles.html">
+          All Articles
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer" data-root="../../../../"></div>
+
+  <script src="../../../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const searchInput = document.getElementById("trainingSearchInput");
+      const clearBtn = document.getElementById("clearSearchBtn");
+      const resetBtn = document.getElementById("trainingResetBtn");
+      const feedbackEl = document.getElementById("trainingSearchFeedback");
+      const emptyEl = document.getElementById("trainingEmptyState");
+      const cards = Array.from(document.querySelectorAll("#articlesGrid .pc-card"));
+      const navItems = Array.from(document.querySelectorAll(".guides-nav-grid .guide-nav-item"));
+
+      navItems.forEach(function (item) {
+        item.addEventListener("click", function () {
+          navItems.forEach(function (nav) { nav.classList.remove("active"); });
+          item.classList.add("active");
+        });
+      });
+
+      function applySearch() {
+        const raw = searchInput ? searchInput.value.trim() : "";
+        const query = raw.toLowerCase();
+        let visibleCount = 0;
+
+        if (clearBtn) clearBtn.style.display = query ? "block" : "none";
+        if (resetBtn) resetBtn.classList.toggle("has-filters", Boolean(query));
+
+        cards.forEach(function (card) {
+          const show = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+          card.style.display = show ? "" : "none";
+          if (show) visibleCount += 1;
+        });
+
+        if (emptyEl) emptyEl.hidden = visibleCount > 0;
+
+        if (feedbackEl) {
+          if (!query) {
+            feedbackEl.style.display = "none";
+            feedbackEl.textContent = "";
+          } else {
+            feedbackEl.style.display = "block";
+            feedbackEl.textContent =
+              visibleCount === 1
+                ? 'Showing 1 matching Training article for "' + raw + '"'
+                : "Showing " + visibleCount + ' matching Training articles for "' + raw + '"';
+          }
+        }
+      }
+
+      if (searchInput) searchInput.addEventListener("input", applySearch);
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          if (searchInput) { searchInput.value = ""; searchInput.focus(); }
+          applySearch();
+        });
+      }
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          if (searchInput) searchInput.value = "";
+          navItems.forEach(function (nav, idx) { nav.classList.toggle("active", idx === 0); });
+          applySearch();
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>
