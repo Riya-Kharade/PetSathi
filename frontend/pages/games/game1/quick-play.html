@@ -412,8 +412,9 @@
     }
 
     .guides-nav-grid {
-      flex-wrap: nowrap;
-      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
     }
 
     .guide-nav-item {
@@ -586,8 +587,8 @@
         </div>
         <h1>Fast &amp; Fun <em>Quick Play</em> Games</h1>
         <p>
-          Jump right into five light-hearted pet mini-games designed for instant smiles. Spot visual clues, match cute
-          companions, identify popular breeds, and test your animal instincts in minutes.
+          Jump right into eight light-hearted pet mini-games designed for instant smiles. Spot visual clues, match cute
+          companions, count pets, guess silhouettes, and test your animal instincts in minutes.
         </p>
         <div class="hero-actions">
           <a class="button" href="#quick-play-games" id="hero-cta-browse">
@@ -599,7 +600,7 @@
         </div>
         <div class="hero-note">
           <i class="fa-solid fa-paw" style="color: #286849; margin-right: 6px;" aria-hidden="true"></i>
-          Five quick-play challenges crafted for pet lovers of every age.
+          Eight quick-play challenges crafted for pet lovers of every age.
         </div>
       </div>
 
@@ -608,7 +609,7 @@
           alt="Playful happy dog smiling joyfully outdoors" class="hero-photo" loading="eager" />
         <div class="floating-card card-top">
           <i class="fa-solid fa-bolt" aria-hidden="true"></i>
-          <span><b>5 Mini-Games</b><small>Short, replayable rounds</small></span>
+          <span><b>8 Mini-Games</b><small>Short, replayable rounds</small></span>
         </div>
         <div class="floating-card card-bottom">
           <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
@@ -686,6 +687,18 @@
             <span class="guide-nav-icon"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Who Am I?</span>
           </button>
+          <a href="count-the-pets.html" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-hashtag" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Count the Pets</span>
+          </a>
+          <a href="guess-the-pet-shadow.html" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-moon" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Guess the Pet Shadow</span>
+          </a>
+          <a href="match-the-pet-colour.html" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-palette" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Match the Pet Colour</span>
+          </a>
         </div>
       </div>
     </section>
@@ -720,8 +733,8 @@
               Choose Your <span>Quick Play Mini-Game</span>
             </h2>
             <p>
-              Pick any of the five bite-sized challenges below for fast, playful guessing, matching, and discovery with
-              your favourite pets.
+              Pick any of the eight bite-sized challenges below for fast, playful guessing, counting, colour matching,
+              and discovery with your favourite pets.
             </p>
           </div>
         </div>
@@ -829,9 +842,69 @@
               </div>
             </div>
           </article>
+
+          <!-- 6. Count the Pets -->
+          <article class="quick-game-card" id="count-the-pets" data-game-id="count-the-pets"
+            data-future-route="count-the-pets.html">
+            <div class="quick-game-media">
+              <span class="quick-game-badge"><i class="fa-solid fa-hashtag" aria-hidden="true"></i> Counting Challenge</span>
+              <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=900&q=85"
+                alt="Multiple playful dogs sitting together outdoors" loading="lazy" />
+            </div>
+            <div class="quick-game-body">
+              <h3>Count the Pets</h3>
+              <p>Count the pets displayed in each round and select the correct answer.</p>
+              <div class="quick-game-actions">
+                <a class="button game-play-btn" href="count-the-pets.html" data-game-slug="count-the-pets"
+                  data-future-href="count-the-pets.html" aria-label="Play Count the Pets">
+                  Play Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. Guess the Pet Shadow -->
+          <article class="quick-game-card" id="guess-the-pet-shadow" data-game-id="guess-the-pet-shadow"
+            data-future-route="guess-the-pet-shadow.html">
+            <div class="quick-game-media">
+              <span class="quick-game-badge"><i class="fa-solid fa-moon" aria-hidden="true"></i> Shadow Mystery</span>
+              <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=900&q=85"
+                alt="Cat silhouette profile against soft evening light" loading="lazy" />
+            </div>
+            <div class="quick-game-body">
+              <h3>Guess the Pet Shadow</h3>
+              <p>Identify the correct pet by looking at its silhouette and testing your observation skills.</p>
+              <div class="quick-game-actions">
+                <a class="button game-play-btn" href="guess-the-pet-shadow.html" data-game-slug="guess-the-pet-shadow"
+                  data-future-href="guess-the-pet-shadow.html" aria-label="Play Guess the Pet Shadow">
+                  Play Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. Match the Pet Colour -->
+          <article class="quick-game-card" id="match-the-pet-colour" data-game-id="match-the-pet-colour"
+            data-future-route="match-the-pet-colour.html">
+            <div class="quick-game-media">
+              <span class="quick-game-badge"><i class="fa-solid fa-palette" aria-hidden="true"></i> Colour Challenge</span>
+              <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=85"
+                alt="Golden-coated dog with vibrant fur tones outdoors" loading="lazy" />
+            </div>
+            <div class="quick-game-body">
+              <h3>Match the Pet Colour</h3>
+              <p>Match pets with their corresponding colours in a fun and interactive visual challenge.</p>
+              <div class="quick-game-actions">
+                <a class="button game-play-btn" href="match-the-pet-colour.html" data-game-slug="match-the-pet-colour"
+                  data-future-href="match-the-pet-colour.html" aria-label="Play Match the Pet Colour">
+                  Play Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
         </div>
         <div class="quickplay-empty-state" id="quickplay-empty" hidden>
-          No matching mini-games found. Click <strong>Reset Filters</strong> to see all five Quick Play mini-games.
+          No matching mini-games found. Click <strong>Reset Filters</strong> to see all eight Quick Play mini-games.
         </div>
       </div>
     </section>
@@ -895,7 +968,7 @@
             feedbackEl.style.display = "block";
             feedbackEl.textContent = matchCount > 0
               ? 'Showing ' + matchCount + ' matching mini-game' + (matchCount === 1 ? '' : 's') + ' for "' + raw.trim() + '"'
-              : 'No mini-games match "' + raw.trim() + '". Click Reset Filters to see all five mini-games.';
+              : 'No mini-games match "' + raw.trim() + '". Click Reset Filters to see all eight mini-games.';
           } else {
             const activePill = filterPills.find(function (p) { return p.dataset.filter === activeFilter; });
             const label = activePill ? activePill.textContent.trim() : activeFilter;
