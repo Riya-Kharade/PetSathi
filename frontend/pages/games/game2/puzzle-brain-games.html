@@ -413,8 +413,8 @@
         position: relative;
         z-index: 1;
         display: flex;
-        flex-wrap: nowrap;
-        justify-content: space-between;
+        flex-wrap: wrap;
+        justify-content: center;
         align-items: center;
         gap: 10px;
         margin: 0;
@@ -422,7 +422,7 @@
       }
 
       .guide-nav-item {
-        flex: 1 0 auto;
+        flex: 0 1 auto;
         display: inline-flex;
         align-items: center;
         justify-content: flex-start;
@@ -616,9 +616,9 @@
           </div>
           <h1>Playful <em>Puzzle &amp; Brain</em> Games</h1>
           <p>
-            Sharpen your mind with five pet-themed puzzles and visual
+            Sharpen your mind with seven pet-themed puzzles and visual
             challenges. Piece together adorable scenes, spot hidden pets, match
-            paw prints, unscramble animal words, and complete portraits.
+            paw prints, find the odd pet, and spot subtle differences.
           </p>
           <div class="hero-actions">
             <a class="button" href="#puzzle-brain-games" id="hero-cta-browse">
@@ -639,7 +639,7 @@
               style="color: #286849; margin-right: 6px"
               aria-hidden="true"
             ></i>
-            Five thoughtful brain teasers designed for curious pet lovers of all
+            Seven thoughtful brain teasers designed for curious pet lovers of all
             ages.
           </div>
         </div>
@@ -654,7 +654,7 @@
           <div class="floating-card card-top">
             <i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i>
             <span
-              ><b>5 Brain Games</b
+              ><b>7 Brain Games</b
               ><small>Puzzles, logic &amp; pattern fun</small></span
             >
           </div>
@@ -816,6 +816,18 @@
               ></span>
               <span class="guide-nav-label">Pet Picture</span>
             </button>
+            <a href="find-the-odd-pet.html" class="guide-nav-item">
+              <span class="guide-nav-icon"
+                ><i class="fa-solid fa-shapes" aria-hidden="true"></i
+              ></span>
+              <span class="guide-nav-label">Find Odd Pet</span>
+            </a>
+            <a href="spot-the-difference.html" class="guide-nav-item">
+              <span class="guide-nav-icon"
+                ><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i
+              ></span>
+              <span class="guide-nav-label">Spot Difference</span>
+            </a>
           </div>
         </div>
       </section>
@@ -880,7 +892,7 @@
               </span>
               <h2>Choose Your <span>Puzzle &amp; Brain Game</span></h2>
               <p>
-                Pick any of the five engaging puzzle challenges below to train
+                Pick any of the seven engaging puzzle challenges below to train
                 pattern recognition, vocabulary, and sharp observation with
                 adorable pets.
               </p>
@@ -1098,10 +1110,91 @@
                 </div>
               </div>
             </article>
+
+            <!-- 6. Find the Odd Pet -->
+            <article
+              class="puzzle-game-card"
+              id="find-the-odd-pet"
+              data-game-id="find-the-odd-pet"
+              data-future-route="find-the-odd-pet.html"
+            >
+              <div class="puzzle-game-media">
+                <span class="puzzle-game-badge"
+                  ><i class="fa-solid fa-shapes" aria-hidden="true"></i> Odd One
+                  Out</span
+                >
+                <img
+                  src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=85"
+                  alt="Group of different dogs outdoors for odd-one-out observation"
+                  loading="lazy"
+                />
+              </div>
+              <div class="puzzle-game-body">
+                <h3>Find the Odd Pet</h3>
+                <p>
+                  Identify the odd pet among a group of similar animals and
+                  improve your observation and logical thinking skills.
+                </p>
+                <div class="puzzle-game-actions">
+                  <a
+                    class="button game-play-btn"
+                    href="find-the-odd-pet.html"
+                    data-game-slug="find-the-odd-pet"
+                    data-future-href="find-the-odd-pet.html"
+                    aria-label="Play Find the Odd Pet"
+                  >
+                    Play Now
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 7. Spot the Difference -->
+            <article
+              class="puzzle-game-card"
+              id="spot-the-difference"
+              data-game-id="spot-the-difference"
+              data-future-route="spot-the-difference.html"
+            >
+              <div class="puzzle-game-media">
+                <span class="puzzle-game-badge"
+                  ><i
+                    class="fa-solid fa-magnifying-glass-plus"
+                    aria-hidden="true"
+                  ></i>
+                  Focus &amp; Detail</span
+                >
+                <img
+                  src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=900&q=85"
+                  alt="Dog and cat sitting side by side for visual comparison"
+                  loading="lazy"
+                />
+              </div>
+              <div class="puzzle-game-body">
+                <h3>Spot the Difference</h3>
+                <p>
+                  Compare two similar pet pictures and identify the hidden
+                  differences to improve attention and visual skills.
+                </p>
+                <div class="puzzle-game-actions">
+                  <a
+                    class="button game-play-btn"
+                    href="spot-the-difference.html"
+                    data-game-slug="spot-the-difference"
+                    data-future-href="spot-the-difference.html"
+                    aria-label="Play Spot the Difference"
+                  >
+                    Play Now
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
           </div>
           <div class="puzzle-empty-state" id="puzzle-empty" hidden>
             No matching puzzle games found. Click
-            <strong>Reset Filters</strong> to see all five Puzzle &amp; Brain
+            <strong>Reset Filters</strong> to see all seven Puzzle &amp; Brain
             games.
           </div>
         </div>
@@ -1200,7 +1293,7 @@
                     '"'
                   : 'No puzzle games match "' +
                     raw.trim() +
-                    '". Click Reset Filters to see all five puzzle games.';
+                    '". Click Reset Filters to see all seven puzzle games.';
             } else {
               const activePill = filterPills.find(function (p) {
                 return p.dataset.filter === activeFilter;
