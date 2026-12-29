@@ -1,1 +1,1239 @@
+<!doctype html>
+<html lang="en">
 
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Pet Owner Dashboard on PetSathi: manage your registered pets, view upcoming walker bookings, check recent activity, and access health records and profile settings."
+  />
+  <title>Pet Owner Dashboard | PetSathi</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <link rel="stylesheet" href="../../css/global.css" />
+  <link rel="stylesheet" href="../../css/home.css" />
+  <link rel="stylesheet" href="../../css/inner.css" />
+
+  <style>
+    :root {
+      --po-green: var(--green, #286849);
+      --po-dark: var(--dark, #1d5039);
+      --po-ink: var(--ink, #1a2e22);
+      --po-body: #4c5d52;
+      --po-muted: var(--muted, #5d6e63);
+      --po-soft: #eef6ec;
+      --po-line: #dcebc9;
+      --po-border: #dce8db;
+      --po-cta-pink: #f2e8d9;
+      --po-cta-border: #e6d7c3;
+      --po-shadow: 0 12px 30px rgba(29, 80, 57, 0.08);
+      --po-shadow-hover: 0 18px 38px rgba(29, 80, 57, 0.13);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body.owner-dashboard-page {
+      background: #ffffff;
+      color: var(--po-ink);
+      overflow-wrap: break-word;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body.owner-dashboard-page .fa-solid,
+    body.owner-dashboard-page .fa-solid::before {
+      font-family: "Font Awesome 6 Free" !important;
+      font-weight: 900 !important;
+      font-style: normal !important;
+      line-height: 1 !important;
+    }
+
+    body.owner-dashboard-page .fa-regular,
+    body.owner-dashboard-page .fa-regular::before {
+      font-family: "Font Awesome 6 Free" !important;
+      font-weight: 400 !important;
+      font-style: normal !important;
+      line-height: 1 !important;
+    }
+
+    /* 1. Hero / Welcome Section */
+    body.owner-dashboard-page .hero-copy {
+      text-align: left;
+    }
+
+    body.owner-dashboard-page .dog-badge-strip {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      padding: 7px 18px !important;
+      background: #eaf5ed !important;
+      border: 1px solid #cce5d4 !important;
+      color: #1e6843 !important;
+      border-radius: 9999px !important;
+      font-family: "Times New Roman", Times, serif !important;
+      font-size: 0.78rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 1.1px !important;
+      text-transform: uppercase !important;
+      margin-bottom: 20px !important;
+      box-shadow: 0 2px 8px rgba(35, 100, 55, 0.05) !important;
+      line-height: 1.4 !important;
+    }
+
+    body.owner-dashboard-page .hero h1 {
+      font-family: "Times New Roman", Times, serif;
+      font-weight: 700;
+      line-height: 1.14;
+      color: #1a2e22;
+      margin: 0 0 18px;
+      letter-spacing: -0.6px;
+    }
+
+    body.owner-dashboard-page .hero h1 em {
+      color: #286849;
+      font-style: normal;
+    }
+
+    body.owner-dashboard-page .hero-copy > p {
+      max-width: 560px;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1.06rem;
+      line-height: 1.8;
+      color: #506256;
+      margin: 0 0 24px;
+    }
+
+    body.owner-dashboard-page .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    body.owner-dashboard-page .hero-actions .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 9999px;
+      background: #286849;
+      color: #ffffff !important;
+      font-family: "Times New Roman", Times, serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 2px solid #286849;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 18px rgba(40, 104, 73, 0.22);
+    }
+
+    body.owner-dashboard-page .hero-actions .button:hover {
+      background: #1f533a;
+      border-color: #1f533a;
+      transform: translateY(-2px);
+    }
+
+    body.owner-dashboard-page .hero-actions .button.button-outline {
+      background: #ffffff;
+      color: #286849 !important;
+      border: 1.5px solid #cde4d3;
+      box-shadow: 0 2px 8px rgba(35, 75, 45, 0.05);
+    }
+
+    body.owner-dashboard-page .hero-actions .button.button-outline:hover {
+      background: #edf7f0;
+      border-color: #286849;
+    }
+
+    /* Quick Statistics Cards */
+    .stats-band {
+      padding: 0 0 32px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--po-border);
+      border-radius: 22px;
+      padding: 24px 22px;
+      box-shadow: var(--po-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--po-shadow-hover);
+    }
+
+    .stat-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: #eaf5ed;
+      color: var(--po-green);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .stat-value {
+      font-family: Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--po-ink);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--po-body);
+    }
+
+    /* 2. Quick Navigation */
+    .quick-nav-band {
+      padding: 8px 0 28px;
+    }
+
+    body.owner-dashboard-page .guides-nav-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .owner-portal-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px dashed #cde2c6;
+    }
+
+    .owner-portal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #d5e6d0;
+      color: #264131;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .owner-portal-link:hover,
+    .owner-portal-link.is-active {
+      background: var(--po-green);
+      border-color: var(--po-green);
+      color: #ffffff;
+    }
+
+    /* Section Heading Banner */
+    html body main .dog-topics-heading {
+      position: relative;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto 32px;
+      padding: 40px 32px 34px;
+      overflow: hidden;
+      text-align: center;
+      border-radius: 35px;
+      border: 1px solid #dcebc9 !important;
+      background: #fafcf7 !important;
+      box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
+    }
+
+    .corner-wave {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wave-tl { top: 0; left: 0; width: 220px; height: 130px; }
+    .wave-br { bottom: 0; right: 0; width: 220px; height: 130px; }
+
+    .heading-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .heading-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 20px;
+      margin-bottom: 14px;
+      border-radius: 50px;
+      background: #edf6df;
+      border: 1px solid #dcebc9;
+      color: #246b43;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .dog-topics-heading h2 {
+      color: #263b30;
+      font-family: Georgia, serif;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 700;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dog-topics-heading h2 span {
+      color: #28764a;
+    }
+
+    .heading-burst {
+      display: inline-block;
+      position: relative;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .heading-burst span {
+      position: absolute;
+      background: #60a872;
+      border-radius: 9999px;
+    }
+
+    .heading-burst.left span { right: 0; transform-origin: right center; }
+    .heading-burst.left span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+    .heading-burst.left span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.left span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+
+    .heading-burst.right span { left: 0; transform-origin: left center; }
+    .heading-burst.right span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+    .heading-burst.right span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.right span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+
+    .dog-topics-heading p {
+      max-width: 720px;
+      margin: 0 auto;
+      color: #64736a;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .paw {
+      position: absolute;
+      color: rgba(115, 173, 91, 0.28);
+      z-index: 1;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .paw-left-1 { top: 60px; left: 100px; font-size: 54px; transform: rotate(20deg); }
+    .paw-left-2 { bottom: 22px; left: 76px; font-size: 36px; transform: rotate(-15deg); }
+    .paw-right-1 { top: 56px; right: 72px; font-size: 54px; transform: rotate(18deg); }
+    .paw-right-2 { bottom: 30px; right: 132px; font-size: 36px; transform: rotate(-15deg); }
+
+    /* Content Sections */
+    .po-section {
+      padding: 26px 0 42px;
+      scroll-margin-top: 90px;
+    }
+
+    .po-section-footer {
+      display: flex;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    /* Pets Overview Grid (3 cards per row, left-aligned image cards) */
+    .po-pets-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .po-pet-card {
+      background: #ffffff;
+      border: 1px solid var(--po-border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      box-shadow: var(--po-shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .po-pet-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--po-shadow-hover);
+    }
+
+    .po-pet-media {
+      position: relative;
+      height: 210px;
+      overflow: hidden;
+    }
+
+    .po-pet-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    .po-pet-pill {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--po-green);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .po-pet-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      flex: 1;
+    }
+
+    .po-pet-body h3 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+      color: var(--po-ink);
+    }
+
+    .po-pet-meta {
+      font-size: 0.9rem;
+      color: var(--po-muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .po-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--po-green);
+      text-decoration: none;
+    }
+
+    .po-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Bookings & Activity Cards */
+    .po-bookings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .po-booking-card {
+      background: #ffffff;
+      border: 1px solid var(--po-border);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: 0 6px 20px rgba(26, 46, 34, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .po-booking-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .po-booking-top h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: var(--po-ink);
+    }
+
+    .po-status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #eaf5ed;
+      color: var(--po-green);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+
+    .po-booking-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.92rem;
+      color: var(--po-body);
+    }
+
+    .po-booking-details span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .po-booking-details i {
+      color: var(--po-green);
+    }
+
+    /* Activity List */
+    .po-activity-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .po-activity-item {
+      background: #ffffff;
+      border: 1px solid var(--po-border);
+      border-radius: 18px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 4px 14px rgba(26, 46, 34, 0.04);
+    }
+
+    .po-activity-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #eaf5ed;
+      color: var(--po-green);
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .po-activity-text strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--po-ink);
+      margin-bottom: 3px;
+    }
+
+    .po-activity-text span {
+      font-size: 0.9rem;
+      color: var(--po-muted);
+    }
+
+    /* Quick Actions Cards (Centered Icon Cards, 3 per row) */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .tip-card {
+      background: #ffffff;
+      border: 1px solid var(--po-border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: var(--po-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      height: 100%;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .tip-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--po-shadow-hover);
+    }
+
+    .tip-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      background: #eaf5ed;
+      color: var(--po-green);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      margin: 0 auto 16px;
+    }
+
+    .tip-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.16rem;
+      color: var(--po-ink);
+    }
+
+    .tip-card p {
+      margin: 0 0 18px;
+      font-size: 0.94rem;
+      line-height: 1.66;
+      color: var(--po-body);
+      flex: 1;
+    }
+
+    /* Empty State Card */
+    .po-empty-card {
+      background: #f8fcf7;
+      border: 1px dashed #c4dbc5;
+      border-radius: 22px;
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--po-body);
+    }
+
+    .po-empty-card i {
+      font-size: 2rem;
+      color: var(--po-green);
+      margin-bottom: 12px;
+    }
+
+    .po-empty-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      color: var(--po-ink);
+    }
+
+    .po-empty-card p {
+      margin: 0 0 18px;
+      font-size: 0.95rem;
+      color: var(--po-muted);
+    }
+
+    /* Final CTA (PetSathi Pink Theme) */
+    body.owner-dashboard-page main > section.cta {
+      width: min(1200px, calc(100% - 40px)) !important;
+      background: #f2e8d9 !important;
+      border: 1px solid #e6d7c3 !important;
+      border-radius: 30px !important;
+      margin: 24px auto 84px !important;
+    }
+
+    body.owner-dashboard-page .cta .button-outline {
+      background: transparent;
+      color: var(--po-green);
+      border-color: var(--po-green);
+    }
+
+    body.owner-dashboard-page .cta .button-outline:hover {
+      background: var(--po-green);
+      color: #ffffff;
+    }
+
+    @media (max-width: 1024px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .po-pets-grid,
+      .tips-grid,
+      body.owner-dashboard-page .guides-nav-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      body.owner-dashboard-page .hero-copy {
+        text-align: center;
+      }
+
+      body.owner-dashboard-page .dog-badge-strip {
+        margin-inline: auto;
+      }
+
+      body.owner-dashboard-page .hero-copy > p {
+        margin-inline: auto;
+      }
+
+      body.owner-dashboard-page .hero-actions {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid,
+      .po-pets-grid,
+      .po-bookings-grid,
+      .tips-grid,
+      body.owner-dashboard-page .guides-nav-grid {
+        grid-template-columns: 1fr;
+      }
+
+      body.owner-dashboard-page .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      body.owner-dashboard-page .hero-actions .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body class="owner-dashboard-page">
+  <div id="header"></div>
+
+  <main>
+    <!-- ========================================================
+         1. WELCOME HERO SECTION
+         ======================================================== -->
+    <section class="hero section-wrap" id="dashboard-hero" aria-labelledby="dashboard-hero-heading">
+      <div class="hero-copy">
+        <div class="dog-badge-strip">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+          Pet Owner Portal &bull; Dashboard
+        </div>
+
+        <h1 id="dashboard-hero-heading">Welcome back, <em id="ownerWelcomeName">Pet Parent</em>.</h1>
+
+        <p>
+          Manage your registered pets, review upcoming walker bookings, track recent updates, and keep health records
+          and notifications organised in one calm place.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button" href="my-pets.html">
+            Manage My Pets <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="button button-outline" href="find-walker.html">
+            Find a Walker
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual hero-visual--framed">
+        <img
+          src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&amp;fit=crop&amp;w=1200&amp;q=90"
+          alt="Dog and cat companions resting happily together at home"
+          class="hero-photo"
+          loading="eager"
+        />
+        <div class="floating-card card-top">
+          <i class="fa-solid fa-paw floating-card-icon" style="color: #286849;" aria-hidden="true"></i>
+          <span><b>Pet Care Hub</b><small>Pets, health &amp; walks</small></span>
+        </div>
+        <div class="floating-card card-bottom">
+          <i class="fa-solid fa-calendar-check floating-card-icon" style="color: #286849;" aria-hidden="true"></i>
+          <span><b>Live Bookings</b><small>Schedule &amp; track walks</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         2. QUICK STATISTICS CARDS
+         ======================================================== -->
+    <section class="stats-band section-wrap" aria-label="Owner Quick Statistics">
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-icon" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <div class="stat-value" id="statTotalPets">0</div>
+          <div class="stat-label">Total Registered Pets</div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon" aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></span>
+          <div class="stat-value" id="statUpcomingBookings">0</div>
+          <div class="stat-label">Upcoming Bookings</div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon" aria-hidden="true"><i class="fa-solid fa-hourglass-half"></i></span>
+          <div class="stat-value" id="statPendingRequests">0</div>
+          <div class="stat-label">Pending Requests</div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon" aria-hidden="true"><i class="fa-solid fa-circle-check"></i></span>
+          <div class="stat-value" id="statCompletedBookings">0</div>
+          <div class="stat-label">Completed Bookings</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         3. QUICK NAVIGATION
+         ======================================================== -->
+    <section class="quick-nav-band" id="quick-nav" aria-label="Dashboard Quick Navigation">
+      <div class="guides-nav-strip">
+        <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+        </div>
+        <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+        </div>
+
+        <div class="quick-nav-header">
+          <div class="quick-nav-eyebrow-wrap">
+            <span class="quick-nav-line"></span>
+            <div class="quick-nav-badge">
+              <i class="fa-regular fa-compass" aria-hidden="true"></i>
+              <span>QUICK NAVIGATION</span>
+            </div>
+            <span class="quick-nav-line"></span>
+          </div>
+          <h2 class="quick-nav-title">
+            Jump to <span>Owner Tools &amp; Pages</span>
+          </h2>
+        </div>
+
+        <nav class="guides-nav-grid" aria-label="Owner Quick Shortcuts">
+          <a href="my-pets.html" class="guide-nav-item active">
+            <span class="guide-nav-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">My Pets</span>
+          </a>
+          <a href="my-pets.html#add-pet" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Add New Pet</span>
+          </a>
+          <a href="find-walker.html" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-person-walking" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Find a Walker</span>
+          </a>
+          <a href="my-bookings.html" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">My Bookings</span>
+          </a>
+          <a href="health-records.html" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-notes-medical" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Pet Health Records</span>
+          </a>
+          <a href="profile-notifications.html" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-user-gear" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">My Profile</span>
+          </a>
+        </nav>
+
+        <nav class="owner-portal-links" aria-label="Pet Owner Portal Navigation">
+          <a class="owner-portal-link is-active" href="index.html" aria-current="page"><i class="fa-solid fa-gauge" aria-hidden="true"></i> Dashboard</a>
+          <a class="owner-portal-link" href="my-pets.html"><i class="fa-solid fa-paw" aria-hidden="true"></i> My Pets</a>
+          <a class="owner-portal-link" href="pet-details.html"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Pet Details</a>
+          <a class="owner-portal-link" href="health-records.html"><i class="fa-solid fa-notes-medical" aria-hidden="true"></i> Health Records</a>
+          <a class="owner-portal-link" href="find-walker.html"><i class="fa-solid fa-person-walking" aria-hidden="true"></i> Find a Walker</a>
+          <a class="owner-portal-link" href="walker-profile.html"><i class="fa-solid fa-user-check" aria-hidden="true"></i> Walker Profile</a>
+          <a class="owner-portal-link" href="book-walker.html"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i> Book a Walker</a>
+          <a class="owner-portal-link" href="my-bookings.html"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> My Bookings</a>
+          <a class="owner-portal-link" href="my-reviews.html"><i class="fa-solid fa-star" aria-hidden="true"></i> My Reviews</a>
+          <a class="owner-portal-link" href="profile-notifications.html"><i class="fa-solid fa-user-gear" aria-hidden="true"></i> Profile &amp; Notifications</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         4. MY PETS OVERVIEW
+         ======================================================== -->
+    <section class="po-section section-wrap" id="my-pets-overview" aria-labelledby="pets-overview-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-paw" aria-hidden="true"></i> My Pets Overview</span>
+          <h2 id="pets-overview-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Recently Added <span>Companions</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Quickly open your pets&apos; profiles to review care notes, breed details, and health records.</p>
+        </div>
+      </div>
+
+      <div id="petsOverviewContainer"></div>
+
+      <div class="po-section-footer">
+        <a class="po-link" href="my-pets.html">View All Pets <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         5. UPCOMING BOOKINGS
+         ======================================================== -->
+    <section class="po-section section-wrap" id="upcoming-bookings" aria-labelledby="bookings-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Schedule</span>
+          <h2 id="bookings-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Upcoming <span>Walker Bookings</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Review your next scheduled walks, walker names, dates, times, and booking statuses.</p>
+        </div>
+      </div>
+
+      <div id="upcomingBookingsContainer"></div>
+    </section>
+
+    <!-- ========================================================
+         6. RECENT ACTIVITY
+         ======================================================== -->
+    <section class="po-section section-wrap" id="recent-activity" aria-labelledby="activity-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Activity Feed</span>
+          <h2 id="activity-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Recent <span>Account Activity</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Latest updates across your registered pets and walker booking requests.</p>
+        </div>
+      </div>
+
+      <div id="recentActivityContainer"></div>
+    </section>
+
+    <!-- ========================================================
+         7. QUICK ACTIONS
+         ======================================================== -->
+    <section class="po-section section-wrap" id="quick-actions" aria-labelledby="actions-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Quick Actions</span>
+          <h2 id="actions-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            What Would You <span>Like to Do Next?</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Jump straight into adding a pet profile, finding a trusted walker, or managing your bookings.</p>
+        </div>
+      </div>
+
+      <div class="tips-grid">
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+          <h3>Add a New Pet</h3>
+          <p>Create a complete profile with breed, age, care preferences, and notes for walkers and vets.</p>
+          <a class="po-link" href="my-pets.html">Go to My Pets <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-person-walking"></i></span>
+          <h3>Find a Walker</h3>
+          <p>Browse verified local pet walkers by location, experience, services, and owner reviews.</p>
+          <a class="po-link" href="find-walker.html">Browse Walkers <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></span>
+          <h3>View My Bookings</h3>
+          <p>Check upcoming walk timings, pending requests, completed walks, and leave helpful reviews.</p>
+          <a class="po-link" href="my-bookings.html">Open Bookings <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         8. FINAL CTA (PetSathi Pink Theme)
+         ======================================================== -->
+    <section class="cta section-wrap" id="owner-cta" aria-labelledby="owner-cta-heading">
+      <div>
+        <div class="eyebrow">CARE MADE EFFORTLESS</div>
+        <h2 id="owner-cta-heading">Give Your Pets <em>Their Happiest Routine Yet.</em></h2>
+        <p>
+          Explore PetSathi&apos;s care services, trusted neighbourhood walkers, and species-specific wellness guides.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a class="button button-light" href="../services/index.html">
+          Explore Services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a class="button button-outline" href="find-walker.html">
+          Find a Walker
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../../js/main.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const PETS_STORAGE_KEY = "petsathi_owner_pets_v1";
+      const ACTIVE_OWNER_KEY = "petsathi_active_owner_v1";
+      const SELECTED_PET_KEY = "petsathi_selected_pet_v1";
+      const BOOKINGS_KEYS = ["petsathi_owner_bookings_v1", "petsathi_bookings_v1", "petsathi_bookings"];
+
+      const OWNERS = {
+        owner_ananya: { id: "owner_ananya", name: "Ananya Sharma" },
+        owner_rohan: { id: "owner_rohan", name: "Rohan Patel" },
+        owner_meera: { id: "owner_meera", name: "Meera Nair" }
+      };
+
+      const FALLBACK_IMAGES = {
+        Dogs: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=85",
+        Cats: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=85",
+        Birds: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=800&q=85",
+        Fish: "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=800&q=85",
+        "Other Pets": "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=800&q=85"
+      };
+
+      function resolveOwner() {
+        try {
+          const authRaw = window.localStorage.getItem("petsathi_current_user");
+          if (authRaw) {
+            const authObj = JSON.parse(authRaw);
+            const id = authObj && (authObj.id || authObj.email);
+            const name = authObj && (authObj.name || authObj.fullName);
+            if (id || name) {
+              return { id: id || "owner_ananya", name: name || (OWNERS[id] && OWNERS[id].name) || "Pet Parent" };
+            }
+          }
+          const activeId = window.localStorage.getItem(ACTIVE_OWNER_KEY);
+          if (activeId && OWNERS[activeId]) {
+            return OWNERS[activeId];
+          }
+        } catch (e) {}
+        return OWNERS.owner_ananya;
+      }
+
+      function loadOwnerPets(ownerId) {
+        try {
+          const raw = window.localStorage.getItem(PETS_STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed.filter(function (pet) {
+            return pet && (!pet.ownerId || pet.ownerId === ownerId);
+          });
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function loadOwnerBookings(ownerId) {
+        for (let i = 0; i < BOOKINGS_KEYS.length; i++) {
+          try {
+            const raw = window.localStorage.getItem(BOOKINGS_KEYS[i]);
+            if (!raw) continue;
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              return parsed.filter(function (b) {
+                return b && (!b.ownerId || b.ownerId === ownerId);
+              });
+            }
+          } catch (e) {}
+        }
+        return [];
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const owner = resolveOwner();
+        document.getElementById("ownerWelcomeName").textContent = owner.name;
+
+        const pets = loadOwnerPets(owner.id);
+        const bookings = loadOwnerBookings(owner.id);
+
+        const upcoming = bookings.filter(function (b) {
+          const s = (b.status || "").toLowerCase();
+          return s === "confirmed" || s === "upcoming" || s === "accepted" || s === "scheduled";
+        });
+        const pending = bookings.filter(function (b) {
+          return (b.status || "").toLowerCase() === "pending";
+        });
+        const completed = bookings.filter(function (b) {
+          return (b.status || "").toLowerCase() === "completed";
+        });
+
+        document.getElementById("statTotalPets").textContent = String(pets.length);
+        document.getElementById("statUpcomingBookings").textContent = String(upcoming.length);
+        document.getElementById("statPendingRequests").textContent = String(pending.length);
+        document.getElementById("statCompletedBookings").textContent = String(completed.length);
+
+        // Render My Pets Overview
+        const petsContainer = document.getElementById("petsOverviewContainer");
+        if (!pets.length) {
+          petsContainer.innerHTML =
+            '<div class="po-empty-card">' +
+            '<i class="fa-solid fa-paw" aria-hidden="true"></i>' +
+            '<h3>No Registered Pets Yet</h3>' +
+            '<p>Add your first dog, cat, bird, fish, or small pet to track details and book walkers easily.</p>' +
+            '<a class="button" href="my-pets.html">Add New Pet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>' +
+            '</div>';
+        } else {
+          const recentPets = pets.slice(0, 3);
+          petsContainer.innerHTML = '<div class="po-pets-grid">' + recentPets.map(function (pet) {
+            const img = pet.image || FALLBACK_IMAGES[pet.species] || FALLBACK_IMAGES.Dogs;
+            return '<article class="po-pet-card">' +
+              '<div class="po-pet-media">' +
+              '<span class="po-pet-pill"><i class="fa-solid fa-paw" aria-hidden="true"></i> ' + (pet.species || "Pet") + '</span>' +
+              '<img src="' + img + '" alt="' + (pet.name || "Pet") + '" loading="lazy" />' +
+              '</div>' +
+              '<div class="po-pet-body">' +
+              '<h3>' + (pet.name || "Unnamed Pet") + '</h3>' +
+              '<div class="po-pet-meta">' + (pet.species || "Pet") + ' &bull; ' + (pet.breed || "Mixed / Unknown") + '</div>' +
+              '<a class="po-link view-pet-btn" href="pet-details.html?pet=' + encodeURIComponent(pet.id || "") + '" data-pet-id="' + (pet.id || "") + '">' +
+              'View Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>' +
+              '</div>' +
+              '</article>';
+          }).join("") + '</div>';
+
+          Array.from(petsContainer.querySelectorAll(".view-pet-btn")).forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              const target = pets.find(function (p) { return p.id === btn.dataset.petId; });
+              if (target) {
+                try { window.localStorage.setItem(SELECTED_PET_KEY, JSON.stringify(target)); } catch (e) {}
+              }
+            });
+          });
+        }
+
+        // Render Upcoming Bookings
+        const bookingsContainer = document.getElementById("upcomingBookingsContainer");
+        if (!upcoming.length) {
+          bookingsContainer.innerHTML =
+            '<div class="po-empty-card">' +
+            '<i class="fa-solid fa-calendar-check" aria-hidden="true"></i>' +
+            '<h3>No Upcoming Bookings</h3>' +
+            '<p>You do not have any scheduled walker visits yet. Discover verified walkers near you to book a walk.</p>' +
+            '<a class="button" href="find-walker.html">Find a Walker <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>' +
+            '</div>';
+        } else {
+          bookingsContainer.innerHTML = '<div class="po-bookings-grid">' + upcoming.slice(0, 4).map(function (b) {
+            return '<article class="po-booking-card">' +
+              '<div class="po-booking-top">' +
+              '<h3>' + (b.walkerName || "PetSathi Walker") + '</h3>' +
+              '<span class="po-status-badge">' + (b.status || "Upcoming") + '</span>' +
+              '</div>' +
+              '<div class="po-booking-details">' +
+              '<span><i class="fa-solid fa-paw" aria-hidden="true"></i> ' + (b.petName || "Pet") + '</span>' +
+              '<span><i class="fa-regular fa-calendar" aria-hidden="true"></i> ' + (b.date || "-") + '</span>' +
+              '<span><i class="fa-regular fa-clock" aria-hidden="true"></i> ' + (b.time || "-") + '</span>' +
+              '</div>' +
+              '<a class="po-link" href="my-bookings.html">View Booking <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>' +
+              '</article>';
+          }).join("") + '</div>';
+        }
+
+        // Render Recent Activity
+        const activityContainer = document.getElementById("recentActivityContainer");
+        const activities = [];
+        bookings.slice(0, 3).forEach(function (b) {
+          activities.push({
+            icon: "fa-calendar-check",
+            title: "Booking with " + (b.walkerName || "Walker") + " (" + (b.status || "Updated") + ")",
+            meta: (b.petName || "Pet") + " • " + (b.date || "Scheduled")
+          });
+        });
+        pets.slice(0, 3).forEach(function (p) {
+          activities.push({
+            icon: "fa-paw",
+            title: "Registered pet profile: " + (p.name || "Pet"),
+            meta: (p.species || "Pet") + " • " + (p.breed || "Profile ready")
+          });
+        });
+
+        if (!activities.length) {
+          activityContainer.innerHTML =
+            '<div class="po-empty-card">' +
+            '<i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>' +
+            '<h3>No Recent Activity</h3>' +
+            '<p>Add a pet profile or request a walker booking to see your latest updates here.</p>' +
+            '</div>';
+        } else {
+          activityContainer.innerHTML = '<div class="po-activity-list">' + activities.slice(0, 4).map(function (act) {
+            return '<div class="po-activity-item">' +
+              '<span class="po-activity-icon" aria-hidden="true"><i class="fa-solid ' + act.icon + '"></i></span>' +
+              '<div class="po-activity-text"><strong>' + act.title + '</strong><span>' + act.meta + '</span></div>' +
+              '</div>';
+          }).join("") + '</div>';
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>
