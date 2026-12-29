@@ -79,6 +79,7 @@
           <a href="frontend/pages/pets/rabbits/index.html"><i class="fa-solid fa-paw" aria-hidden="true"></i> <span>Rabbits</span></a>
           <a href="frontend/pages/pets/fish/fish.html"><i class="fa-solid fa-fish" aria-hidden="true"></i> <span>Aquarium Fish</span></a>
           <a href="frontend/pages/pets/reptiles/reptiles.html"><i class="fa-solid fa-dragon" aria-hidden="true"></i> <span>Reptiles</span></a>
+          <a href="frontend/pages/pets/other/index.html"><i class="fa-solid fa-otter" aria-hidden="true"></i> <span>Other Pets</span></a>
         </div>
       </div>
       <div class="nav-item">
@@ -95,6 +96,20 @@
           <a href="frontend/pages/services/walker.html"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <span>Search Walker</span></a>
           <a href="frontend/pages/services/walker-profile.html"><i class="fa-solid fa-id-badge" aria-hidden="true"></i> <span>Walker Profile</span></a>
           <a href="frontend/pages/services/booking.html"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> <span>My Booking</span></a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="frontend/pages/pet-owner/index.html">Pet Owner <span class="nav-arrow" aria-hidden="true">&#x25BE;</span></a>
+        <div class="dropdown dropdown-pet-owner">
+          <a href="frontend/pages/pet-owner/index.html"><i class="fa-solid fa-gauge" aria-hidden="true"></i> <span>Owner Dashboard</span></a>
+          <a href="frontend/pages/pet-owner/my-pets.html"><i class="fa-solid fa-paw" aria-hidden="true"></i> <span>My Pets</span></a>
+          <a href="frontend/pages/pet-owner/health-records.html"><i class="fa-solid fa-notes-medical" aria-hidden="true"></i> <span>Health Records</span></a>
+          <a href="frontend/pages/pet-owner/find-walker.html"><i class="fa-solid fa-person-walking" aria-hidden="true"></i> <span>Find a Walker</span></a>
+          <a href="frontend/pages/pet-owner/walker-profile.html"><i class="fa-solid fa-user-check" aria-hidden="true"></i> <span>Walker Profile</span></a>
+          <a href="frontend/pages/pet-owner/book-walker.html"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i> <span>Book a Walker</span></a>
+          <a href="frontend/pages/pet-owner/my-bookings.html"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> <span>My Bookings</span></a>
+          <a href="frontend/pages/pet-owner/my-reviews.html"><i class="fa-solid fa-star" aria-hidden="true"></i> <span>My Reviews</span></a>
+          <a href="frontend/pages/pet-owner/profile-notifications.html"><i class="fa-solid fa-user-gear" aria-hidden="true"></i> <span>Profile &amp; Notifications</span></a>
         </div>
       </div>
       <div class="nav-item">
@@ -115,6 +130,9 @@
           <a href="frontend/pages/team.html"><i class="fa-solid fa-users" aria-hidden="true"></i> <span>Our Team</span></a>
           <a href="frontend/pages/contributors.html"><i class="fa-solid fa-code-fork" aria-hidden="true"></i> <span>Contributors</span></a>
           <a href="frontend/pages/certificate.html"><i class="fa-solid fa-award" aria-hidden="true"></i> <span>Certificates</span></a>
+          <a href="frontend/pages/blog/index.html"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> <span>PetSathi Blog</span></a>
+          <a href="frontend/pages/faq.html"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> <span>FAQ</span></a>
+          <a href="frontend/pages/contact.html"><i class="fa-solid fa-envelope" aria-hidden="true"></i> <span>Contact Us</span></a>
         </div>
       </div>
       <a href="frontend/pages/auth/login.html">Log in</a>
