@@ -364,8 +364,8 @@
       position: relative;
       z-index: 1;
       display: flex;
-      flex-wrap: nowrap;
-      justify-content: space-between;
+      flex-wrap: wrap;
+      justify-content: center;
       align-items: center;
       gap: 10px;
       margin: 0;
@@ -373,7 +373,7 @@
     }
 
     .guide-nav-item {
-      flex: 1 0 auto;
+      flex: 0 1 auto;
       display: inline-flex;
       align-items: center;
       justify-content: flex-start;
@@ -578,7 +578,7 @@
         </div>
         <div class="hero-note">
           <i class="fa-solid fa-paw" style="color: #286849; margin-right: 6px;" aria-hidden="true"></i>
-          Five active training and exploration games built for curious, playful pets.
+          Six active training and exploration games built for curious, playful pets.
         </div>
       </div>
 
@@ -588,7 +588,7 @@
           loading="eager" />
         <div class="floating-card card-top">
           <i class="fa-solid fa-compass" aria-hidden="true"></i>
-          <span><b>5 Adventures</b><small>Trails, agility &amp; training fun</small></span>
+          <span><b>6 Adventures</b><small>Trails, agility &amp; training fun</small></span>
         </div>
         <div class="floating-card card-bottom">
           <i class="fa-solid fa-award" aria-hidden="true"></i>
@@ -668,6 +668,10 @@
             <span class="guide-nav-icon"><i class="fa-solid fa-compass" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Pet Journey</span>
           </button>
+          <a href="help-the-pet-find-home.html" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-house-chimney" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Find Home</span>
+          </a>
         </div>
       </div>
     </section>
@@ -702,7 +706,7 @@
               Choose Your <span>Adventure &amp; Training Game</span>
             </h2>
             <p>
-              Pick any of the five adventure and training challenges below to practice joyful obedience cues, trail
+              Pick any of the six adventure and training challenges below to practice joyful obedience cues, trail
               finding, agility runs, and treasure hunts.
             </p>
           </div>
@@ -777,8 +781,8 @@
             data-future-route="find-the-pets-toy.html">
             <div class="adventure-game-media">
               <span class="adventure-game-badge"><i class="fa-solid fa-baseball" aria-hidden="true"></i> Toy Hunt</span>
-              <img style="width: 500px; height: 260px;" src="https://as1.ftcdn.net/v2/jpg/04/50/55/16/1000_F_450551687_f578O8lVZS4y1w9plYM0AZRI4PD36JXb.jpg"
-                alt="Happy dog playfully looking around outdoors for hidden toys" style="object-position: center 65%;"
+              <img src="https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&w=900&q=85"
+                alt="Happy dog playfully looking around outdoors for hidden toys"
                 loading="eager" />
             </div>
             <div class="adventure-game-body">
@@ -813,9 +817,31 @@
               </div>
             </div>
           </article>
+
+          <!-- 6. Help the Pet Find Home -->
+          <article class="adventure-game-card" id="help-the-pet-find-home" data-game-id="help-the-pet-find-home"
+            data-future-route="help-the-pet-find-home.html">
+            <div class="adventure-game-media">
+              <span class="adventure-game-badge"><i class="fa-solid fa-house-chimney" aria-hidden="true"></i> Homebound
+                Adventure</span>
+              <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=900&q=85"
+                alt="Friendly dog looking ahead along a path to find its way home" loading="lazy" />
+            </div>
+            <div class="adventure-game-body">
+              <h3>Help the Pet Find Home</h3>
+              <p>Guide a pet through different paths and challenges to help it find its way home safely.</p>
+              <div class="adventure-game-actions">
+                <a class="button game-play-btn" href="help-the-pet-find-home.html"
+                  data-game-slug="help-the-pet-find-home" data-future-href="help-the-pet-find-home.html"
+                  aria-label="Play Help the Pet Find Home">
+                  Play Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
         </div>
         <div class="adventure-empty-state" id="adventure-empty" hidden>
-          No matching adventure or training games found. Click <strong>Reset Filters</strong> to see all five games.
+          No matching adventure or training games found. Click <strong>Reset Filters</strong> to see all six games.
         </div>
       </div>
     </section>
@@ -880,7 +906,7 @@
             feedbackEl.style.display = "block";
             feedbackEl.textContent = matchCount > 0
               ? 'Showing ' + matchCount + ' matching adventure game' + (matchCount === 1 ? '' : 's') + ' for "' + raw.trim() + '"'
-              : 'No adventure games match "' + raw.trim() + '". Click Reset Filters to see all five adventure games.';
+              : 'No adventure games match "' + raw.trim() + '". Click Reset Filters to see all six adventure games.';
           } else {
             const activePill = filterPills.find(function (p) { return p.dataset.filter === activeFilter; });
             const label = activePill ? activePill.textContent.trim() : activeFilter;
