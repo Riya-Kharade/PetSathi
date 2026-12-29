@@ -4,148 +4,1110 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Routine wellness habits, early illness signal awareness, dental hygiene basics, and preventive vet checkup planning." />
-  <title>Pet Health Articles | PetSathi Blog</title>
+  <meta
+    name="description"
+    content="Explore the PetSathi Pet Health category page: preventive veterinary check-ups, early illness signal awareness, dental hygiene basics, vaccination awareness, and wellness guides."
+  />
+  <title>Pet Health Articles &amp; Guides | PetSathi Blog</title>
 
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
+  <!-- Core PetSathi Stylesheets -->
   <link rel="stylesheet" href="../../../css/global.css" />
   <link rel="stylesheet" href="../../../css/home.css" />
   <link rel="stylesheet" href="../../../css/inner.css" />
-  <link rel="stylesheet" href="../css/blog.css" />
+
+  <style>
+    :root {
+      --ph-green: var(--green, #286849);
+      --ph-dark: var(--dark, #1d5039);
+      --ph-ink: var(--ink, #1a2e22);
+      --ph-body: #4c5d52;
+      --ph-muted: var(--muted, #5d6e63);
+      --ph-soft: #eef6ec;
+      --ph-line: #dcebc9;
+      --ph-border: #dce8db;
+      --ph-cta-pink: #f2e8d9;
+      --ph-cta-border: #e6d7c3;
+      --ph-shadow: 0 12px 30px rgba(29, 80, 57, 0.08);
+      --ph-shadow-hover: 0 18px 38px rgba(29, 80, 57, 0.13);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body.pet-health-category-page {
+      background: #ffffff;
+      color: var(--ph-ink);
+      overflow-wrap: break-word;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body.pet-health-category-page .fa-solid,
+    body.pet-health-category-page .fa-solid::before {
+      font-family: "Font Awesome 6 Free" !important;
+      font-weight: 900 !important;
+      font-style: normal !important;
+      line-height: 1 !important;
+    }
+
+    body.pet-health-category-page .fa-regular,
+    body.pet-health-category-page .fa-regular::before {
+      font-family: "Font Awesome 6 Free" !important;
+      font-weight: 400 !important;
+      font-style: normal !important;
+      line-height: 1 !important;
+    }
+
+    /* 1. Hero Section (matching index.html & global.css, no background blob, no breadcrumbs) */
+    body.pet-health-category-page .hero-copy {
+      text-align: left;
+    }
+
+    body.pet-health-category-page .dog-badge-strip {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      padding: 7px 18px !important;
+      background: #eaf5ed !important;
+      border: 1px solid #cce5d4 !important;
+      color: #1e6843 !important;
+      border-radius: 9999px !important;
+      font-family: "Times New Roman", Times, serif !important;
+      font-size: 0.78rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 1.1px !important;
+      text-transform: uppercase !important;
+      margin-bottom: 20px !important;
+      box-shadow: 0 2px 8px rgba(35, 100, 55, 0.05) !important;
+      line-height: 1.4 !important;
+    }
+
+    body.pet-health-category-page .dog-badge-strip i {
+      font-size: 0.88rem;
+      color: #1e6843;
+    }
+
+    body.pet-health-category-page .hero h1 {
+      font-family: "Times New Roman", Times, serif;
+      font-weight: 700;
+      line-height: 1.14;
+      color: #1a2e22;
+      margin: 0 0 20px;
+      letter-spacing: -0.6px;
+    }
+
+    body.pet-health-category-page .hero h1 em {
+      color: #286849;
+      font-style: normal;
+    }
+
+    body.pet-health-category-page .hero-copy > p {
+      max-width: 560px;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1.06rem;
+      line-height: 1.8;
+      color: #506256;
+      margin: 0 0 28px;
+    }
+
+    body.pet-health-category-page .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    body.pet-health-category-page .hero-actions .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border-radius: 9999px;
+      background: #286849;
+      color: #ffffff !important;
+      font-family: "Times New Roman", Times, serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 2px solid #286849;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 18px rgba(40, 104, 73, 0.22);
+    }
+
+    body.pet-health-category-page .hero-actions .button:hover {
+      background: #1f533a;
+      border-color: #1f533a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(40, 104, 73, 0.3);
+    }
+
+    body.pet-health-category-page .hero-actions .button.button-outline {
+      background: #ffffff;
+      color: #286849 !important;
+      border: 1.5px solid #cde4d3;
+      box-shadow: 0 2px 8px rgba(35, 75, 45, 0.05);
+    }
+
+    body.pet-health-category-page .hero-actions .button.button-outline:hover {
+      background: #edf7f0;
+      border-color: #286849;
+      color: #1a4530 !important;
+      transform: translateY(-2px);
+    }
+
+    /* 2. Quick Navigation */
+    .quick-nav-band {
+      padding: 0 0 24px;
+    }
+
+    body.pet-health-category-page .guides-nav-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* 3. Section Heading Banner (exact match to index.html .dog-topics-heading) */
+    html body main .dog-topics-heading {
+      position: relative;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto 36px;
+      padding: 44px 35px 38px;
+      overflow: hidden;
+      text-align: center;
+      border-radius: 35px;
+      border: 1px solid #dcebc9 !important;
+      background: #fafcf7 !important;
+      box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
+    }
+
+    .corner-wave {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wave-tl { top: 0; left: 0; width: 220px; height: 130px; }
+    .wave-br { bottom: 0; right: 0; width: 220px; height: 130px; }
+
+    .heading-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .heading-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 20px;
+      margin-bottom: 16px;
+      border-radius: 50px;
+      background: #edf6df;
+      border: 1px solid #dcebc9;
+      color: #246b43;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .dog-topics-heading h2 {
+      color: #263b30;
+      font-family: Georgia, serif;
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 700;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dog-topics-heading h2 span {
+      color: #28764a;
+    }
+
+    .heading-burst {
+      display: inline-block;
+      position: relative;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .heading-burst span {
+      position: absolute;
+      background: #60a872;
+      border-radius: 9999px;
+    }
+
+    .heading-burst.left span { right: 0; transform-origin: right center; }
+    .heading-burst.left span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+    .heading-burst.left span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.left span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+
+    .heading-burst.right span { left: 0; transform-origin: left center; }
+    .heading-burst.right span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+    .heading-burst.right span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.right span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+
+    .dog-topics-heading p {
+      max-width: 720px;
+      margin: 0 auto;
+      color: #64736a;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .paw {
+      position: absolute;
+      color: rgba(115, 173, 91, 0.28);
+      z-index: 1;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .paw-left-1 { top: 66px; left: 108px; font-size: 58px; transform: rotate(20deg); }
+    .paw-left-2 { bottom: 24px; left: 82px; font-size: 38px; transform: rotate(-15deg); }
+    .paw-right-1 { top: 60px; right: 75px; font-size: 56px; transform: rotate(18deg); }
+    .paw-right-2 { bottom: 35px; right: 140px; font-size: 38px; transform: rotate(-15deg); }
+
+    /* 4. Sections & Grids */
+    .ph-section {
+      padding: 36px 0 50px;
+      scroll-margin-top: 90px;
+    }
+
+    /* Three Core Health Cards Below Hero (Centered Icon Cards, 3 per row) */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .tip-card {
+      background: #ffffff;
+      border: 1px solid var(--ph-border);
+      border-radius: 22px;
+      padding: 30px 26px;
+      box-shadow: var(--ph-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      height: 100%;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .tip-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--ph-shadow-hover);
+      border-color: #c2dec2;
+    }
+
+    .tip-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: #eaf5ed;
+      color: var(--ph-green);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      margin: 0 auto 18px;
+      flex-shrink: 0;
+    }
+
+    .tip-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      color: var(--ph-ink);
+      text-align: center;
+    }
+
+    .tip-card p {
+      margin: 0 0 18px;
+      font-size: 0.94rem;
+      line-height: 1.68;
+      color: var(--ph-body);
+      text-align: center;
+      flex: 1;
+    }
+
+    .tip-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ph-green);
+      text-decoration: none;
+    }
+
+    .tip-card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Image Blog Cards (Left-aligned, 3 per row) */
+    .ph-articles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .pc-card {
+      background: #ffffff;
+      border: 1px solid var(--ph-border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      box-shadow: var(--ph-shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .pc-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--ph-shadow-hover);
+    }
+
+    .pc-card-media {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .pc-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      transition: transform 0.35s ease;
+    }
+
+    .pc-card:hover .pc-card-media img {
+      transform: scale(1.04);
+    }
+
+    .pc-card-pill {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ph-green);
+      font-size: 0.76rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .pc-card-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      flex: 1;
+    }
+
+    .pc-article-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--ph-muted);
+      margin-bottom: 10px;
+    }
+
+    .pc-meta-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eaf5ed;
+      color: var(--ph-green);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .pc-card-body h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      line-height: 1.32;
+      color: var(--ph-ink);
+    }
+
+    .pc-card-body p {
+      margin: 0 0 18px;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--ph-body);
+      flex: 1;
+    }
+
+    .pc-card-footer {
+      width: 100%;
+      padding-top: 14px;
+      border-top: 1px solid #edf3ea;
+    }
+
+    .pc-read-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ph-green);
+      text-decoration: none;
+    }
+
+    .pc-read-link:hover {
+      text-decoration: underline;
+    }
+
+    .ph-empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: #f5f9f2;
+      border: 1px dashed #c8dcc9;
+      border-radius: 20px;
+      color: #506256;
+      margin-top: 20px;
+    }
+
+    /* Final CTA (PetSathi Pink Theme) */
+    body.pet-health-category-page main > section.cta {
+      width: min(1200px, calc(100% - 40px)) !important;
+      background: #f2e8d9 !important;
+      border: 1px solid #e6d7c3 !important;
+      border-radius: 30px !important;
+      margin: 24px auto 84px !important;
+    }
+
+    body.pet-health-category-page .cta .button-outline {
+      background: transparent;
+      color: var(--ph-green);
+      border-color: var(--ph-green);
+    }
+
+    body.pet-health-category-page .cta .button-outline:hover {
+      background: var(--ph-green);
+      color: #ffffff;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .tips-grid,
+      .ph-articles-grid,
+      body.pet-health-category-page .guides-nav-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .dog-topics-heading {
+        padding: 35px 16px 30px;
+        border-radius: 24px;
+        margin-bottom: 30px;
+      }
+
+      .corner-wave { width: 170px; height: 110px; }
+      .dog-topics-heading h2 { font-size: clamp(20px, 5vw, 26px); }
+      .heading-burst { width: 16px; height: 18px; }
+      .dog-topics-heading p { font-size: 14px; }
+      .heading-label { font-size: 11px; padding: 6px 14px; margin-bottom: 12px; }
+      .paw-left-1 { left: 35px; top: 25px; font-size: 34px; }
+      .paw-left-2 { left: 18px; bottom: 14px; font-size: 24px; }
+      .paw-right-1 { right: 25px; top: 25px; font-size: 34px; }
+      .paw-right-2 { right: 35px; bottom: 14px; font-size: 24px; }
+    }
+
+    @media (max-width: 900px) {
+      body.pet-health-category-page .hero-copy {
+        text-align: center;
+      }
+
+      body.pet-health-category-page .dog-badge-strip {
+        margin-inline: auto;
+      }
+
+      body.pet-health-category-page .hero-copy > p {
+        margin-inline: auto;
+      }
+
+      body.pet-health-category-page .hero-actions {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .tips-grid,
+      .ph-articles-grid,
+      body.pet-health-category-page .guides-nav-grid {
+        grid-template-columns: 1fr;
+      }
+
+      body.pet-health-category-page .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      body.pet-health-category-page .hero-actions .button {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
 
-<body class="blog-page">
-  <a class="skip-link" href="#main-content">Skip to Pet Health Articles</a>
-
+<body class="pet-health-category-page">
   <div id="header" data-root="../../../../"></div>
 
-  <main id="main-content" tabindex="-1">
-    <section class="blog-sub-hero" aria-labelledby="cat-page-title">
-      <div class="blog-sub-hero-inner">
-        <nav class="blog-breadcrumbs" aria-label="Breadcrumb">
-          <a href="../index.html">Blog Home</a>
-          <span aria-hidden="true">/</span>
-          <a href="../index.html#blog-categories">Categories</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Pet Health</span>
+  <main>
+    <!-- ========================================================
+         1. MAIN / HERO SECTION (No Breadcrumbs)
+         ======================================================== -->
+    <section class="hero section-wrap" id="pet-health-hero" aria-labelledby="pet-health-hero-heading">
+      <div class="hero-copy">
+        <div class="dog-badge-strip">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+          PetSathi Blog &bull; Pet Health
+        </div>
+
+        <h1 id="pet-health-hero-heading">Preventive Care for <em>Lifelong Pet Health.</em></h1>
+
+        <p>
+          Discover practical wellness habits, early illness signal awareness, gentle dental hygiene, vaccination
+          schedules, and preventive veterinary check-up guides to help your companion thrive at every stage.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button" href="#health-articles">
+            Explore Health Articles <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="button button-outline" href="#health-pillars">
+            Core Health Pillars
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual hero-visual--framed">
+        <img
+          src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&amp;fit=crop&amp;w=1200&amp;q=90"
+          alt="Dog receiving a gentle preventive wellness check from a veterinarian"
+          class="hero-photo"
+          loading="eager"
+        />
+        <div class="floating-card card-top">
+          <i class="fa-solid fa-heart-pulse floating-card-icon" style="color: #286849;" aria-hidden="true"></i>
+          <span><b>Preventive Wellness</b><small>Annual vet check-ups</small></span>
+        </div>
+        <div class="floating-card card-bottom">
+          <i class="fa-solid fa-stethoscope floating-card-icon" style="color: #286849;" aria-hidden="true"></i>
+          <span><b>Early Signal Care</b><small>Spot small shifts early</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         2. QUICK NAVIGATION SECTION
+         ======================================================== -->
+    <section class="quick-nav-band" id="quick-nav" aria-label="Pet Health Quick Navigation">
+      <div class="guides-nav-strip">
+        <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+        </div>
+        <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+        </div>
+
+        <div class="quick-nav-header">
+          <div class="quick-nav-eyebrow-wrap">
+            <span class="quick-nav-line"></span>
+            <div class="quick-nav-badge">
+              <i class="fa-regular fa-compass" aria-hidden="true"></i>
+              <span>QUICK NAVIGATION</span>
+            </div>
+            <span class="quick-nav-line"></span>
+          </div>
+          <h2 class="quick-nav-title">
+            Browse <span>Pet Health Topics &amp; Categories</span>
+          </h2>
+        </div>
+
+        <div class="guides-nav-search-wrap">
+          <div class="guides-nav-search-row">
+            <div class="guides-nav-search-bar">
+              <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+              <input
+                type="text"
+                id="healthSearchInput"
+                class="guides-nav-search-input"
+                placeholder="Search Pet Health articles (e.g., checkups, signals, dental, vaccine)..."
+                aria-label="Search Pet Health articles"
+              />
+              <button id="clearSearchBtn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button type="button" class="guides-nav-reset-btn" id="healthResetBtn">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset Filters</span>
+            </button>
+          </div>
+          <div id="healthSearchFeedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+        </div>
+
+        <nav class="guides-nav-grid" aria-label="Pet Health Topics">
+          <a href="#health-articles" class="guide-nav-item active" data-filter="preventive">
+            <span class="guide-nav-icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Preventive Check-Ups</span>
+          </a>
+          <a href="#health-articles" class="guide-nav-item" data-filter="signals">
+            <span class="guide-nav-icon"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Early Health Signals</span>
+          </a>
+          <a href="#health-articles" class="guide-nav-item" data-filter="dental">
+            <span class="guide-nav-icon"><i class="fa-solid fa-tooth" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Dental &amp; Oral Care</span>
+          </a>
+          <a href="pet-care.html" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-bath" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Pet Care</span>
+          </a>
+          <a href="nutrition.html" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Pet Nutrition</span>
+          </a>
+          <a href="training-behaviour.html" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Training &amp; Behaviour</span>
+          </a>
         </nav>
-
-        <div class="blog-eyebrow">
-          <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
-          <span>Preventive Wellness</span>
-        </div>
-
-        <h1 id="cat-page-title">Pet Health <em>Guides</em></h1>
-        <p>Routine wellness habits, early illness signal awareness, dental hygiene basics, and preventive vet checkup planning.</p>
       </div>
     </section>
 
-    <section class="blog-section" aria-label="Category Articles">
-      <div class="section-wrap">
-        <div class="cat-guide-strip">
+    <!-- ========================================================
+         3. THREE CORE HEALTH CARDS BELOW MAIN SECTION (Fixed CSS + Expanded Content)
+         ======================================================== -->
+    <section class="ph-section section-wrap" id="health-pillars" aria-labelledby="pillars-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
 
-            <article class="cat-takeaway">
-              <h2>Baseline Tracking</h2>
-              <p>Know your pet's normal energy, appetite, and water habits so subtle changes stand out quickly.</p>
-            </article>
-
-            <article class="cat-takeaway">
-              <h2>Dental Care</h2>
-              <p>Weekly toothbrushing with pet-safe toothpaste prevents painful tartar and gum inflammation.</p>
-            </article>
-
-            <article class="cat-takeaway">
-              <h2>Preventive Exams</h2>
-              <p>Annual checkups and parasite protection keep small concerns from turning into emergencies.</p>
-            </article>
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-paw" aria-hidden="true"></i> Core Health Pillars</span>
+          <h2 id="pillars-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Three Pillars of <span>Preventive Pet Health</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>
+            Consistent home observation, oral care, and routine veterinary exams work together to keep small health
+            shifts from becoming urgent problems.
+          </p>
         </div>
+      </div>
 
-        <div class="blog-latest-grid">
+      <div class="tips-grid">
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-heart-pulse"></i></span>
+          <h3>Baseline Tracking &amp; Early Signals</h3>
+          <p>
+            Monitor your pet&apos;s normal appetite, daily water intake, energy levels, and gait every week so subtle
+            changes like lethargy or hiding are caught early and shared with your vet.
+          </p>
+          <a class="tip-card-link" href="../articles/daily-pet-health-signals.html">
+            Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </article>
 
-          <article class="blog-article-card">
-            <div class="blog-card-media">
-              <span class="blog-card-pill"><i class="fa-solid fa-star" aria-hidden="true"></i> Category Guide</span>
-              <img src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Dog receiving a calm wellness check from a veterinarian" loading="lazy" />
-            </div>
-            <div class="blog-article-body">
-              <div class="blog-article-meta">
-                <a class="blog-meta-cat" href="pet-health.html">Pet Health</a>
-                <span>5 min read</span>
-              </div>
-              <h3><a class="card-link" href="../articles/daily-pet-health-signals.html">Reading Daily Pet Health Signals Before Small Concerns Grow</a></h3>
-              <p>From subtle shifts in water intake and appetite to changes in gait or hiding habits, spot key wellness baselines you can observe cleanly at home every week.</p>
-              <div class="blog-article-footer"><span class="blog-read-link">Read Article <span aria-hidden="true">&rarr;</span></span></div>
-            </div>
-          </article>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-tooth"></i></span>
+          <h3>Dental &amp; Oral Hygiene</h3>
+          <p>
+            Gentle weekly toothbrushing using pet-formulated enzymatic toothpaste, combined with routine gum checks,
+            prevents painful tartar buildup and supports long-term organ health.
+          </p>
+          <a class="tip-card-link" href="../articles/pet-dental-oral-hygiene.html">
+            Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </article>
 
-          <article class="blog-article-card">
-            <div class="blog-card-media">
-              
-              <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Caregiver comforting an adopted companion dog indoors" loading="lazy" />
-            </div>
-            <div class="blog-article-body">
-              <div class="blog-article-meta">
-                <a class="blog-meta-cat" href="adoption.html">Adoption</a>
-                <span>6 min read</span>
-              </div>
-              <h3><a class="card-link" href="../articles/first-30-days-adopted-pet.html">The First 30 Days Home: Building Calm Routines for Adopted Pets</a></h3>
-              <p>Learn how the gentle 3-3-3 adjustment timeline helps newly rescued dogs and cats settle in, build trust at their own pace, and feel genuinely safe in a brand-new home.</p>
-              <div class="blog-article-footer"><span class="blog-read-link">Read Article <span aria-hidden="true">&rarr;</span></span></div>
-            </div>
-          </article>
-
-          <article class="blog-article-card">
-            <div class="blog-card-media">
-              
-              <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Freshly groomed dog relaxing calmly at home" loading="lazy" />
-            </div>
-            <div class="blog-article-body">
-              <div class="blog-article-meta">
-                <a class="blog-meta-cat" href="pet-care.html">Pet Care</a>
-                <span>4 min read</span>
-              </div>
-              <h3><a class="card-link" href="../articles/seasonal-hydration-coat-care.html">Seasonal Hydration & Coat Care Checklist for Every Pet</a></h3>
-              <p>Keep skin hydrated, shedding under control, and paws protected through humid summers and crisp winters.</p>
-              <div class="blog-article-footer"><span class="blog-read-link">Read Article <span aria-hidden="true">&rarr;</span></span></div>
-            </div>
-          </article>
-        </div>
-
-        <div class="sibling-cats-row" aria-label="Browse all blog categories">
-          <strong style="margin-right:6px; color:var(--blog-dark);">Categories:</strong>
-            <a href="pet-care.html">Pet Care</a>
-            <a href="pet-health.html" aria-current="page">Pet Health</a>
-            <a href="nutrition.html">Nutrition</a>
-            <a href="training-behaviour.html">Training &amp; Behaviour</a>
-            <a href="adoption.html">Adoption</a>
-            <a href="travel-lifestyle.html">Travel &amp; Lifestyle</a>
-            <a href="puppy-kitten-care.html">Puppy &amp; Kitten Care</a>
-            <a href="senior-pet-care.html">Senior Pet Care</a>
-          <a href="../all-articles.html">Explore All Articles &rarr;</a>
-        </div>
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-syringe"></i></span>
+          <h3>Preventive Vet Exams &amp; Vaccines</h3>
+          <p>
+            Annual wellness check-ups, up-to-date core vaccinations, and year-round flea, tick, and heartworm
+            protection safeguard puppies, adult companions, and senior pets alike.
+          </p>
+          <a class="tip-card-link" href="../articles/preventive-pet-healthcare.html">
+            Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </article>
       </div>
     </section>
 
-    <section class="cta section-wrap" aria-labelledby="cat-cta-title">
+    <!-- ========================================================
+         4. PET HEALTH ARTICLES LIBRARY (Left-aligned Image Cards, 3 per row)
+         ======================================================== -->
+    <section class="ph-section section-wrap" id="health-articles" aria-labelledby="articles-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-book-medical" aria-hidden="true"></i> Wellness Library</span>
+          <h2 id="articles-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Curated <span>Pet Health Articles</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Explore veterinary check-up tips, vaccination basics, dental hygiene, and early health-signal awareness.</p>
+        </div>
+      </div>
+
+      <div class="ph-articles-grid" id="articlesGrid">
+        <!-- 1 -->
+        <article class="pc-card" data-topic="signals">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Early Health Signals</span>
+            <img
+              src="https://images.unsplash.com/photo-1583511655826-05700d52f4d9?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Alert healthy dog resting calmly indoors"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Pet Health</span>
+              <span>5 min read</span>
+            </div>
+            <h3>Reading Daily Pet Health Signals Before Small Concerns Grow</h3>
+            <p>Spot subtle shifts in water intake, appetite, coat condition, or posture early through simple weekly observations.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/daily-pet-health-signals.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="pc-card" data-topic="preventive">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i> Preventive Check-Ups</span>
+            <img
+              src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Healthy dog sitting attentively outdoors"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Preventive Care</span>
+              <span>6 min read</span>
+            </div>
+            <h3>Preventive Pet Healthcare &amp; Wellness Planning</h3>
+            <p>Learn how routine physical exams, parasite control, and weight tracking protect lifelong comfort and vitality.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/preventive-pet-healthcare.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="pc-card" data-topic="preventive">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-syringe" aria-hidden="true"></i> Vaccinations</span>
+            <img
+              src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Two healthy vaccinated dogs walking happily together"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Immunisation</span>
+              <span>5 min read</span>
+            </div>
+            <h3>Pet Vaccination Awareness for Dogs &amp; Cats</h3>
+            <p>Understand core vaccines, booster timelines, and how to maintain tidy health records from puppyhood onward.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/pet-vaccination-awareness.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="pc-card" data-topic="dental">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-tooth" aria-hidden="true"></i> Dental &amp; Oral Care</span>
+            <img
+              src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Smiling beagle showing bright healthy teeth"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Dental Care</span>
+              <span>5 min read</span>
+            </div>
+            <h3>Pet Dental &amp; Oral Hygiene Essentials</h3>
+            <p>Gentle toothbrushing routines, pet-safe toothpaste, and gum-health checks to prevent uncomfortable tartar buildup.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/pet-dental-oral-hygiene.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="pc-card" data-topic="signals">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Warning Signs</span>
+            <img
+              src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Attentive indoor cat resting peacefully"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Wellness</span>
+              <span>5 min read</span>
+            </div>
+            <h3>Early Pet Health Warning Signs Every Owner Should Know</h3>
+            <p>Recognise appetite loss, sudden hiding, breathing changes, or digestive upset that call for prompt vet advice.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/pet-health-warning-signs.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="pc-card" data-topic="preventive">
+          <div class="pc-card-media">
+            <span class="pc-card-pill"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Vet Visits</span>
+            <img
+              src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&amp;fit=crop&amp;w=900&amp;h=580&amp;crop=faces,center&amp;q=85"
+              alt="Friendly golden retriever sitting calmly for a health check"
+              loading="lazy"
+            />
+          </div>
+          <div class="pc-card-body">
+            <div class="pc-article-meta">
+              <span class="pc-meta-tag">Check-Ups</span>
+              <span>4 min read</span>
+            </div>
+            <h3>Why Regular Veterinary Check-Ups Matter</h3>
+            <p>Prepare questions, update weight and vaccine logs, and make annual vet visits calm and stress-free.</p>
+            <div class="pc-card-footer">
+              <a class="pc-read-link" href="../articles/regular-veterinary-checkups.html">
+                Read More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="ph-empty-state" id="healthEmptyState" hidden>
+        No matching Pet Health articles found. Click <strong>Reset Filters</strong> above to show all articles.
+      </div>
+    </section>
+
+    <!-- ========================================================
+         5. MORE BLOG CATEGORIES (Icon Cards, 3 per row)
+         ======================================================== -->
+    <section class="ph-section section-wrap" id="more-categories" aria-labelledby="more-cats-heading">
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+        <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+
+        <div class="heading-content">
+          <span class="heading-label"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Related Categories</span>
+          <h2 id="more-cats-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Explore Other <span>Blog Categories</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Continue reading across Pet Care, balanced Nutrition, and Senior Pet Care guides.</p>
+        </div>
+      </div>
+
+      <div class="tips-grid">
+        <a class="tip-card" href="pet-care.html" style="text-decoration: none;">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-bath"></i></span>
+          <h3>Pet Care</h3>
+          <p>Everyday grooming steps, daily routines, and seasonal comfort checklists for dogs and cats.</p>
+        </a>
+        <a class="tip-card" href="nutrition.html" style="text-decoration: none;">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-bowl-food"></i></span>
+          <h3>Pet Nutrition</h3>
+          <p>Measured meal portions, clean hydration, food labels, and safe treats for every life stage.</p>
+        </a>
+        <a class="tip-card" href="senior-pet-care.html" style="text-decoration: none;">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-heart"></i></span>
+          <h3>Senior Pet Care</h3>
+          <p>Joint comfort, gentler exercise routines, and supportive wellness tips for ageing companions.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         6. FINAL CTA (PetSathi Pink Theme)
+         ======================================================== -->
+    <section class="cta section-wrap" id="pet-health-cta" aria-labelledby="pet-health-cta-heading">
       <div>
-        <div class="eyebrow">PETSATHI BLOG &amp; RESOURCES</div>
-        <h2 id="cat-cta-title">Continue Exploring <em>PetSathi Care Guides.</em></h2>
-        <p>Return to the main PetSathi Blog or browse species handbooks and local wellness services.</p>
+        <div class="eyebrow">PETSATHI WELLNESS &amp; GUIDES</div>
+        <h2 id="pet-health-cta-heading">Continue Exploring <em>PetSathi Care Guides.</em></h2>
+        <p>
+          Return to the main PetSathi Blog or browse species handbooks and local wellness services built for pet parents.
+        </p>
       </div>
       <div class="cta-actions">
-        <a class="button button-light" href="../index.html">Blog Homepage <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-        <a class="button button-outline" href="../all-articles.html">All Articles</a>
+        <a class="button button-light" href="../index.html">
+          Explore Blog Home <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a class="button button-outline" href="../all-articles.html">
+          All Articles
+        </a>
       </div>
     </section>
   </main>
 
-  <div id="footer"></div>
+  <div id="footer" data-root="../../../../"></div>
 
   <script src="../../../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const searchInput = document.getElementById("healthSearchInput");
+      const clearBtn = document.getElementById("clearSearchBtn");
+      const resetBtn = document.getElementById("healthResetBtn");
+      const feedbackEl = document.getElementById("healthSearchFeedback");
+      const emptyEl = document.getElementById("healthEmptyState");
+      const cards = Array.from(document.querySelectorAll("#articlesGrid .pc-card"));
+      const filterLinks = Array.from(document.querySelectorAll(".guides-nav-grid .guide-nav-item[data-filter]"));
+      let activeTopic = "all";
+
+      function applyFilter() {
+        const raw = searchInput ? searchInput.value.trim() : "";
+        const query = raw.toLowerCase();
+        let visibleCount = 0;
+
+        if (clearBtn) clearBtn.style.display = query ? "block" : "none";
+        if (resetBtn) resetBtn.classList.toggle("has-filters", Boolean(query || activeTopic !== "all"));
+
+        cards.forEach(function (card) {
+          const topicMatch = activeTopic === "all" || card.dataset.topic === activeTopic;
+          const textMatch = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+          const show = topicMatch && textMatch;
+          card.style.display = show ? "" : "none";
+          if (show) visibleCount += 1;
+        });
+
+        if (emptyEl) emptyEl.hidden = visibleCount > 0;
+
+        if (feedbackEl) {
+          if (!query && activeTopic === "all") {
+            feedbackEl.style.display = "none";
+            feedbackEl.textContent = "";
+          } else {
+            feedbackEl.style.display = "block";
+            feedbackEl.textContent =
+              visibleCount === 1
+                ? "Showing 1 matching Pet Health article"
+                : "Showing " + visibleCount + " matching Pet Health articles";
+          }
+        }
+      }
+
+      filterLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          filterLinks.forEach(function (item) { item.classList.remove("active"); });
+          link.classList.add("active");
+          activeTopic = link.dataset.filter || "all";
+          applyFilter();
+        });
+      });
+
+      if (searchInput) searchInput.addEventListener("input", applyFilter);
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          if (searchInput) { searchInput.value = ""; searchInput.focus(); }
+          applyFilter();
+        });
+      }
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          if (searchInput) searchInput.value = "";
+          activeTopic = "all";
+          filterLinks.forEach(function (item, idx) { item.classList.toggle("active", idx === 0); });
+          applyFilter();
+        });
+      }
+    });
+  </script>
 </body>
 
 </html>
