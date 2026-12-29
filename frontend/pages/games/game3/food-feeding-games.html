@@ -396,8 +396,8 @@
       position: relative;
       z-index: 1;
       display: flex;
-      flex-wrap: nowrap;
-      justify-content: space-between;
+      flex-wrap: wrap;
+      justify-content: center;
       align-items: center;
       gap: 10px;
       margin: 0;
@@ -405,7 +405,7 @@
     }
 
     .guide-nav-item {
-      flex: 1 0 auto;
+      flex: 0 1 auto;
       display: inline-flex;
       align-items: center;
       justify-content: flex-start;
@@ -661,7 +661,7 @@
         </div>
         <div class="hero-note">
           <i class="fa-solid fa-paw" style="color: #286849; margin-right: 6px;" aria-hidden="true"></i>
-          Five nutrition-inspired games teaching smart treats and happy mealtime habits.
+          Seven nutrition-inspired games teaching smart treats and happy mealtime habits.
         </div>
       </div>
 
@@ -671,7 +671,7 @@
           loading="eager" />
         <div class="floating-card card-top">
           <i class="fa-solid fa-bone" aria-hidden="true"></i>
-          <span><b>5 Feeding Games</b><small>Smart meals &amp; healthy treats</small></span>
+          <span><b>7 Feeding Games</b><small>Smart meals &amp; healthy treats</small></span>
         </div>
         <div class="floating-card card-bottom">
           <i class="fa-solid fa-bowl-food" aria-hidden="true"></i>
@@ -749,6 +749,14 @@
             <span class="guide-nav-icon"><i class="fa-solid fa-utensils" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Prepare Meal</span>
           </button>
+          <a href="catch-the-treat.html" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Catch the Treat</span>
+          </a>
+          <a href="match-pet-to-food.html" class="guide-nav-item">
+            <span class="guide-nav-icon"><i class="fa-solid fa-link" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Match Pet to Food</span>
+          </a>
         </div>
       </div>
     </section>
@@ -783,7 +791,7 @@
               Choose Your <span>Food &amp; Feeding Game</span>
             </h2>
             <p>
-              Pick any of the five food-focused challenges below to learn safe ingredients, smart portions, and balanced
+              Pick any of the seven food-focused challenges below to learn safe ingredients, smart portions, and balanced
               mealtime choices for happy pets.
             </p>
           </div>
@@ -890,9 +898,49 @@
               </div>
             </div>
           </article>
+
+          <!-- 6. Catch the Treat -->
+          <article class="feeding-game-card" id="catch-the-treat" data-game-id="catch-the-treat"
+            data-future-route="catch-the-treat.html">
+            <div class="feeding-game-media">
+              <span class="feeding-game-badge"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Reflex Challenge</span>
+              <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=900&q=85"
+                alt="Playful dog eagerly waiting to catch pet treats" loading="lazy" />
+            </div>
+            <div class="feeding-game-body">
+              <h3>Catch the Treat</h3>
+              <p>Catch pet treats in a fun and interactive challenge that tests your speed and reaction skills.</p>
+              <div class="feeding-game-actions">
+                <a class="button game-play-btn" href="catch-the-treat.html" data-game-slug="catch-the-treat"
+                  aria-label="Play Catch the Treat">
+                  Play Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. Match Pet to Food -->
+          <article class="feeding-game-card" id="match-pet-to-food" data-game-id="match-pet-to-food"
+            data-future-route="match-pet-to-food.html">
+            <div class="feeding-game-media">
+              <span class="feeding-game-badge"><i class="fa-solid fa-link" aria-hidden="true"></i> Food Matching</span>
+              <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=900&q=85"
+                alt="Dog and cat companions paired for species-specific food matching" loading="lazy" />
+            </div>
+            <div class="feeding-game-body">
+              <h3>Match Pet to Food</h3>
+              <p>Match different pets with their appropriate food and improve your knowledge of pet nutrition.</p>
+              <div class="feeding-game-actions">
+                <a class="button game-play-btn" href="match-pet-to-food.html" data-game-slug="match-pet-to-food"
+                  aria-label="Play Match Pet to Food">
+                  Play Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
         </div>
         <div class="feeding-empty-state" id="feeding-empty" hidden>
-          No matching feeding games found. Click <strong>Reset Filters</strong> to see all five Food &amp; Feeding games.
+          No matching feeding games found. Click <strong>Reset Filters</strong> to see all seven Food &amp; Feeding games.
         </div>
       </div>
     </section>
@@ -955,7 +1003,7 @@
             feedbackEl.style.display = "block";
             feedbackEl.textContent = matchCount > 0
               ? 'Showing ' + matchCount + ' matching feeding game' + (matchCount === 1 ? '' : 's') + ' for "' + raw.trim() + '"'
-              : 'No feeding games match "' + raw.trim() + '". Click Reset Filters to see all five feeding games.';
+              : 'No feeding games match "' + raw.trim() + '". Click Reset Filters to see all seven feeding games.';
           } else {
             const activePill = filterPills.find(function (p) { return p.dataset.filter === activeFilter; });
             const label = activePill ? activePill.textContent.trim() : activeFilter;
